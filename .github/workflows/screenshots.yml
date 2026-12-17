@@ -48,7 +48,7 @@ jobs:
           cd web && WEBROOT="$PWD" php -S 127.0.0.1:8080 /tmp/router.php > ../ci-logs/php-server.txt 2>&1 &
           sleep 2
           curl -s http://127.0.0.1:8080/api/home | head -c 300 > ci-logs/api-home.txt
-          pip install playwright >/dev/null
+          pip install playwright pillow >/dev/null
           python -m playwright install --with-deps chromium >/dev/null 2>&1 || true
           python store/shots/capture.py 2>&1 | tee ci-logs/capture.txt
       - name: Save screens
