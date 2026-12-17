@@ -57,9 +57,9 @@ jobs:
       - name: Publish logs
         if: always()
         run: |
-          mkdir -p ci-logs && cd ci-logs && git init -q && git checkout -q -b ci-logs-android && git add -A
+          mkdir -p ci-logs && cd ci-logs && git init -q && git checkout -q -b ci-logs-android-${{ github.run_number }} && git add -A
           git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "logs ${{ github.run_number }}" --allow-empty
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ci-logs-android
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ci-logs-android-${{ github.run_number }}
 
   ios:
     runs-on: macos-latest
@@ -82,9 +82,9 @@ jobs:
       - name: Publish logs
         if: always()
         run: |
-          mkdir -p ci-logs && cd ci-logs && git init -q && git checkout -q -b ci-logs-ios && git add -A
+          mkdir -p ci-logs && cd ci-logs && git init -q && git checkout -q -b ci-logs-ios-${{ github.run_number }} && git add -A
           git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "logs ${{ github.run_number }}" --allow-empty
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ci-logs-ios
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ci-logs-ios-${{ github.run_number }}
 
   # Signed build uploaded straight to App Store Connect (TestFlight → App Review).
   # Runs when the repository variable APPSTORE_UPLOAD is "true" and these secrets exist:
