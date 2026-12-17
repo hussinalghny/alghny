@@ -38,16 +38,17 @@ function authenticate(string $login, string $pass): array
     return [$u, null, 200];
 }
 
-function send_password_reset(string $email): void
+function send_password_reset(string $email): string
 {
     $u = DB::one("SELECT id, name, email FROM users WHERE email = ? AND status = 'active'", [strtolower(trim($email))]);
-    if (!$u) return;
+    if (!$u) return 'no_user';
     $tok = bin2hex(random_bytes(24));
     DB::insert('password_resets', ['user_id' => $u['id'], 'token_hash' => hash('sha256', $tok), 'expires_at' => date('Y-m-d H:i:s', time() + 3600)]);
     $link = base_url('reset?token=' . $tok);
     $site = site_name();
-    $from = 'no-reply@' . (parse_url(CONFIG['app_url'], PHP_URL_HOST) ?: 'localhost');
-    @mail($u['email'], '=?UTF-8?B?' . base64_encode("استعادة كلمة المرور — $site") . '?=',
-        "مرحباً {$u['name']}\n\nلتعيين كلمة مرور جديدة افتح الرابط (صالح لساعة واحدة):\n$link\n\nإذا لم تطلب ذلك تجاهل هذه الرسالة.",
-        "From: =?UTF-8?B?" . base64_encode($site) . "?= <$from>\r\nContent-Type: text/plain; charset=UTF-8");
+    $intro = "مرحباً {$u['name']}\n\nوصلنا طلب لتعيين كلمة مرور جديدة لحسابك. الرابط صالح لمدة ساعة واحدة.";
+    $foot = 'إذا لم تطلب ذلك تجاهل هذه الرسالة، ولن يتغيّر شيء في حسابك.';
+    $err = send_mail($u['email'], "استعادة كلمة المرور — $site", "$intro\n\n$link\n\n$foot", mail_html('استعادة كلمة المرور', $intro, 'تعيين كلمة مرور جديدة', $link, $foot));
+    if ($err !== '') error_log('password reset mail: ' . $err);
+    return $err;
 }

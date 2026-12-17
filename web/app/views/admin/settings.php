@@ -18,4 +18,23 @@
 <label>ملف حساب الخدمة (JSON)<textarea name="fcm_service_account" rows="4" dir="ltr" placeholder='{"type": "service_account", ...}'></textarea></label>
 <?php if ($fcm): ?><label class="ck"><input type="checkbox" name="fcm_remove" value="1"> فصل Firebase</label><?php endif; ?>
 <div class="bar"><button class="ab k big">حفظ</button></div></form></div>
+<div class="card" id="mail" style="margin-top:26px"><h3>البريد الإلكتروني (استعادة كلمة المرور)</h3>
+<?php $smtpOn = $s['smtp_host'] !== ''; ?>
+<p class="sub"><?= $smtpOn ? '✓ يُرسل البريد عبر SMTP: <span dir="ltr">' . e($s['smtp_host']) . '</span>' : 'يُرسل البريد حالياً عبر mail() في الخادم، وقد يصل إلى البريد المزعج (Spam). الأفضل ربط بريد حقيقي عبر SMTP.' ?></p>
+<details <?= $smtpOn ? '' : 'open' ?>><summary class="sub" style="cursor:pointer;margin-bottom:12px">طريقة الإعداد على Hostinger</summary>
+<ol class="sub" style="margin:0 0 14px;padding-inline-start:20px;line-height:1.9">
+<li>من hPanel ← Emails أنشئ بريداً مثل <code dir="ltr">no-reply@<?= e(parse_url(CONFIG['app_url'], PHP_URL_HOST)) ?></code></li>
+<li>الخادم: <code dir="ltr">smtp.hostinger.com</code> · المنفذ <code>465</code> · التشفير SSL</li>
+<li>اسم المستخدم هو البريد نفسه، وكلمة المرور هي كلمة مرور هذا البريد.</li>
+<li>احفظ ثم اضغط «حفظ وإرسال رسالة تجريبية».</li></ol></details>
+<form method="post" action="<?= e(base_url('admin/settings/mail')) ?>" class="form" autocomplete="off"><?= csrf_field() ?>
+<div class="cols" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr)"><label>خادم SMTP<input name="smtp_host" value="<?= e($s['smtp_host']) ?>" dir="ltr" placeholder="smtp.hostinger.com" inputmode="url" autocapitalize="off"></label>
+<label>المنفذ<input name="smtp_port" value="<?= e($s['smtp_port'] ?: '465') ?>" dir="ltr" inputmode="numeric"></label></div>
+<label>التشفير<select name="smtp_secure"><?php foreach (['ssl' => 'SSL (منفذ 465)', 'tls' => 'STARTTLS (منفذ 587)', 'none' => 'بدون'] as $k => $l): ?><option value="<?= $k ?>" <?= ($s['smtp_secure'] ?: 'ssl') === $k ? 'selected' : '' ?>><?= $l ?></option><?php endforeach; ?></select></label>
+<label>اسم المستخدم (البريد)<input name="smtp_user" value="<?= e($s['smtp_user']) ?>" dir="ltr" type="email" autocapitalize="off" autocomplete="off"></label>
+<label>كلمة مرور البريد<input name="smtp_pass" type="password" dir="ltr" autocomplete="new-password" placeholder="<?= $s['smtp_pass_set'] ? '•••••••• (محفوظة — اتركها فارغة للإبقاء عليها)' : '' ?>"></label>
+<label>عنوان المُرسل (اختياري)<input name="mail_from" value="<?= e($s['mail_from']) ?>" dir="ltr" type="email" placeholder="نفس اسم المستخدم"></label>
+<label>اسم المُرسل<input name="mail_from_name" value="<?= e($s['mail_from_name']) ?>" placeholder="<?= e($s['site_name']) ?>"></label>
+<?php if ($smtpOn): ?><label class="ck"><input type="checkbox" name="smtp_clear" value="1"> إلغاء SMTP والرجوع إلى mail()</label><?php endif; ?>
+<div class="bar"><button class="ab k big" name="test" value="1">حفظ وإرسال رسالة تجريبية</button><button class="ab big">حفظ</button></div></form></div>
 <div class="card" style="margin-top:26px"><h3>ربط التطبيق</h3><p class="sub">رابط الـ API الذي يُوضع في تطبيق iOS و Android:</p><code dir="ltr"><?= e(base_url('api')) ?></code></div>

@@ -500,6 +500,11 @@ $router->post('/admin/users', function () {
         DB::q('UPDATE users SET verified = 1 - verified WHERE id = ?', [$u['id']]);
     } elseif ($act === 'delete' && $me['role'] === 'admin') {
         delete_user_account((int)$u['id']);
+    } elseif ($act === 'reset' && $me['role'] === 'admin') {
+        $err = send_password_reset($u['email']);
+        audit("مستخدم #{$u['id']} (@{$u['username']}): إرسال رابط كلمة المرور");
+        flash($err === '' ? 'أُرسل رابط تعيين كلمة المرور إلى ' . $u['email'] : 'تعذّر إرسال البريد: ' . $err, $err === '' ? 'ok' : 'err');
+        redirect('admin/users');
     }
     audit("مستخدم #{$u['id']} (@{$u['username']}): $act" . ($act === 'role' ? ' → ' . ($_POST['role'] ?? '') : ''));
     flash('تم.');
@@ -548,6 +553,8 @@ $router->get('/admin/settings', function () {
     $vals = [];
     foreach (SETTING_KEYS as $k) $vals[$k] = setting($k, '');
     $sa = fcm_account();
+    foreach (MAIL_KEYS as $k) $vals[$k] = setting($k, '');
+    $vals['smtp_pass_set'] = setting('smtp_pass', '') !== '';
     admin_view('admin/settings', ['title' => 'الإعدادات', 's' => $vals, 'fcm' => $sa ? ['project_id' => $sa['project_id'], 'email' => $sa['client_email']] : null, 'limits' => ['upload_max_filesize' => ini_get('upload_max_filesize'), 'post_max_size' => ini_get('post_max_size')]]);
 });
 
@@ -575,6 +582,25 @@ $router->post('/admin/settings', function () {
     audit('تعديل الإعدادات');
     flash('تم حفظ الإعدادات.');
     redirect('admin/settings');
+});
+
+const MAIL_KEYS = ['smtp_host', 'smtp_port', 'smtp_secure', 'smtp_user', 'mail_from', 'mail_from_name'];
+
+$router->post('/admin/settings/mail', function () {
+    $me = staff(ADMIN_ONLY);
+    foreach (MAIL_KEYS as $k) set_setting($k, mb_substr(trim((string)($_POST[$k] ?? '')), 0, 190));
+    if (!in_array(setting('smtp_secure', 'ssl'), ['ssl', 'tls', 'none'], true)) set_setting('smtp_secure', 'ssl');
+    $pass = (string)($_POST['smtp_pass'] ?? '');
+    if ($pass !== '') set_setting('smtp_pass', $pass);
+    if (!empty($_POST['smtp_clear'])) { foreach (MAIL_KEYS as $k) set_setting($k, ''); set_setting('smtp_pass', ''); }
+    audit('تعديل إعدادات البريد');
+    if (!empty($_POST['test'])) {
+        $err = send_mail($me['email'], 'رسالة تجريبية — ' . site_name(), 'إعدادات البريد تعمل. ستصل رسائل استعادة كلمة المرور بهذا الشكل.', mail_html('البريد يعمل ✓', 'إعدادات البريد في لوحة التحكم صحيحة، وستصل رسائل استعادة كلمة المرور للمستخدمين بهذا الشكل.'));
+        flash($err === '' ? 'حُفظت الإعدادات وأُرسلت رسالة تجريبية إلى ' . $me['email'] : 'حُفظت الإعدادات لكن فشل الإرسال: ' . $err, $err === '' ? 'ok' : 'err');
+    } else {
+        flash('تم حفظ إعدادات البريد.');
+    }
+    redirect('admin/settings#mail');
 });
 
 $router->get('/admin/logs', function () {

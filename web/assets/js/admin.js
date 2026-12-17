@@ -80,3 +80,23 @@
     xhr.send(new FormData(form));
   });
 })();
+
+/* Mobile: drawer menu, table labels for card layout, flash auto-hide. */
+(() => {
+  const body = document.body, scrim = document.getElementById('scrim'), btn = document.getElementById('menuBtn');
+  const open = () => { body.classList.add('menu'); scrim.hidden = false; btn?.setAttribute('aria-expanded', 'true'); };
+  const close = () => { body.classList.remove('menu'); btn?.setAttribute('aria-expanded', 'false'); setTimeout(() => { if (!body.classList.contains('menu')) scrim.hidden = true; }, 260); };
+  btn?.addEventListener('click', open);
+  document.getElementById('moreBtn')?.addEventListener('click', open);
+  document.getElementById('closeBtn')?.addEventListener('click', close);
+  scrim?.addEventListener('click', close);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+
+  document.querySelectorAll('.tw table').forEach(t => {
+    const heads = [...t.querySelectorAll('thead th')].map(th => th.textContent.trim());
+    t.querySelectorAll('tbody tr').forEach(tr => [...tr.children].forEach((td, i) => { if (!td.hasAttribute('data-label')) td.setAttribute('data-label', heads[i] || ''); }));
+  });
+
+  const f = document.querySelector('.flash:not(.err)');
+  if (f && matchMedia('(max-width:980px)').matches) setTimeout(() => { f.style.transition = 'opacity .4s'; f.style.opacity = '0'; setTimeout(() => f.remove(), 400); }, 3500);
+})();

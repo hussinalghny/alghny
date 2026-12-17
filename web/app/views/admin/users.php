@@ -8,7 +8,7 @@
 <td><?= st_badge($u['status']) ?></td><td class="n"><?= (int)$u['ncomments'] ?></td><td class="n"><?= e(date('Y/m/d', strtotime($u['created_at']))) ?></td>
 <td class="nw"><?php if (!$self): ?>
 <?= $u['status'] === 'active' ? act_btn('admin/users', ['id' => $u['id'], 'act' => 'ban'], 'إيقاف', false, 'إيقاف الحساب؟') : act_btn('admin/users', ['id' => $u['id'], 'act' => 'unban'], 'تفعيل') ?>
-<?php if ($me['role'] === 'admin'): ?><?= act_btn('admin/users', ['id' => $u['id'], 'act' => 'verify'], $u['verified'] ? 'إلغاء التوثيق' : 'توثيق') ?><?= act_btn('admin/users', ['id' => $u['id'], 'act' => 'delete'], 'حذف', false, 'حذف الحساب وكل بياناته نهائياً؟') ?><?php endif; ?>
+<?php if ($me['role'] === 'admin'): ?><?= act_btn('admin/users', ['id' => $u['id'], 'act' => 'reset'], 'رابط كلمة مرور', false, 'إرسال رابط تعيين كلمة مرور جديدة إلى بريد المستخدم؟') ?><?= act_btn('admin/users', ['id' => $u['id'], 'act' => 'verify'], $u['verified'] ? 'إلغاء التوثيق' : 'توثيق') ?><?= act_btn('admin/users', ['id' => $u['id'], 'act' => 'delete'], 'حذف', false, 'حذف الحساب وكل بياناته نهائياً؟') ?><?php endif; ?>
 <?php endif; ?></td></tr><?php endforeach; ?>
 </tbody></table></div>
 <?php if (count($rows) === 50): ?><p><a class="ab" href="?<?= e(http_build_query(['q' => $q, 'role' => $_GET['role'] ?? '', 'page' => $page + 1])) ?>">التالي ←</a></p><?php endif; ?>
