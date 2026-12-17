@@ -33,7 +33,7 @@
 <label>التشفير<select name="smtp_secure"><?php foreach (['ssl' => 'SSL (منفذ 465)', 'tls' => 'STARTTLS (منفذ 587)', 'none' => 'بدون'] as $k => $l): ?><option value="<?= $k ?>" <?= ($s['smtp_secure'] ?: 'ssl') === $k ? 'selected' : '' ?>><?= $l ?></option><?php endforeach; ?></select></label>
 <label>اسم المستخدم (البريد)<input name="smtp_user" value="<?= e($s['smtp_user']) ?>" dir="ltr" type="email" autocapitalize="off" autocomplete="off"></label>
 <label>كلمة مرور البريد<input name="smtp_pass" type="password" dir="ltr" autocomplete="new-password" placeholder="<?= $s['smtp_pass_set'] ? '•••••••• (محفوظة — اتركها فارغة للإبقاء عليها)' : '' ?>"></label>
-<label>عنوان المُرسل (اختياري)<input name="mail_from" value="<?= e($s['mail_from']) ?>" dir="ltr" type="email" placeholder="نفس اسم المستخدم"></label>
+<label>بريد الرد (اختياري)<input name="mail_from" value="<?= e($s['mail_from']) ?>" dir="ltr" type="email" placeholder="مثلاً بريدك الشخصي"><span class="sub">الرسائل تُرسل دائماً من البريد أعلاه؛ وإذا ردّ المستخدم تصل الردود إلى هذا العنوان.</span></label>
 <label>اسم المُرسل<input name="mail_from_name" value="<?= e($s['mail_from_name']) ?>" placeholder="<?= e($s['site_name']) ?>"></label>
 <?php if ($smtpOn): ?><label class="ck"><input type="checkbox" name="smtp_clear" value="1"> إلغاء SMTP والرجوع إلى mail()</label><?php endif; ?>
 <div class="bar"><button class="ab k big" name="test" value="1">حفظ وإرسال رسالة تجريبية</button><button class="ab big">حفظ</button></div></form></div>

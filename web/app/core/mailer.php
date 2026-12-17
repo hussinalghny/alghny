@@ -17,6 +17,8 @@ function mail_config(): array
 
 function mail_from_address(array $c): string
 {
+    // SMTP providers (Hostinger, Gmail…) only accept the signed-in mailbox as sender.
+    if ($c['host'] !== '' && filter_var($c['user'], FILTER_VALIDATE_EMAIL)) return $c['user'];
     if ($c['from'] !== '') return $c['from'];
     if (filter_var($c['user'], FILTER_VALIDATE_EMAIL)) return $c['user'];
     return 'no-reply@' . (parse_url(CONFIG['app_url'], PHP_URL_HOST) ?: 'localhost');
@@ -31,7 +33,7 @@ function send_mail(string $to, string $subject, string $text, ?string $html = nu
     $boundary = 'b' . bin2hex(random_bytes(8));
     $headers = [
         'From: ' . $enc($c['from_name']) . " <$from>",
-        'Reply-To: ' . (setting('contact_email', '') ?: $from),
+        'Reply-To: ' . (($c['from'] !== '' && strcasecmp($c['from'], $from) !== 0) ? $c['from'] : (setting('contact_email', '') ?: $from)),
         'MIME-Version: 1.0',
         'Date: ' . date('r'),
         'Message-ID: <' . bin2hex(random_bytes(12)) . '@' . (explode('@', $from)[1] ?? 'localhost') . '>',
