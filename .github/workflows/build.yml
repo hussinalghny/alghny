@@ -106,7 +106,7 @@ jobs:
           mkdir -p "$(dirname "$KEY")" && printf '%s\n' "$ASC_KEY_P8" > "$KEY"
           AUTH="-allowProvisioningUpdates -authenticationKeyPath $KEY -authenticationKeyID $ASC_KEY_ID -authenticationKeyIssuerID $ASC_ISSUER_ID"
           bash tool/setup_platforms.sh 2>&1 | tee ../ci-logs/appstore-setup.txt
-          flutter build ios --release --config-only --build-number=${{ github.run_number }} --dart-define=API_URL=$API_URL $FIREBASE_DEFINES 2>&1 | tee -a ../ci-logs/appstore-setup.txt
+          flutter build ios --release --config-only --no-codesign --build-number=${{ github.run_number }} --dart-define=API_URL=$API_URL $FIREBASE_DEFINES 2>&1 | tee -a ../ci-logs/appstore-setup.txt
           cd ios
           xcodebuild -workspace Runner.xcworkspace -scheme Runner -configuration Release -destination 'generic/platform=iOS' \
             -archivePath "$RUNNER_TEMP/Runner.xcarchive" archive $AUTH DEVELOPMENT_TEAM=$APPLE_TEAM_ID CODE_SIGN_STYLE=Automatic 2>&1 | tee ../../ci-logs/appstore-archive.txt | grep -E "error|warning: .*sign|ARCHIVE" || true
