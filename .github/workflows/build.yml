@@ -87,7 +87,9 @@ jobs:
   # Signing uses codemagic-cli-tools: the distribution certificate's private key is created once,
   # stored encrypted (with a key derived from ASC_KEY_P8) on the "signing" branch, and reused.
   appstore:
-    if: vars.APPSTORE_UPLOAD == 'true'
+    # Uploads to App Store Connect only when asked: a commit message containing [appstore],
+    # or Actions ▸ Build Club Iraqi ▸ Run workflow. Ordinary pushes don't create new App Store builds.
+    if: vars.APPSTORE_UPLOAD == 'true' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[appstore]'))
     runs-on: macos-26
     timeout-minutes: 90
     env:
