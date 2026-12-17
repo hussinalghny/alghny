@@ -10,11 +10,16 @@ import '../data/api.dart';
 /// Firebase is configured with --dart-define values, so no GoogleService files are needed:
 ///   FIREBASE_API_KEY, FIREBASE_PROJECT_ID, FIREBASE_SENDER_ID, FIREBASE_IOS_APP_ID, FIREBASE_ANDROID_APP_ID
 class Push {
-  static const _apiKey = String.fromEnvironment('FIREBASE_API_KEY');
-  static const _projectId = String.fromEnvironment('FIREBASE_PROJECT_ID');
-  static const _senderId = String.fromEnvironment('FIREBASE_SENDER_ID');
-  static const _iosAppId = String.fromEnvironment('FIREBASE_IOS_APP_ID');
-  static const _androidAppId = String.fromEnvironment('FIREBASE_ANDROID_APP_ID');
+  // Firebase project "club-iraqi". These client identifiers ship inside every app build
+  // (they are not secrets); --dart-define values override them.
+  static const _iosApiKey = String.fromEnvironment('FIREBASE_IOS_API_KEY', defaultValue: 'AIzaSyCQF-taWndSlD0jrkwD5XLUNCCxHE1Nl1A');
+  static const _androidApiKey = String.fromEnvironment('FIREBASE_ANDROID_API_KEY', defaultValue: 'AIzaSyDazql46gaAn84YvNch86Q4J_Oxf-ZVrD4');
+  static const _apiKeyOverride = String.fromEnvironment('FIREBASE_API_KEY');
+  static String get _apiKey => _apiKeyOverride.isNotEmpty ? _apiKeyOverride : (Platform.isIOS ? _iosApiKey : _androidApiKey);
+  static const _projectId = String.fromEnvironment('FIREBASE_PROJECT_ID', defaultValue: 'club-iraqi');
+  static const _senderId = String.fromEnvironment('FIREBASE_SENDER_ID', defaultValue: '533475728485');
+  static const _iosAppId = String.fromEnvironment('FIREBASE_IOS_APP_ID', defaultValue: '1:533475728485:ios:a47b6c7c236f5e2280ba8c');
+  static const _androidAppId = String.fromEnvironment('FIREBASE_ANDROID_APP_ID', defaultValue: '1:533475728485:android:22c0742c50470ee080ba8c');
   static const topic = 'all';
   static const _kEnabled = 'push_enabled';
   static const _kAsked = 'push_asked';
