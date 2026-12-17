@@ -20,7 +20,9 @@ p.update({
     "UIViewControllerBasedStatusBarAppearance": True,
     "UIBackgroundModes": ["remote-notification"],
     "FirebaseAppDelegateProxyEnabled": True,
-    "UISupportedInterfaceOrientations": ["UIInterfaceOrientationPortrait"],
+    # Landscape stays allowed here: the app locks itself to portrait (main.dart) and the
+    # full-screen video player switches to landscape.
+    "UISupportedInterfaceOrientations": ["UIInterfaceOrientationPortrait", "UIInterfaceOrientationLandscapeLeft", "UIInterfaceOrientationLandscapeRight"],
     "UISupportedInterfaceOrientations~ipad": ["UIInterfaceOrientationPortrait", "UIInterfaceOrientationPortraitUpsideDown", "UIInterfaceOrientationLandscapeLeft", "UIInterfaceOrientationLandscapeRight"],
 })
 with open(plist_path, "wb") as f:
