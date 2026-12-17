@@ -20,7 +20,7 @@ p.update({
     "UIViewControllerBasedStatusBarAppearance": True,
     "UIBackgroundModes": ["remote-notification"],
     "FirebaseAppDelegateProxyEnabled": True,
-    "UISupportedInterfaceOrientations": ["UIInterfaceOrientationPortrait", "UIInterfaceOrientationLandscapeLeft", "UIInterfaceOrientationLandscapeRight"],
+    "UISupportedInterfaceOrientations": ["UIInterfaceOrientationPortrait"],
     "UISupportedInterfaceOrientations~ipad": ["UIInterfaceOrientationPortrait", "UIInterfaceOrientationPortraitUpsideDown", "UIInterfaceOrientationLandscapeLeft", "UIInterfaceOrientationLandscapeRight"],
 })
 with open(plist_path, "wb") as f:
@@ -37,6 +37,8 @@ if "CODE_SIGN_ENTITLEMENTS" not in s:
 s = re.sub(r"PRODUCT_BUNDLE_IDENTIFIER = [^;]*RunnerTests;", f"PRODUCT_BUNDLE_IDENTIFIER = {bundle}.RunnerTests;", s)
 s = re.sub(r"PRODUCT_BUNDLE_IDENTIFIER = (?![^;]*RunnerTests)[^;]*;", f"PRODUCT_BUNDLE_IDENTIFIER = {bundle};", s)
 s = re.sub(r"IPHONEOS_DEPLOYMENT_TARGET = [0-9.]+;", "IPHONEOS_DEPLOYMENT_TARGET = 15.0;", s)
+# iPhone only (no iPad build, so no iPad screenshots or iPad review)
+s = re.sub(r'TARGETED_DEVICE_FAMILY = "?[0-9,]+"?;', 'TARGETED_DEVICE_FAMILY = 1;', s)
 pbx.write_text(s)
 
 podfile = root / "ios/Podfile"
