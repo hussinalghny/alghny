@@ -109,15 +109,15 @@ jobs:
           set -e
           export KPASS=$(printf '%s' "$APP_STORE_CONNECT_PRIVATE_KEY" | shasum -a 256 | cut -d' ' -f1)
           REPO="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
-          rm -rf /tmp/sig && if git clone -q --depth 1 -b signing "$REPO" /tmp/sig 2>/dev/null && [ -f /tmp/sig/cert_key.enc ]; then
-            openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:KPASS -in /tmp/sig/cert_key.enc -out /tmp/cert_key.pem
+          rm -rf /tmp/sig && if git clone -q --depth 1 -b signing "$REPO" /tmp/sig 2>/dev/null && [ -f /tmp/sig/cert_key.enc ] \
+             && openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:KPASS -in /tmp/sig/cert_key.enc -out /tmp/cert_key.pem 2>/dev/null; then
             echo "Reusing stored certificate key" | tee -a ci-logs/appstore.txt
           else
             openssl genrsa -out /tmp/cert_key.pem 2048 2>/dev/null
-            mkdir -p /tmp/sig && cd /tmp/sig && rm -rf .git && git init -q && git checkout -q -b signing
+            rm -rf /tmp/sig && mkdir -p /tmp/sig && cd /tmp/sig && git init -q && git checkout -q -b signing
             openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -pass env:KPASS -in /tmp/cert_key.pem -out cert_key.enc
             git add cert_key.enc && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Encrypted distribution certificate key"
-            git push -q "$REPO" signing
+            git push -qf "$REPO" signing
             echo "Created and stored a new certificate key" | tee -a "$GITHUB_WORKSPACE/ci-logs/appstore.txt"
           fi
           { echo 'CERTIFICATE_PRIVATE_KEY<<KEYEOF'; cat /tmp/cert_key.pem; echo 'KEYEOF'; } >> "$GITHUB_ENV"
