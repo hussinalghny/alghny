@@ -1,0 +1,324 @@
+[Thu Dec 17 21:01:28 2026] PHP 8.5.4 Development Server (http://127.0.0.1:8080) started
+[Thu Dec 17 21:01:30 2026] 127.0.0.1:45472 Accepted
+[Thu Dec 17 21:01:30 2026] 127.0.0.1:45472 Closing
+[Thu Dec 17 21:02:13 2026] 127.0.0.1:36432 Accepted
+[Thu Dec 17 21:02:13 2026] 127.0.0.1:36432 Closing
+[Thu Dec 17 21:02:13 2026] 127.0.0.1:36438 Accepted
+[Thu Dec 17 21:02:13 2026] 127.0.0.1:36438 [200]: GET /appweb/flutter_bootstrap.js
+[Thu Dec 17 21:02:13 2026] 127.0.0.1:36438 Closing
+[Thu Dec 17 21:02:13 2026] 127.0.0.1:36448 Accepted
+[Thu Dec 17 21:02:13 2026] 127.0.0.1:36448 [200]: GET /appweb/main.dart.js
+[Thu Dec 17 21:02:13 2026] 127.0.0.1:36448 Closing
+[Thu Dec 17 21:02:14 2026] 127.0.0.1:36462 Accepted
+[Thu Dec 17 21:02:14 2026] 127.0.0.1:36462 [200]: GET /appweb/assets/FontManifest.json
+[Thu Dec 17 21:02:14 2026] 127.0.0.1:36462 Closing
+[Thu Dec 17 21:02:14 2026] 127.0.0.1:36466 Accepted
+[Thu Dec 17 21:02:14 2026] 127.0.0.1:36478 Accepted
+[Thu Dec 17 21:02:14 2026] 127.0.0.1:36466 [200]: GET /appweb/assets/fonts/MaterialIcons-Regular.otf
+[Thu Dec 17 21:02:14 2026] 127.0.0.1:36480 Accepted
+[Thu Dec 17 21:02:14 2026] 127.0.0.1:36466 Closing
+[Thu Dec 17 21:02:14 2026] 127.0.0.1:36478 [200]: GET /appweb/assets/assets/fonts/IBMPlexSansArabic-Regular.ttf
+[Thu Dec 17 21:02:14 2026] 127.0.0.1:36478 Closing
+[Thu Dec 17 21:02:14 2026] 127.0.0.1:36480 [200]: GET /appweb/assets/assets/fonts/IBMPlexSansArabic-SemiBold.ttf
+[Thu Dec 17 21:02:14 2026] 127.0.0.1:36490 Accepted
+[Thu Dec 17 21:02:14 2026] 127.0.0.1:36480 Closing
+[Thu Dec 17 21:02:14 2026] 127.0.0.1:36490 [200]: GET /appweb/assets/assets/fonts/IBMPlexSansArabic-Bold.ttf
+[Thu Dec 17 21:02:14 2026] 127.0.0.1:36490 Closing
+[Thu Dec 17 21:02:15 2026] 127.0.0.1:36496 Accepted
+[Thu Dec 17 21:02:15 2026] 127.0.0.1:36496 Closing
+[Thu Dec 17 21:02:15 2026] 127.0.0.1:36508 Accepted
+[Thu Dec 17 21:02:15 2026] 127.0.0.1:36508 [200]: GET /uploads/shots/s1.jpg
+[Thu Dec 17 21:02:15 2026] 127.0.0.1:36508 Closing
+[Thu Dec 17 21:02:15 2026] 127.0.0.1:36522 Accepted
+[Thu Dec 17 21:02:15 2026] 127.0.0.1:36522 [200]: GET /appweb/assets/AssetManifest.bin.json
+[Thu Dec 17 21:02:15 2026] 127.0.0.1:36522 Closing
+[Thu Dec 17 21:02:15 2026] 127.0.0.1:36524 Accepted
+[Thu Dec 17 21:02:15 2026] 127.0.0.1:36524 Closing
+[Thu Dec 17 21:02:16 2026] 127.0.0.1:36534 Accepted
+[Thu Dec 17 21:02:16 2026] 127.0.0.1:36534 [200]: GET /appweb/assets/assets/images/logo.png
+[Thu Dec 17 21:02:16 2026] 127.0.0.1:36534 Closing
+[Thu Dec 17 21:02:24 2026] 127.0.0.1:56628 Accepted
+[Thu Dec 17 21:02:24 2026] 127.0.0.1:56628 Closing
+[Thu Dec 17 21:02:24 2026] 127.0.0.1:56636 Accepted
+[Thu Dec 17 21:02:24 2026] 127.0.0.1:56636 [200]: GET /appweb/flutter_bootstrap.js
+[Thu Dec 17 21:02:24 2026] 127.0.0.1:56636 Closing
+[Thu Dec 17 21:02:24 2026] 127.0.0.1:56644 Accepted
+[Thu Dec 17 21:02:24 2026] 127.0.0.1:56644 [200]: GET /appweb/main.dart.js
+[Thu Dec 17 21:02:24 2026] 127.0.0.1:56644 Closing
+[Thu Dec 17 21:02:24 2026] 127.0.0.1:56652 Accepted
+[Thu Dec 17 21:02:24 2026] 127.0.0.1:56652 [200]: GET /appweb/assets/FontManifest.json
+[Thu Dec 17 21:02:24 2026] 127.0.0.1:56652 Closing
+[Thu Dec 17 21:02:24 2026] 127.0.0.1:56656 Accepted
+[Thu Dec 17 21:02:24 2026] 127.0.0.1:56668 Accepted
+[Thu Dec 17 21:02:24 2026] 127.0.0.1:56656 [200]: GET /appweb/assets/fonts/MaterialIcons-Regular.otf
+[Thu Dec 17 21:02:24 2026] 127.0.0.1:56672 Accepted
+[Thu Dec 17 21:02:24 2026] 127.0.0.1:56656 Closing
+[Thu Dec 17 21:02:24 2026] 127.0.0.1:56668 [200]: GET /appweb/assets/assets/fonts/IBMPlexSansArabic-Regular.ttf
+[Thu Dec 17 21:02:24 2026] 127.0.0.1:56668 Closing
+[Thu Dec 17 21:02:24 2026] 127.0.0.1:56672 [200]: GET /appweb/assets/assets/fonts/IBMPlexSansArabic-SemiBold.ttf
+[Thu Dec 17 21:02:24 2026] 127.0.0.1:56680 Accepted
+[Thu Dec 17 21:02:24 2026] 127.0.0.1:56672 Closing
+[Thu Dec 17 21:02:24 2026] 127.0.0.1:56680 [200]: GET /appweb/assets/assets/fonts/IBMPlexSansArabic-Bold.ttf
+[Thu Dec 17 21:02:24 2026] 127.0.0.1:56680 Closing
+[Thu Dec 17 21:02:24 2026] 127.0.0.1:56692 Accepted
+[Thu Dec 17 21:02:24 2026] 127.0.0.1:56692 [200]: GET /appweb/assets/AssetManifest.bin.json
+[Thu Dec 17 21:02:24 2026] 127.0.0.1:56692 Closing
+[Thu Dec 17 21:02:25 2026] 127.0.0.1:56702 Accepted
+[Thu Dec 17 21:02:25 2026] 127.0.0.1:56702 Closing
+[Thu Dec 17 21:02:25 2026] 127.0.0.1:56704 Accepted
+[Thu Dec 17 21:02:25 2026] 127.0.0.1:56704 [200]: GET /appweb/assets/assets/images/logo.png
+[Thu Dec 17 21:02:25 2026] 127.0.0.1:56704 Closing
+[Thu Dec 17 21:02:25 2026] 127.0.0.1:56718 Accepted
+[Thu Dec 17 21:02:25 2026] 127.0.0.1:56718 [200]: GET /uploads/shots/v1.jpg
+[Thu Dec 17 21:02:25 2026] 127.0.0.1:56718 Closing
+[Thu Dec 17 21:02:25 2026] 127.0.0.1:56732 Accepted
+[Thu Dec 17 21:02:25 2026] 127.0.0.1:56732 [200]: GET /uploads/shots/s1.jpg
+[Thu Dec 17 21:02:25 2026] 127.0.0.1:56732 Closing
+[Thu Dec 17 21:02:25 2026] 127.0.0.1:56748 Accepted
+[Thu Dec 17 21:02:25 2026] 127.0.0.1:56748 [200]: GET /uploads/shots/s2.jpg
+[Thu Dec 17 21:02:25 2026] 127.0.0.1:56748 Closing
+[Thu Dec 17 21:02:25 2026] 127.0.0.1:56764 Accepted
+[Thu Dec 17 21:02:25 2026] 127.0.0.1:56764 [200]: GET /uploads/shots/s3.jpg
+[Thu Dec 17 21:02:25 2026] 127.0.0.1:56764 Closing
+[Thu Dec 17 21:02:25 2026] 127.0.0.1:56778 Accepted
+[Thu Dec 17 21:02:25 2026] 127.0.0.1:56778 [200]: GET /uploads/shots/s4.jpg
+[Thu Dec 17 21:02:25 2026] 127.0.0.1:56778 Closing
+[Thu Dec 17 21:02:25 2026] 127.0.0.1:56786 Accepted
+[Thu Dec 17 21:02:25 2026] 127.0.0.1:56786 [200]: GET /uploads/shots/v2.jpg
+[Thu Dec 17 21:02:25 2026] 127.0.0.1:56786 Closing
+[Thu Dec 17 21:02:25 2026] 127.0.0.1:56796 Accepted
+[Thu Dec 17 21:02:25 2026] 127.0.0.1:56796 [200]: GET /uploads/shots/v3.jpg
+[Thu Dec 17 21:02:25 2026] 127.0.0.1:56796 Closing
+[Thu Dec 17 21:02:31 2026] 127.0.0.1:40582 Accepted
+[Thu Dec 17 21:02:31 2026] 127.0.0.1:40582 Closing
+[Thu Dec 17 21:02:31 2026] 127.0.0.1:40590 Accepted
+[Thu Dec 17 21:02:31 2026] 127.0.0.1:40590 [200]: GET /appweb/flutter_bootstrap.js
+[Thu Dec 17 21:02:31 2026] 127.0.0.1:40590 Closing
+[Thu Dec 17 21:02:31 2026] 127.0.0.1:40600 Accepted
+[Thu Dec 17 21:02:31 2026] 127.0.0.1:40600 [200]: GET /appweb/main.dart.js
+[Thu Dec 17 21:02:31 2026] 127.0.0.1:40600 Closing
+[Thu Dec 17 21:02:32 2026] 127.0.0.1:40616 Accepted
+[Thu Dec 17 21:02:32 2026] 127.0.0.1:40616 [200]: GET /appweb/assets/FontManifest.json
+[Thu Dec 17 21:02:32 2026] 127.0.0.1:40616 Closing
+[Thu Dec 17 21:02:32 2026] 127.0.0.1:40624 Accepted
+[Thu Dec 17 21:02:32 2026] 127.0.0.1:40624 [200]: GET /appweb/assets/fonts/MaterialIcons-Regular.otf
+[Thu Dec 17 21:02:32 2026] 127.0.0.1:40624 Closing
+[Thu Dec 17 21:02:32 2026] 127.0.0.1:40638 Accepted
+[Thu Dec 17 21:02:32 2026] 127.0.0.1:40654 Accepted
+[Thu Dec 17 21:02:32 2026] 127.0.0.1:40668 Accepted
+[Thu Dec 17 21:02:32 2026] 127.0.0.1:40638 [200]: GET /appweb/assets/assets/fonts/IBMPlexSansArabic-Regular.ttf
+[Thu Dec 17 21:02:32 2026] 127.0.0.1:40654 [200]: GET /appweb/assets/assets/fonts/IBMPlexSansArabic-SemiBold.ttf
+[Thu Dec 17 21:02:32 2026] 127.0.0.1:40668 [200]: GET /appweb/assets/assets/fonts/IBMPlexSansArabic-Bold.ttf
+[Thu Dec 17 21:02:32 2026] 127.0.0.1:40638 Closing
+[Thu Dec 17 21:02:32 2026] 127.0.0.1:40654 Closing
+[Thu Dec 17 21:02:32 2026] 127.0.0.1:40668 Closing
+[Thu Dec 17 21:02:32 2026] 127.0.0.1:40670 Accepted
+[Thu Dec 17 21:02:32 2026] 127.0.0.1:40670 Closing
+[Thu Dec 17 21:02:32 2026] 127.0.0.1:40682 Accepted
+[Thu Dec 17 21:02:32 2026] 127.0.0.1:40682 [200]: GET /uploads/shots/p1.jpg
+[Thu Dec 17 21:02:32 2026] 127.0.0.1:40682 Closing
+[Thu Dec 17 21:02:32 2026] 127.0.0.1:40694 Accepted
+[Thu Dec 17 21:02:32 2026] 127.0.0.1:40694 [200]: GET /uploads/shots/v2.jpg
+[Thu Dec 17 21:02:32 2026] 127.0.0.1:40694 Closing
+[Thu Dec 17 21:02:33 2026] 127.0.0.1:40698 Accepted
+[Thu Dec 17 21:02:33 2026] 127.0.0.1:40698 [200]: GET /uploads/shots/v3.jpg
+[Thu Dec 17 21:02:33 2026] 127.0.0.1:40698 Closing
+[Thu Dec 17 21:02:39 2026] 127.0.0.1:54562 Accepted
+[Thu Dec 17 21:02:39 2026] 127.0.0.1:54562 Closing
+[Thu Dec 17 21:02:39 2026] 127.0.0.1:54564 Accepted
+[Thu Dec 17 21:02:39 2026] 127.0.0.1:54564 [200]: GET /appweb/flutter_bootstrap.js
+[Thu Dec 17 21:02:39 2026] 127.0.0.1:54564 Closing
+[Thu Dec 17 21:02:39 2026] 127.0.0.1:54568 Accepted
+[Thu Dec 17 21:02:39 2026] 127.0.0.1:54568 [200]: GET /appweb/main.dart.js
+[Thu Dec 17 21:02:39 2026] 127.0.0.1:54568 Closing
+[Thu Dec 17 21:02:40 2026] 127.0.0.1:54576 Accepted
+[Thu Dec 17 21:02:40 2026] 127.0.0.1:54576 [200]: GET /appweb/assets/FontManifest.json
+[Thu Dec 17 21:02:40 2026] 127.0.0.1:54576 Closing
+[Thu Dec 17 21:02:40 2026] 127.0.0.1:54580 Accepted
+[Thu Dec 17 21:02:40 2026] 127.0.0.1:54580 [200]: GET /appweb/assets/fonts/MaterialIcons-Regular.otf
+[Thu Dec 17 21:02:40 2026] 127.0.0.1:54586 Accepted
+[Thu Dec 17 21:02:40 2026] 127.0.0.1:54580 Closing
+[Thu Dec 17 21:02:40 2026] 127.0.0.1:54590 Accepted
+[Thu Dec 17 21:02:40 2026] 127.0.0.1:54586 [200]: GET /appweb/assets/assets/fonts/IBMPlexSansArabic-Regular.ttf
+[Thu Dec 17 21:02:40 2026] 127.0.0.1:54596 Accepted
+[Thu Dec 17 21:02:40 2026] 127.0.0.1:54586 Closing
+[Thu Dec 17 21:02:40 2026] 127.0.0.1:54590 [200]: GET /appweb/assets/assets/fonts/IBMPlexSansArabic-SemiBold.ttf
+[Thu Dec 17 21:02:40 2026] 127.0.0.1:54590 Closing
+[Thu Dec 17 21:02:40 2026] 127.0.0.1:54596 [200]: GET /appweb/assets/assets/fonts/IBMPlexSansArabic-Bold.ttf
+[Thu Dec 17 21:02:40 2026] 127.0.0.1:54596 Closing
+[Thu Dec 17 21:02:40 2026] 127.0.0.1:54612 Accepted
+[Thu Dec 17 21:02:40 2026] 127.0.0.1:54612 Closing
+[Thu Dec 17 21:02:40 2026] 127.0.0.1:54618 Accepted
+[Thu Dec 17 21:02:40 2026] 127.0.0.1:54618 [200]: GET /uploads/shots/a1.jpg
+[Thu Dec 17 21:02:40 2026] 127.0.0.1:54618 Closing
+[Thu Dec 17 21:02:40 2026] 127.0.0.1:54630 Accepted
+[Thu Dec 17 21:02:40 2026] 127.0.0.1:54630 [200]: GET /uploads/shots/a2.jpg
+[Thu Dec 17 21:02:40 2026] 127.0.0.1:54630 Closing
+[Thu Dec 17 21:02:40 2026] 127.0.0.1:54644 Accepted
+[Thu Dec 17 21:02:40 2026] 127.0.0.1:54644 [200]: GET /uploads/shots/a3.jpg
+[Thu Dec 17 21:02:40 2026] 127.0.0.1:54644 Closing
+[Thu Dec 17 21:02:47 2026] 127.0.0.1:54650 Accepted
+[Thu Dec 17 21:02:47 2026] 127.0.0.1:54650 Closing
+[Thu Dec 17 21:02:47 2026] 127.0.0.1:54664 Accepted
+[Thu Dec 17 21:02:47 2026] 127.0.0.1:54664 [200]: GET /appweb/flutter_bootstrap.js
+[Thu Dec 17 21:02:47 2026] 127.0.0.1:54664 Closing
+[Thu Dec 17 21:02:47 2026] 127.0.0.1:54680 Accepted
+[Thu Dec 17 21:02:47 2026] 127.0.0.1:54680 [200]: GET /appweb/main.dart.js
+[Thu Dec 17 21:02:47 2026] 127.0.0.1:54680 Closing
+[Thu Dec 17 21:02:47 2026] 127.0.0.1:54692 Accepted
+[Thu Dec 17 21:02:47 2026] 127.0.0.1:54692 [200]: GET /appweb/assets/FontManifest.json
+[Thu Dec 17 21:02:47 2026] 127.0.0.1:54692 Closing
+[Thu Dec 17 21:02:47 2026] 127.0.0.1:54700 Accepted
+[Thu Dec 17 21:02:47 2026] 127.0.0.1:54700 [200]: GET /appweb/assets/fonts/MaterialIcons-Regular.otf
+[Thu Dec 17 21:02:47 2026] 127.0.0.1:54700 Closing
+[Thu Dec 17 21:02:47 2026] 127.0.0.1:54702 Accepted
+[Thu Dec 17 21:02:47 2026] 127.0.0.1:54702 [200]: GET /appweb/assets/assets/fonts/IBMPlexSansArabic-Regular.ttf
+[Thu Dec 17 21:02:47 2026] 127.0.0.1:54702 Closing
+[Thu Dec 17 21:02:47 2026] 127.0.0.1:54704 Accepted
+[Thu Dec 17 21:02:47 2026] 127.0.0.1:54716 Accepted
+[Thu Dec 17 21:02:47 2026] 127.0.0.1:54704 [200]: GET /appweb/assets/assets/fonts/IBMPlexSansArabic-SemiBold.ttf
+[Thu Dec 17 21:02:47 2026] 127.0.0.1:54716 [200]: GET /appweb/assets/assets/fonts/IBMPlexSansArabic-Bold.ttf
+[Thu Dec 17 21:02:47 2026] 127.0.0.1:54704 Closing
+[Thu Dec 17 21:02:47 2026] 127.0.0.1:54716 Closing
+[Thu Dec 17 21:02:47 2026] 127.0.0.1:54726 Accepted
+[Thu Dec 17 21:02:47 2026] 127.0.0.1:54726 Closing
+[Thu Dec 17 21:02:47 2026] 127.0.0.1:54740 Accepted
+[Thu Dec 17 21:02:47 2026] 127.0.0.1:54740 [200]: GET /uploads/shots/v1.jpg
+[Thu Dec 17 21:02:47 2026] 127.0.0.1:54740 Closing
+[Thu Dec 17 21:02:48 2026] 127.0.0.1:54750 Accepted
+[Thu Dec 17 21:02:48 2026] 127.0.0.1:54750 [200]: GET /uploads/shots/s2.jpg
+[Thu Dec 17 21:02:48 2026] 127.0.0.1:54750 Closing
+[Thu Dec 17 21:02:48 2026] 127.0.0.1:54766 Accepted
+[Thu Dec 17 21:02:48 2026] 127.0.0.1:54766 [200]: GET /uploads/shots/s1.jpg
+[Thu Dec 17 21:02:48 2026] 127.0.0.1:54766 Closing
+[Thu Dec 17 21:02:48 2026] 127.0.0.1:54782 Accepted
+[Thu Dec 17 21:02:48 2026] 127.0.0.1:54782 Closing
+[Thu Dec 17 21:02:56 2026] 127.0.0.1:34610 Accepted
+[Thu Dec 17 21:02:56 2026] 127.0.0.1:34610 Closing
+[Thu Dec 17 21:02:56 2026] 127.0.0.1:34614 Accepted
+[Thu Dec 17 21:02:56 2026] 127.0.0.1:34614 [200]: GET /appweb/flutter_bootstrap.js
+[Thu Dec 17 21:02:56 2026] 127.0.0.1:34614 Closing
+[Thu Dec 17 21:02:56 2026] 127.0.0.1:34620 Accepted
+[Thu Dec 17 21:02:56 2026] 127.0.0.1:34620 [200]: GET /appweb/main.dart.js
+[Thu Dec 17 21:02:56 2026] 127.0.0.1:34620 Closing
+[Thu Dec 17 21:02:56 2026] 127.0.0.1:34626 Accepted
+[Thu Dec 17 21:02:56 2026] 127.0.0.1:34626 [200]: GET /appweb/assets/FontManifest.json
+[Thu Dec 17 21:02:56 2026] 127.0.0.1:34626 Closing
+[Thu Dec 17 21:02:56 2026] 127.0.0.1:34638 Accepted
+[Thu Dec 17 21:02:56 2026] 127.0.0.1:34648 Accepted
+[Thu Dec 17 21:02:56 2026] 127.0.0.1:34638 [200]: GET /appweb/assets/fonts/MaterialIcons-Regular.otf
+[Thu Dec 17 21:02:56 2026] 127.0.0.1:34662 Accepted
+[Thu Dec 17 21:02:56 2026] 127.0.0.1:34648 [200]: GET /appweb/assets/assets/fonts/IBMPlexSansArabic-Regular.ttf
+[Thu Dec 17 21:02:56 2026] 127.0.0.1:34638 Closing
+[Thu Dec 17 21:02:56 2026] 127.0.0.1:34664 Accepted
+[Thu Dec 17 21:02:56 2026] 127.0.0.1:34648 Closing
+[Thu Dec 17 21:02:56 2026] 127.0.0.1:34662 [200]: GET /appweb/assets/assets/fonts/IBMPlexSansArabic-SemiBold.ttf
+[Thu Dec 17 21:02:56 2026] 127.0.0.1:34662 Closing
+[Thu Dec 17 21:02:56 2026] 127.0.0.1:34664 [200]: GET /appweb/assets/assets/fonts/IBMPlexSansArabic-Bold.ttf
+[Thu Dec 17 21:02:56 2026] 127.0.0.1:34664 Closing
+[Thu Dec 17 21:02:57 2026] 127.0.0.1:34668 Accepted
+[Thu Dec 17 21:02:57 2026] 127.0.0.1:34668 Closing
+[Thu Dec 17 21:02:57 2026] 127.0.0.1:34670 Accepted
+[Thu Dec 17 21:02:57 2026] 127.0.0.1:34670 [200]: GET /uploads/shots/p1.jpg
+[Thu Dec 17 21:02:57 2026] 127.0.0.1:34670 Closing
+[Thu Dec 17 21:02:57 2026] 127.0.0.1:34680 Accepted
+[Thu Dec 17 21:02:57 2026] 127.0.0.1:34680 [200]: GET /uploads/shots/p2.jpg
+[Thu Dec 17 21:02:57 2026] 127.0.0.1:34680 Closing
+[Thu Dec 17 21:02:57 2026] 127.0.0.1:34682 Accepted
+[Thu Dec 17 21:02:57 2026] 127.0.0.1:34682 [200]: GET /uploads/shots/p3.jpg
+[Thu Dec 17 21:02:57 2026] 127.0.0.1:34682 Closing
+[Thu Dec 17 21:02:57 2026] 127.0.0.1:34688 Accepted
+[Thu Dec 17 21:02:57 2026] 127.0.0.1:34688 [200]: GET /uploads/shots/p4.jpg
+[Thu Dec 17 21:02:57 2026] 127.0.0.1:34688 Closing
+[Thu Dec 17 21:03:04 2026] 127.0.0.1:50402 Accepted
+[Thu Dec 17 21:03:04 2026] 127.0.0.1:50402 Closing
+[Thu Dec 17 21:03:04 2026] 127.0.0.1:50416 Accepted
+[Thu Dec 17 21:03:04 2026] 127.0.0.1:50416 [200]: GET /appweb/flutter_bootstrap.js
+[Thu Dec 17 21:03:04 2026] 127.0.0.1:50416 Closing
+[Thu Dec 17 21:03:04 2026] 127.0.0.1:50422 Accepted
+[Thu Dec 17 21:03:04 2026] 127.0.0.1:50422 [200]: GET /appweb/main.dart.js
+[Thu Dec 17 21:03:04 2026] 127.0.0.1:50422 Closing
+[Thu Dec 17 21:03:04 2026] 127.0.0.1:50434 Accepted
+[Thu Dec 17 21:03:04 2026] 127.0.0.1:50434 [200]: GET /appweb/assets/FontManifest.json
+[Thu Dec 17 21:03:04 2026] 127.0.0.1:50434 Closing
+[Thu Dec 17 21:03:04 2026] 127.0.0.1:50438 Accepted
+[Thu Dec 17 21:03:04 2026] 127.0.0.1:50446 Accepted
+[Thu Dec 17 21:03:04 2026] 127.0.0.1:50438 [200]: GET /appweb/assets/fonts/MaterialIcons-Regular.otf
+[Thu Dec 17 21:03:04 2026] 127.0.0.1:50438 Closing
+[Thu Dec 17 21:03:04 2026] 127.0.0.1:50454 Accepted
+[Thu Dec 17 21:03:04 2026] 127.0.0.1:50446 [200]: GET /appweb/assets/assets/fonts/IBMPlexSansArabic-Regular.ttf
+[Thu Dec 17 21:03:04 2026] 127.0.0.1:50462 Accepted
+[Thu Dec 17 21:03:04 2026] 127.0.0.1:50446 Closing
+[Thu Dec 17 21:03:04 2026] 127.0.0.1:50454 [200]: GET /appweb/assets/assets/fonts/IBMPlexSansArabic-SemiBold.ttf
+[Thu Dec 17 21:03:04 2026] 127.0.0.1:50454 Closing
+[Thu Dec 17 21:03:04 2026] 127.0.0.1:50462 [200]: GET /appweb/assets/assets/fonts/IBMPlexSansArabic-Bold.ttf
+[Thu Dec 17 21:03:04 2026] 127.0.0.1:50462 Closing
+[Thu Dec 17 21:03:05 2026] 127.0.0.1:50472 Accepted
+[Thu Dec 17 21:03:05 2026] 127.0.0.1:50472 Closing
+[Thu Dec 17 21:03:05 2026] 127.0.0.1:50482 Accepted
+[Thu Dec 17 21:03:05 2026] 127.0.0.1:50482 [200]: GET /uploads/shots/a1.jpg
+[Thu Dec 17 21:03:05 2026] 127.0.0.1:50482 Closing
+[Thu Dec 17 21:03:05 2026] 127.0.0.1:50484 Accepted
+[Thu Dec 17 21:03:05 2026] 127.0.0.1:50484 [200]: GET /uploads/shots/a2.jpg
+[Thu Dec 17 21:03:05 2026] 127.0.0.1:50484 Closing
+[Thu Dec 17 21:03:05 2026] 127.0.0.1:50496 Accepted
+[Thu Dec 17 21:03:05 2026] 127.0.0.1:50496 [200]: GET /uploads/shots/a3.jpg
+[Thu Dec 17 21:03:05 2026] 127.0.0.1:50496 Closing
+[Thu Dec 17 21:03:05 2026] 127.0.0.1:50500 Accepted
+[Thu Dec 17 21:03:05 2026] 127.0.0.1:50500 [200]: GET /uploads/shots/a4.jpg
+[Thu Dec 17 21:03:05 2026] 127.0.0.1:50500 Closing
+[Thu Dec 17 21:03:05 2026] 127.0.0.1:50510 Accepted
+[Thu Dec 17 21:03:05 2026] 127.0.0.1:50510 [200]: GET /uploads/shots/a5.jpg
+[Thu Dec 17 21:03:05 2026] 127.0.0.1:50510 Closing
+[Thu Dec 17 21:03:11 2026] 127.0.0.1:42514 Accepted
+[Thu Dec 17 21:03:11 2026] 127.0.0.1:42514 Closing
+[Thu Dec 17 21:03:11 2026] 127.0.0.1:42522 Accepted
+[Thu Dec 17 21:03:11 2026] 127.0.0.1:42522 [200]: GET /appweb/flutter_bootstrap.js
+[Thu Dec 17 21:03:11 2026] 127.0.0.1:42522 Closing
+[Thu Dec 17 21:03:11 2026] 127.0.0.1:42528 Accepted
+[Thu Dec 17 21:03:11 2026] 127.0.0.1:42528 [200]: GET /appweb/main.dart.js
+[Thu Dec 17 21:03:11 2026] 127.0.0.1:42528 Closing
+[Thu Dec 17 21:03:12 2026] 127.0.0.1:42534 Accepted
+[Thu Dec 17 21:03:12 2026] 127.0.0.1:42534 [200]: GET /appweb/assets/FontManifest.json
+[Thu Dec 17 21:03:12 2026] 127.0.0.1:42534 Closing
+[Thu Dec 17 21:03:12 2026] 127.0.0.1:42536 Accepted
+[Thu Dec 17 21:03:12 2026] 127.0.0.1:42536 [200]: GET /appweb/assets/fonts/MaterialIcons-Regular.otf
+[Thu Dec 17 21:03:12 2026] 127.0.0.1:42544 Accepted
+[Thu Dec 17 21:03:12 2026] 127.0.0.1:42536 Closing
+[Thu Dec 17 21:03:12 2026] 127.0.0.1:42560 Accepted
+[Thu Dec 17 21:03:12 2026] 127.0.0.1:42544 [200]: GET /appweb/assets/assets/fonts/IBMPlexSansArabic-Regular.ttf
+[Thu Dec 17 21:03:12 2026] 127.0.0.1:42572 Accepted
+[Thu Dec 17 21:03:12 2026] 127.0.0.1:42544 Closing
+[Thu Dec 17 21:03:12 2026] 127.0.0.1:42560 [200]: GET /appweb/assets/assets/fonts/IBMPlexSansArabic-SemiBold.ttf
+[Thu Dec 17 21:03:12 2026] 127.0.0.1:42560 Closing
+[Thu Dec 17 21:03:12 2026] 127.0.0.1:42572 [200]: GET /appweb/assets/assets/fonts/IBMPlexSansArabic-Bold.ttf
+[Thu Dec 17 21:03:12 2026] 127.0.0.1:42572 Closing
+[Thu Dec 17 21:03:12 2026] 127.0.0.1:42582 Accepted
+[Thu Dec 17 21:03:12 2026] 127.0.0.1:42582 [200]: GET /appweb/assets/AssetManifest.bin.json
+[Thu Dec 17 21:03:12 2026] 127.0.0.1:42582 Closing
+[Thu Dec 17 21:03:12 2026] 127.0.0.1:42594 Accepted
+[Thu Dec 17 21:03:12 2026] 127.0.0.1:42594 Closing
+[Thu Dec 17 21:03:12 2026] 127.0.0.1:42610 Accepted
+[Thu Dec 17 21:03:12 2026] 127.0.0.1:42610 [200]: GET /appweb/assets/assets/images/logo.png
+[Thu Dec 17 21:03:12 2026] 127.0.0.1:42610 Closing
+[Thu Dec 17 21:03:12 2026] 127.0.0.1:42624 Accepted
+[Thu Dec 17 21:03:12 2026] 127.0.0.1:42624 [200]: GET /uploads/shots/v1.jpg
+[Thu Dec 17 21:03:12 2026] 127.0.0.1:42624 Closing
+[Thu Dec 17 21:03:12 2026] 127.0.0.1:42632 Accepted
+[Thu Dec 17 21:03:12 2026] 127.0.0.1:42632 [200]: GET /uploads/shots/s1.jpg
+[Thu Dec 17 21:03:12 2026] 127.0.0.1:42632 Closing
+[Thu Dec 17 21:03:12 2026] 127.0.0.1:42636 Accepted
+[Thu Dec 17 21:03:12 2026] 127.0.0.1:42636 [200]: GET /uploads/shots/s2.jpg
+[Thu Dec 17 21:03:12 2026] 127.0.0.1:42636 Closing
+[Thu Dec 17 21:03:12 2026] 127.0.0.1:42646 Accepted
+[Thu Dec 17 21:03:12 2026] 127.0.0.1:42646 [200]: GET /uploads/shots/s3.jpg
+[Thu Dec 17 21:03:12 2026] 127.0.0.1:42646 Closing
+[Thu Dec 17 21:03:12 2026] 127.0.0.1:42656 Accepted
+[Thu Dec 17 21:03:12 2026] 127.0.0.1:42656 [200]: GET /uploads/shots/s4.jpg
+[Thu Dec 17 21:03:12 2026] 127.0.0.1:42656 Closing
+[Thu Dec 17 21:03:12 2026] 127.0.0.1:42666 Accepted
+[Thu Dec 17 21:03:12 2026] 127.0.0.1:42666 [200]: GET /uploads/shots/v2.jpg
+[Thu Dec 17 21:03:12 2026] 127.0.0.1:42666 Closing
+[Thu Dec 17 21:03:12 2026] 127.0.0.1:42676 Accepted
+[Thu Dec 17 21:03:12 2026] 127.0.0.1:42676 [200]: GET /uploads/shots/v3.jpg
+[Thu Dec 17 21:03:12 2026] 127.0.0.1:42676 Closing

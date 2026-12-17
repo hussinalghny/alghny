@@ -1,0 +1,20 @@
+console: Injecting <script> tag. Using callback.
+console: [.WebGL-0x222c04752a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+console: [.WebGL-0x222c04752a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+console: [.WebGL-0x222c04752a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+console: [.WebGL-0x222c04752a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+saved 1-reels (1206, 2358)
+console: Injecting <script> tag. Using callback.
+saved 2-home (1206, 2358)
+console: Injecting <script> tag. Using callback.
+saved 3-program (1206, 2358)
+console: Injecting <script> tag. Using callback.
+saved 4-article (1206, 2358)
+console: Injecting <script> tag. Using callback.
+saved 5-video (1206, 2358)
+console: Injecting <script> tag. Using callback.
+saved 6-programs (1206, 2358)
+console: Injecting <script> tag. Using callback.
+saved 7-articles (1206, 2358)
+console: Injecting <script> tag. Using callback.
+saved 8-home-dark (1206, 2358)
