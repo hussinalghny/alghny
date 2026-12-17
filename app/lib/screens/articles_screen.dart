@@ -42,7 +42,7 @@ class ArticleScreen extends ConsumerWidget {
             Text(a.title, style: tt.headlineLarge),
             const SizedBox(height: 8),
             Text([if (a.author != null) a.author!, timeAgo(context, a.publishedAt), '${a.readingMinutes} ${context.t('min_read')}'].join(' · '), style: tt.bodySmall),
-            if (a.cover != null) ...[const SizedBox(height: 18), Thumb(url: a.cover, radius: 20)],
+            if (a.cover != null) ...[const SizedBox(height: 18), ThumbImage(url: a.cover, radius: 20)],
             const SizedBox(height: 20),
             MarkdownLite(a.body ?? ''),
             const SizedBox(height: 10),

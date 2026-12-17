@@ -142,7 +142,7 @@ class _ShortPageState extends State<_ShortPage> {
         if (ready)
           FittedBox(fit: BoxFit.cover, child: SizedBox(width: _c!.value.size.width, height: _c!.value.size.height, child: VideoPlayer(_c!)))
         else
-          Thumb(url: v.thumbnail, aspect: 9 / 16, radius: 0),
+          ThumbImage(url: v.thumbnail, aspect: 9 / 16, radius: 0),
         if (!ready) const Center(child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2)),
         if (_paused) const Center(child: Icon(Icons.play_arrow_rounded, color: Colors.white70, size: 80)),
         const DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(begin: Alignment.bottomCenter, end: Alignment.center, colors: [Color(0xCC000000), Color(0x00000000)]))),

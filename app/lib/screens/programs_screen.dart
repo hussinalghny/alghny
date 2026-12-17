@@ -52,7 +52,7 @@ class ProgramScreen extends ConsumerWidget {
         data: (d) {
           final (p, eps) = d;
           return ListView(padding: const EdgeInsets.fromLTRB(18, 0, 18, 30), children: [
-            Center(child: SizedBox(width: 200, child: Thumb(url: p.cover, aspect: 1, radius: 24, label: p.cover == null ? p.title : null))),
+            Center(child: SizedBox(width: 200, child: ThumbImage(url: p.cover, aspect: 1, radius: 24, label: p.cover == null ? p.title : null))),
             const SizedBox(height: 16),
             Text(p.title, style: tt.headlineLarge, textAlign: TextAlign.center),
             if (p.host != null) Text('${context.t('host')}: ${p.host}', style: tt.bodySmall, textAlign: TextAlign.center),

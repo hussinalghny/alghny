@@ -30,7 +30,7 @@ class VideoScreen extends ConsumerWidget {
             if (v.videoUrl == null)
               const SizedBox.shrink()
             else if (v.isExternal)
-              Thumb(
+              ThumbImage(
                 url: v.thumbnail,
                 radius: 0,
                 child: Container(
@@ -84,7 +84,7 @@ class VideoScreen extends ConsumerWidget {
                   child: InkWell(
                     onTap: () => context.pushReplacement(r.isShort ? '/shorts?start=${r.id}' : '/video/${r.id}'),
                     child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      SizedBox(width: 150, child: Thumb(url: r.thumbnail, radius: 12, child: Stack(children: [DurationBadge(r.duration)]))),
+                      SizedBox(width: 150, child: ThumbImage(url: r.thumbnail, radius: 12, child: Stack(children: [DurationBadge(r.duration)]))),
                       const SizedBox(width: 12),
                       Expanded(
                         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

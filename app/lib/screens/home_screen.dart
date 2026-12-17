@@ -36,7 +36,7 @@ class HomeScreen extends ConsumerWidget {
                   padding: const EdgeInsets.fromLTRB(18, 6, 18, 0),
                   child: GestureDetector(
                     onTap: () => context.push('/video/${hero.id}'),
-                    child: Thumb(
+                    child: ThumbImage(
                       url: hero.thumbnail,
                       aspect: 4 / 5,
                       radius: 26,

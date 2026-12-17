@@ -47,8 +47,8 @@ bool requireAuth(BuildContext context, WidgetRef ref) {
   return false;
 }
 
-class Thumb extends StatelessWidget {
-  const Thumb({super.key, this.url, this.radius = 16, this.aspect = 16 / 9, this.child, this.label});
+class ThumbImage extends StatelessWidget {
+  const ThumbImage({super.key, this.url, this.radius = 16, this.aspect = 16 / 9, this.child, this.label});
   final String? url;
   final double radius;
   final double aspect;
@@ -134,7 +134,7 @@ class VideoCard extends StatelessWidget {
       child: InkWell(
         onTap: () => context.push(v.isShort ? '/shorts?start=${v.id}' : '/video/${v.id}'),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Thumb(url: v.thumbnail, child: Stack(children: [DurationBadge(v.duration)])),
+          ThumbImage(url: v.thumbnail, child: Stack(children: [DurationBadge(v.duration)])),
           const SizedBox(height: 8),
           Text(v.title, maxLines: 2, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: 2),
@@ -155,7 +155,7 @@ class ShortCard extends StatelessWidget {
       width: width,
       child: GestureDetector(
         onTap: () => context.push('/shorts?start=${v.id}'),
-        child: Thumb(
+        child: ThumbImage(
           url: v.thumbnail,
           aspect: 9 / 16,
           radius: 18,
@@ -182,7 +182,7 @@ class ProgramCard extends StatelessWidget {
       child: InkWell(
         onTap: () => context.push('/program/${p.id}'),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Thumb(url: p.cover, aspect: 1, radius: 20, label: p.cover == null ? p.title : null),
+          ThumbImage(url: p.cover, aspect: 1, radius: 20, label: p.cover == null ? p.title : null),
           const SizedBox(height: 8),
           Text(p.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.titleMedium),
           Text('${p.episodes} ${context.t('episodes')}${p.host != null ? ' · ${p.host}' : ''}', maxLines: 1, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.bodySmall),
@@ -212,7 +212,7 @@ class ArticleTile extends StatelessWidget {
             ]),
           ),
           const SizedBox(width: 14),
-          SizedBox(width: 104, child: Thumb(url: a.cover, aspect: 1, radius: 14)),
+          SizedBox(width: 104, child: ThumbImage(url: a.cover, aspect: 1, radius: 14)),
         ]),
       ),
     );
