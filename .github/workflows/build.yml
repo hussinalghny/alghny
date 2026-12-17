@@ -62,7 +62,7 @@ jobs:
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ci-logs-android-${{ github.run_number }}
 
   ios:
-    runs-on: macos-latest
+    runs-on: macos-26
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
@@ -139,6 +139,8 @@ jobs:
 
   release:
     needs: [web, android, ios]
+    # Publish whatever built, even if the macOS runner was unavailable.
+    if: always() && needs.web.result == 'success' && needs.android.result == 'success'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
