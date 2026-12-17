@@ -66,3 +66,28 @@ location / { try_files $uri $uri/ /index.php?$query_string; }
 
 ## 5. ملف IPA
 الملف الناتج من البناء التلقائي **غير موقّع**. للتثبيت على جهاز: وقّعه بحساب Apple عبر Sideloadly أو AltStore، أو افتح المشروع في Xcode واختر فريقك (Signing & Capabilities) ثم *Product → Archive* للرفع إلى App Store.
+
+## 6. الإشعارات (Firebase Cloud Messaging)
+
+1. أنشئ مشروعاً في [Firebase Console](https://console.firebase.google.com) وأضف تطبيقين:
+   - iOS بالمعرّف `iq.clubiraqi.app`
+   - Android بالمعرّف `iq.clubiraqi.app`
+2. **مفتاح APNs:** من [developer.apple.com](https://developer.apple.com/account/resources/authkeys/list) ← Keys ← أنشئ مفتاحاً مع *Apple Push Notifications service*، نزّل ملف `.p8`، وارفعه في Firebase ← Project settings ← Cloud Messaging ← Apple app configuration (مع Key ID و Team ID).
+3. **إعدادات التطبيق** (ليست سرّية): من Project settings ← General انسخ القيم وأضفها في GitHub ← Settings ← Secrets and variables ← Actions ← **Variables**:
+   `FIREBASE_API_KEY`، `FIREBASE_PROJECT_ID`، `FIREBASE_SENDER_ID` (Project number)، `FIREBASE_IOS_APP_ID`، `FIREBASE_ANDROID_APP_ID`
+4. **مفتاح الخادم** (سرّي): Project settings ← Service accounts ← *Generate new private key*، والصق محتوى JSON في لوحة التحكم ← الإعدادات ← الإشعارات. لا ترسله في أي محادثة.
+5. أرسل من لوحة التحكم ← الإشعارات، أو فعّل «إرسال إشعار عند النشر» داخل نموذج الفيديو أو المقال.
+
+التطبيق يشرح الإشعارات للمستخدم أولاً، ولا يطلب إذن النظام إلا إذا وافق، ويمكن إيقافها من «حسابي» (متوافق مع إرشادات Apple 4.5.4).
+
+## 7. الرفع التلقائي إلى App Store Connect
+
+1. سجّل المعرّف `iq.clubiraqi.app` في developer.apple.com ← Identifiers مع تفعيل **Push Notifications**.
+2. أنشئ التطبيق في [App Store Connect](https://appstoreconnect.apple.com) ← My Apps ← + New App واختر المعرّف نفسه.
+3. أنشئ مفتاح API: App Store Connect ← Users and Access ← Integrations ← App Store Connect API ← (+) بدور **Admin**، ونزّل ملف `.p8`.
+4. أضف في GitHub ← Settings ← Secrets and variables ← Actions:
+   - **Secrets:** `ASC_KEY_ID`، `ASC_ISSUER_ID`، `ASC_KEY_P8` (محتوى ملف p8 كاملاً)، `APPLE_TEAM_ID`
+   - **Variable:** `APPSTORE_UPLOAD` = `true`
+5. شغّل البناء (Actions ← Build Club Iraqi ← Run workflow). النسخة تظهر في TestFlight بعد المعالجة (10–30 دقيقة)، ثم اخترها في صفحة الإصدار وأرسلها للمراجعة.
+
+ملاحظة: التوقيع التلقائي يحتاج جهاز iPhone واحداً على الأقل مسجّلاً في حسابك على developer.apple.com ← Devices.

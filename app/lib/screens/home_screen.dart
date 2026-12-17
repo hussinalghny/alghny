@@ -2,14 +2,49 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../core/i18n.dart';
+import '../core/push.dart';
 import '../state/providers.dart';
 import '../widgets/common.dart';
 
-class HomeScreen extends ConsumerWidget {
+class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
+  @override
+  ConsumerState<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends ConsumerState<HomeScreen> {
+  @override
+  void initState() {
+    super.initState();
+    // Explain first, then show the system prompt only if the user agrees.
+    if (Push.available && !Push.askedBefore) {
+      Future.delayed(const Duration(seconds: 3), () {
+        if (!mounted) return;
+        showModalBottomSheet(
+          context: context,
+          builder: (c) => SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
+              child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                const Icon(Icons.notifications_active_outlined, size: 44),
+                const SizedBox(height: 12),
+                Text(c.t('notifications_ask_title'), textAlign: TextAlign.center, style: Theme.of(c).textTheme.titleLarge),
+                const SizedBox(height: 8),
+                Text(c.t('notifications_ask_body'), textAlign: TextAlign.center, style: Theme.of(c).textTheme.bodyMedium),
+                const SizedBox(height: 20),
+                FilledButton(onPressed: () async { Navigator.pop(c); await Push.enable(); }, child: Text(c.t('enable'))),
+                const SizedBox(height: 8),
+                TextButton(onPressed: () { Push.markAsked(); Navigator.pop(c); }, child: Text(c.t('not_now'))),
+              ]),
+            ),
+          ),
+        );
+      });
+    }
+  }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final home = ref.watch(homeProvider);
     final dark = Theme.of(context).brightness == Brightness.dark;
     return Scaffold(

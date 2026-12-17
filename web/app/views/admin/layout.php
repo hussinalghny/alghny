@@ -11,6 +11,7 @@ $items = [
     ['admin/programs', 'البرامج', CONTENT_ROLES, 0],
     ['admin/articles', 'المقالات', CONTENT_ROLES, 0],
     ['admin/categories', 'التصنيفات', CONTENT_ROLES, 0],
+    ['admin/notifications', 'الإشعارات', CONTENT_ROLES, 0],
     ['admin/reports', 'البلاغات', MOD_ROLES, $openReports],
     ['admin/comments', 'التعليقات', MOD_ROLES, $pendingC],
     ['admin/users', 'المستخدمون', MOD_ROLES, 0],

@@ -18,14 +18,22 @@ p.update({
     "NSCameraUsageDescription": "يستخدم Club Iraqi الكاميرا فقط إذا اخترت التقاط صورتك الشخصية.",
     "UIStatusBarHidden": False,
     "UIViewControllerBasedStatusBarAppearance": True,
+    "UIBackgroundModes": ["remote-notification"],
+    "FirebaseAppDelegateProxyEnabled": True,
     "UISupportedInterfaceOrientations": ["UIInterfaceOrientationPortrait", "UIInterfaceOrientationLandscapeLeft", "UIInterfaceOrientationLandscapeRight"],
     "UISupportedInterfaceOrientations~ipad": ["UIInterfaceOrientationPortrait", "UIInterfaceOrientationPortraitUpsideDown", "UIInterfaceOrientationLandscapeLeft", "UIInterfaceOrientationLandscapeRight"],
 })
 with open(plist_path, "wb") as f:
     plistlib.dump(p, f)
 
+ent = root / "ios/Runner/Runner.entitlements"
+with open(ent, "wb") as f:
+    plistlib.dump({"aps-environment": "production"}, f)
+
 pbx = root / "ios/Runner.xcodeproj/project.pbxproj"
 s = pbx.read_text()
+if "CODE_SIGN_ENTITLEMENTS" not in s:
+    s = re.sub(r"(PRODUCT_BUNDLE_IDENTIFIER = (?![^;]*RunnerTests)[^;]*;)", r"\1\n\t\t\t\tCODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;", s)
 s = re.sub(r"PRODUCT_BUNDLE_IDENTIFIER = [^;]*RunnerTests;", f"PRODUCT_BUNDLE_IDENTIFIER = {bundle}.RunnerTests;", s)
 s = re.sub(r"PRODUCT_BUNDLE_IDENTIFIER = (?![^;]*RunnerTests)[^;]*;", f"PRODUCT_BUNDLE_IDENTIFIER = {bundle};", s)
 s = re.sub(r"IPHONEOS_DEPLOYMENT_TARGET = [0-9.]+;", "IPHONEOS_DEPLOYMENT_TARGET = 15.0;", s)
@@ -43,6 +51,19 @@ m = man.read_text()
 if "android.permission.INTERNET" not in m:
     m = m.replace("<application", '<uses-permission android:name="android.permission.INTERNET"/>\n    <application', 1)
 m = re.sub(r'android:label="[^"]*"', 'android:label="Club Iraqi"', m, count=1)
+if "POST_NOTIFICATIONS" not in m:
+    m = m.replace("<application", '<uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>\n    <application', 1)
+if "default_notification_icon" not in m:
+    m = m.replace("</application>", '''    <meta-data android:name="com.google.firebase.messaging.default_notification_icon" android:resource="@drawable/ic_stat_notify"/>
+        <meta-data android:name="com.google.firebase.messaging.default_notification_color" android:resource="@android:color/black"/>
+    </application>''', 1)
+import shutil
+res_src = root / "tool/android_res"
+for d in res_src.iterdir():
+    dst = root / "android/app/src/main/res" / d.name
+    dst.mkdir(parents=True, exist_ok=True)
+    for f in d.iterdir():
+        shutil.copy(f, dst / f.name)
 if "usesCleartextTraffic" not in m:
     m = m.replace("<application", '<application\n        android:usesCleartextTraffic="false"', 1)
 man.write_text(m)

@@ -40,6 +40,7 @@ if ($https) header('Strict-Transport-Security: max-age=15552000');
 require ROOT . '/app/core/core.php';
 require ROOT . '/app/core/content.php';
 require ROOT . '/app/core/accounts.php';
+require ROOT . '/app/core/push.php';
 
 set_exception_handler(function (Throwable $e) use ($debug) {
     error_log((string)$e);

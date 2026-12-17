@@ -11,4 +11,11 @@
 <label>رابط التطبيق على App Store<input type="url" name="app_store_url" value="<?= e($s['app_store_url']) ?>" dir="ltr"></label>
 <label>رابط التطبيق على Google Play<input type="url" name="play_store_url" value="<?= e($s['play_store_url']) ?>" dir="ltr"></label>
 <div class="bar"><button class="ab k big">حفظ</button></div></form>
+<div class="card" id="push" style="margin-top:26px"><h3>الإشعارات (Firebase Cloud Messaging)</h3>
+<?php if ($fcm): ?><p>✓ مربوط بمشروع <code dir="ltr"><?= e($fcm['project_id']) ?></code></p><p class="sub" dir="ltr"><?= e($fcm['email']) ?></p><?php else: ?><p class="sub">غير مربوط. من Firebase Console ← Project settings ← Service accounts ← Generate new private key، ثم الصق محتوى ملف JSON هنا. يبقى المفتاح في قاعدة بياناتك ولا يظهر مرة أخرى.</p><?php endif; ?>
+<form method="post" class="form"><?= csrf_field() ?>
+<?php foreach (SETTING_KEYS as $k): if ($k === 'registration_open') { if ($s[$k] === '1') echo '<input type="hidden" name="registration_open" value="1">'; continue; } ?><input type="hidden" name="<?= e($k) ?>" value="<?= e($s[$k]) ?>"><?php endforeach; ?>
+<label>ملف حساب الخدمة (JSON)<textarea name="fcm_service_account" rows="4" dir="ltr" placeholder='{"type": "service_account", ...}'></textarea></label>
+<?php if ($fcm): ?><label class="ck"><input type="checkbox" name="fcm_remove" value="1"> فصل Firebase</label><?php endif; ?>
+<div class="bar"><button class="ab k big">حفظ</button></div></form></div>
 <div class="card" style="margin-top:26px"><h3>ربط التطبيق</h3><p class="sub">رابط الـ API الذي يُوضع في تطبيق iOS و Android:</p><code dir="ltr"><?= e(base_url('api')) ?></code></div>

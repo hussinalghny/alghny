@@ -171,7 +171,12 @@ $router->post('/admin/videos/save', function () {
         $id = DB::insert('videos', $data);
         audit("إضافة فيديو #$id: $title");
     }
-    flash('تم الحفظ.');
+    $msg = 'تم الحفظ.';
+    if (!empty($_POST['notify']) && $status === 'published') {
+        [$ok, $out] = push_send((string)($_POST['notify_title'] ?: ($data['format'] === 'short' ? 'فيديو قصير جديد' : 'فيديو جديد')), $title, ($data['format'] === 'short' ? '/shorts?start=' : '/video/') . $id);
+        $msg .= ' ' . $out;
+    }
+    flash($msg, isset($ok) && !$ok ? 'err' : 'ok');
     redirect('admin/videos');
 });
 
@@ -309,7 +314,12 @@ $router->post('/admin/articles/save', function () {
         $id = DB::insert('articles', $data);
     }
     audit("حفظ مقال #$id: $title");
-    flash('تم الحفظ.');
+    $msg = 'تم الحفظ.';
+    if (!empty($_POST['notify']) && $status === 'published') {
+        [$ok, $out] = push_send((string)($_POST['notify_title'] ?: 'مقال جديد'), $title, '/article/' . $id);
+        $msg .= ' ' . $out;
+    }
+    flash($msg, isset($ok) && !$ok ? 'err' : 'ok');
     redirect('admin/articles');
 });
 
@@ -536,7 +546,8 @@ $router->get('/admin/settings', function () {
     staff(ADMIN_ONLY);
     $vals = [];
     foreach (SETTING_KEYS as $k) $vals[$k] = setting($k, '');
-    admin_view('admin/settings', ['title' => 'الإعدادات', 's' => $vals, 'limits' => ['upload_max_filesize' => ini_get('upload_max_filesize'), 'post_max_size' => ini_get('post_max_size')]]);
+    $sa = fcm_account();
+    admin_view('admin/settings', ['title' => 'الإعدادات', 's' => $vals, 'fcm' => $sa ? ['project_id' => $sa['project_id'], 'email' => $sa['client_email']] : null, 'limits' => ['upload_max_filesize' => ini_get('upload_max_filesize'), 'post_max_size' => ini_get('post_max_size')]]);
 });
 
 $router->post('/admin/settings', function () {
@@ -546,6 +557,20 @@ $router->post('/admin/settings', function () {
         if ($k === 'registration_open') $v = isset($_POST[$k]) ? '1' : '0';
         set_setting($k, mb_substr($v, 0, 500));
     }
+    $sa = trim((string)($_POST['fcm_service_account'] ?? ''));
+    if ($sa !== '') {
+        $j = json_decode($sa, true);
+        if (!is_array($j) || ($j['type'] ?? '') !== 'service_account' || empty($j['private_key']) || empty($j['project_id'])) {
+            flash('ملف حساب الخدمة غير صالح. الصق محتوى ملف JSON كما نزل من Firebase.', 'err');
+            redirect('admin/settings');
+        }
+        set_setting('fcm_service_account', json_encode($j));
+        set_setting('fcm_token_cache', '');
+    }
+    if (!empty($_POST['fcm_remove'])) {
+        set_setting('fcm_service_account', '');
+        set_setting('fcm_token_cache', '');
+    }
     audit('تعديل الإعدادات');
     flash('تم حفظ الإعدادات.');
     redirect('admin/settings');
@@ -554,4 +579,39 @@ $router->post('/admin/settings', function () {
 $router->get('/admin/logs', function () {
     staff(ADMIN_ONLY);
     admin_view('admin/logs', ['title' => 'سجل التدقيق', 'rows' => DB::all('SELECT l.*, u.name FROM audit_logs l LEFT JOIN users u ON u.id = l.user_id ORDER BY l.id DESC LIMIT 300')]);
+});
+
+/* ---------- push notifications ---------- */
+
+$router->get('/admin/notifications', function () {
+    staff(CONTENT_ROLES);
+    ensure_push_schema();
+    admin_view('admin/notifications', [
+        'title' => 'الإشعارات',
+        'configured' => fcm_account() !== null,
+        'devices' => DB::all('SELECT platform, COUNT(*) n FROM device_tokens GROUP BY platform'),
+        'history' => DB::all('SELECT p.*, u.name FROM push_notifications p LEFT JOIN users u ON u.id = p.sent_by ORDER BY p.id DESC LIMIT 50'),
+        'videos' => DB::all('SELECT id, title, format FROM videos WHERE ' . PUB . ' ORDER BY published_at DESC LIMIT 30'),
+        'articles' => DB::all('SELECT id, title FROM articles WHERE ' . PUB . ' ORDER BY published_at DESC LIMIT 30'),
+        'programs' => DB::all("SELECT id, title FROM programs WHERE status = 'published' ORDER BY id DESC LIMIT 30"),
+    ]);
+});
+
+$router->post('/admin/notifications', function () {
+    staff(CONTENT_ROLES);
+    $title = post_str('title', 120);
+    $body = post_str('body', 300);
+    $link = (string)($_POST['link'] ?? '');
+    if (!preg_match('~^(/video/\d+|/shorts\?start=\d+|/article/\d+|/program/\d+|/)?$~', $link)) $link = '';
+    if ($title === '' || $body === '') {
+        flash('العنوان والنص مطلوبان.', 'err');
+        redirect('admin/notifications');
+    }
+    if (!rate_limit('push:' . current_user()['id'], 10, 3600)) {
+        flash('أرسلت إشعارات كثيرة خلال ساعة. انتظر قليلاً.', 'err');
+        redirect('admin/notifications');
+    }
+    [$ok, $out] = push_send($title, $body, $link ?: null);
+    flash($out, $ok ? 'ok' : 'err');
+    redirect('admin/notifications');
 });

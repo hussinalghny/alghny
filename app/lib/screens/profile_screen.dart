@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../core/i18n.dart';
+import '../core/push.dart';
 import '../core/theme.dart';
 import '../state/providers.dart';
 import '../widgets/common.dart';
@@ -71,6 +72,7 @@ class ProfileScreen extends ConsumerWidget {
             row(Icons.block_rounded, context.t('blocked_users'), () => context.push('/blocked')),
             row(Icons.lock_outline_rounded, context.t('change_password'), () => _changePassword(context, ref)),
           ]),
+        if (Push.available) const _PushTile(),
         group(context.t('appearance'), [
           row(Icons.translate_rounded, context.t('language'), () => ref.read(settingsProvider.notifier).setLang(settings.locale.languageCode == 'ar' ? 'en' : 'ar'), value: settings.locale.languageCode == 'ar' ? 'العربية' : 'English'),
           row(Icons.dark_mode_outlined, context.t('appearance'), () {
@@ -140,5 +142,43 @@ class ProfileScreen extends ConsumerWidget {
     } catch (e) {
       if (context.mounted) snack(context, errText(context, e));
     }
+  }
+}
+
+class _PushTile extends StatefulWidget {
+  const _PushTile();
+  @override
+  State<_PushTile> createState() => _PushTileState();
+}
+
+class _PushTileState extends State<_PushTile> {
+  bool _on = Push.enabled;
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(18, 0, 18, 18),
+      child: Material(
+        color: Theme.of(context).colorScheme.surfaceContainerHighest,
+        borderRadius: BorderRadius.circular(16),
+        child: SwitchListTile.adaptive(
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          secondary: const Icon(Icons.notifications_none_rounded),
+          title: Text(context.t('notifications')),
+          subtitle: Text(context.t('notifications_sub'), style: Theme.of(context).textTheme.bodySmall),
+          value: _on,
+          activeTrackColor: Theme.of(context).colorScheme.onSurface,
+          onChanged: (v) async {
+            if (v) {
+              final ok = await Push.enable();
+              setState(() => _on = ok);
+              if (!ok && context.mounted) snack(context, context.t('notifications_denied'));
+            } else {
+              await Push.disable();
+              setState(() => _on = false);
+            }
+          },
+        ),
+      ),
+    );
   }
 }

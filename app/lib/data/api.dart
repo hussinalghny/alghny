@@ -145,6 +145,10 @@ class Api {
     return Paged(items, d['has_more'] == true);
   }
 
+  // ---------- push ----------
+  Future<void> registerDevice(String token, String platform, String lang) => post('devices', {'token': token, 'platform': platform, 'lang': lang});
+  Future<void> removeDevice(String token) => post('devices/remove', {'token': token});
+
   // ---------- account ----------
   Future<(String, AppUser)> login(String login, String password) async {
     final d = await post('auth/login', {'login': login, 'password': password, 'device': 'mobile'});

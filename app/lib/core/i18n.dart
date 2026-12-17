@@ -103,6 +103,13 @@ class S {
     'version': 'الإصدار',
     'legal': 'القانونية والدعم',
     'account': 'الحساب',
+    'notifications': 'الإشعارات',
+    'notifications_sub': 'حلقات وفيديوهات ومقالات جديدة',
+    'notifications_denied': 'الإشعارات مغلقة من إعدادات الجهاز. فعّلها من الإعدادات ← Club Iraqi.',
+    'notifications_ask_title': 'لا تفوّت الجديد',
+    'notifications_ask_body': 'فعّل الإشعارات لتصلك الحلقات والفيديوهات والمقالات الجديدة. يمكنك إيقافها في أي وقت من حسابي.',
+    'enable': 'تفعيل الإشعارات',
+    'not_now': 'ليس الآن',
   };
 
   static const _en = <String, String>{
@@ -206,6 +213,13 @@ class S {
     'version': 'Version',
     'legal': 'Legal & support',
     'account': 'Account',
+    'notifications': 'Notifications',
+    'notifications_sub': 'New episodes, videos and articles',
+    'notifications_denied': 'Notifications are off in device settings. Enable them in Settings → Club Iraqi.',
+    'notifications_ask_title': "Don't miss what's new",
+    'notifications_ask_body': 'Turn on notifications for new episodes, videos and articles. You can turn them off anytime in Profile.',
+    'enable': 'Turn on notifications',
+    'not_now': 'Not now',
   };
 
   static String of(BuildContext context, String key) {

@@ -25,6 +25,8 @@
       <label>موعد النشر (بتوقيت بغداد)<input type="datetime-local" name="published_at" value="<?= e(dt_local($v['published_at'] ?? null)) ?>"></label>
       <label class="ck"><input type="checkbox" name="featured" <?= !empty($v['featured']) ? 'checked' : '' ?>> إبراز في الصفحة الرئيسية</label>
       <label class="ck"><input type="checkbox" name="comments_enabled" <?= !empty($v['comments_enabled']) ? 'checked' : '' ?>> السماح بالتعليقات</label>
+      <label class="ck"><input type="checkbox" name="notify" value="1"> إرسال إشعار للمستخدمين عند النشر</label>
+      <label>عنوان الإشعار (اختياري)<input name="notify_title" maxlength="120" placeholder="فيديو جديد"></label>
     </div>
   </div>
   <div class="bar"><button class="ab k big" type="submit">حفظ</button><a class="ab big" href="<?= e(base_url('admin/videos')) ?>">إلغاء</a></div>

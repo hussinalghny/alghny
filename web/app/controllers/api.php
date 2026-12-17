@@ -423,3 +423,23 @@ $router->get('/api/users/{username}', function ($username) {
     $blocked = $me ? (bool)DB::val('SELECT 1 FROM blocked_users WHERE user_id = ? AND blocked_id = ?', [$me['id'], $u['id']]) : false;
     json_out(['ok' => true, 'user' => user_public($u) + ['bio' => $u['bio'], 'governorate' => $u['governorate'], 'blocked' => $blocked]]);
 });
+
+/* ---------- push devices ---------- */
+
+$router->post('/api/devices', function () {
+    ensure_push_schema();
+    $token = (string)in('token', '');
+    $platform = in_array(in('platform'), ['ios', 'android'], true) ? in('platform') : null;
+    if (strlen($token) < 20 || strlen($token) > 255 || !$platform) json_error('invalid_device', 422);
+    if (!rate_limit('dev:' . client_ip(), 60, 3600)) json_error('rate_limited', 429);
+    $u = current_user();
+    DB::q('INSERT INTO device_tokens (user_id, token, platform, lang) VALUES (?,?,?,?) ON DUPLICATE KEY UPDATE user_id = VALUES(user_id), platform = VALUES(platform), lang = VALUES(lang), updated_at = NOW()',
+        [$u['id'] ?? null, $token, $platform, mb_substr((string)in('lang', 'ar'), 0, 5)]);
+    json_out(['ok' => true]);
+});
+
+$router->post('/api/devices/remove', function () {
+    ensure_push_schema();
+    DB::q('DELETE FROM device_tokens WHERE token = ?', [(string)in('token', '')]);
+    json_out(['ok' => true]);
+});

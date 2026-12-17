@@ -17,6 +17,8 @@
       <label>موعد النشر (بتوقيت بغداد)<input type="datetime-local" name="published_at" value="<?= e(dt_local($a['published_at'] ?? null)) ?>"></label>
       <label class="ck"><input type="checkbox" name="featured" <?= !empty($a['featured']) ? 'checked' : '' ?>> مقال مميز</label>
       <label class="ck"><input type="checkbox" name="comments_enabled" <?= !empty($a['comments_enabled']) ? 'checked' : '' ?>> السماح بالتعليقات</label>
+      <label class="ck"><input type="checkbox" name="notify" value="1"> إرسال إشعار للمستخدمين عند النشر</label>
+      <label>عنوان الإشعار (اختياري)<input name="notify_title" maxlength="120" placeholder="مقال جديد"></label>
     </div>
   </div>
   <div class="bar"><button class="ab k big">حفظ</button><a class="ab big" href="<?= e(base_url('admin/articles')) ?>">إلغاء</a></div>

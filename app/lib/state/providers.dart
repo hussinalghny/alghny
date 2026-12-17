@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../core/push.dart';
 import '../data/api.dart';
 import '../data/models.dart';
 
@@ -46,6 +47,7 @@ class AuthNotifier extends StateNotifier<AuthState> {
     _api.token = token;
     await _storage.write(key: _key, value: token);
     state = AuthState(user: u, ready: true);
+    Push.resync();
   }
 
   Future<void> _clear() async {
