@@ -1,0 +1,96 @@
+name: Build Club Iraqi
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  # Set a repository variable API_URL (Settings → Secrets and variables → Actions → Variables)
+  API_URL: ${{ vars.API_URL || 'https://clubiraqi.iq/api' }}
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: PHP lint
+        run: find web -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null
+      - name: Package upload zip
+        run: |
+          cd web
+          zip -qr ../clubiraqi-web.zip . -x 'config/config.php' 'storage/installed.lock' 'storage/logs/*.log'
+      - uses: actions/upload-artifact@v4
+        with: { name: web, path: clubiraqi-web.zip }
+
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable, cache: true }
+      - name: Setup, analyze, test, build
+        working-directory: app
+        run: |
+          mkdir -p ../ci-logs
+          set -o pipefail
+          flutter --version | tee ../ci-logs/flutter-version.txt
+          bash tool/setup_platforms.sh 2>&1 | tee ../ci-logs/android-setup.txt
+          flutter analyze --no-fatal-infos --no-fatal-warnings 2>&1 | tee ../ci-logs/analyze.txt
+          flutter test 2>&1 | tee ../ci-logs/test.txt
+          flutter build apk --release --dart-define=API_URL=$API_URL 2>&1 | tee ../ci-logs/android-build.txt
+          cp build/app/outputs/flutter-apk/app-release.apk ../ClubIraqi.apk
+      - uses: actions/upload-artifact@v4
+        with: { name: android, path: ClubIraqi.apk }
+      - name: Publish logs
+        if: always()
+        run: |
+          mkdir -p ci-logs && cd ci-logs && git init -q && git checkout -q -b ci-logs-android && git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "logs ${{ github.run_number }}" --allow-empty
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ci-logs-android
+
+  ios:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable, cache: true }
+      - name: Setup and build (unsigned)
+        working-directory: app
+        run: |
+          mkdir -p ../ci-logs
+          set -o pipefail
+          xcodebuild -version | tee ../ci-logs/xcode-version.txt
+          bash tool/setup_platforms.sh 2>&1 | tee ../ci-logs/ios-setup.txt
+          flutter build ios --release --no-codesign --dart-define=API_URL=$API_URL 2>&1 | tee ../ci-logs/ios-build.txt
+          mkdir -p Payload && cp -R build/ios/iphoneos/Runner.app Payload/
+          zip -qry ../ClubIraqi-unsigned.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with: { name: ios, path: ClubIraqi-unsigned.ipa }
+      - name: Publish logs
+        if: always()
+        run: |
+          mkdir -p ci-logs && cd ci-logs && git init -q && git checkout -q -b ci-logs-ios && git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "logs ${{ github.run_number }}" --allow-empty
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ci-logs-ios
+
+  release:
+    needs: [web, android, ios]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: out, merge-multiple: true }
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: Club Iraqi build ${{ github.run_number }}
+          body: |
+            - `clubiraqi-web.zip` — upload to your hosting, then open /install
+            - `ClubIraqi.apk` — Android test build (API: ${{ env.API_URL }})
+            - `ClubIraqi-unsigned.ipa` — iOS build, unsigned (sign with your Apple account / Sideloadly / AltStore)
+          files: out/*
