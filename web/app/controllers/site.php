@@ -174,17 +174,25 @@ $router->post('/forgot', function () {
     view('site/auth', ['title' => 'استعادة كلمة المرور', 'mode' => 'forgot', 'notice' => 'إذا كان البريد مسجّلاً ستصلك رسالة خلال دقائق.', 'noindex' => true]);
 });
 
+function valid_reset(string $tok): ?array
+{
+    if ($tok === '') return null;
+    return DB::one('SELECT * FROM password_resets WHERE token_hash = ? AND used = 0 AND expires_at > NOW()', [hash('sha256', $tok)]);
+}
+
 $router->get('/reset', function () {
-    view('site/auth', ['title' => 'كلمة مرور جديدة', 'mode' => 'reset', 'token' => (string)($_GET['token'] ?? ''), 'noindex' => true]);
+    header('Referrer-Policy: no-referrer');
+    $tok = (string)($_GET['token'] ?? '');
+    view('site/auth', ['title' => 'كلمة مرور جديدة', 'mode' => 'reset', 'token' => $tok, 'expired' => !valid_reset($tok), 'noindex' => true]);
 });
 
 $router->post('/reset', function () {
     require_csrf();
     $tok = (string)($_POST['token'] ?? '');
     $pass = (string)($_POST['password'] ?? '');
-    $r = DB::one('SELECT * FROM password_resets WHERE token_hash = ? AND used = 0 AND expires_at > NOW()', [hash('sha256', $tok)]);
+    $r = valid_reset($tok);
     if (!$r) {
-        view('site/auth', ['title' => 'كلمة مرور جديدة', 'mode' => 'reset', 'token' => $tok, 'error' => 'الرابط غير صالح أو منتهي.', 'noindex' => true]);
+        view('site/auth', ['title' => 'كلمة مرور جديدة', 'mode' => 'reset', 'token' => $tok, 'expired' => true, 'noindex' => true]);
         return;
     }
     if (strlen($pass) < 8) {
@@ -192,6 +200,7 @@ $router->post('/reset', function () {
         return;
     }
     DB::q('UPDATE users SET password_hash = ? WHERE id = ?', [hash_password($pass), $r['user_id']]);
+    // Invalidate this link and every other pending link for the account.
     DB::q('UPDATE password_resets SET used = 1 WHERE user_id = ?', [$r['user_id']]);
     DB::q('DELETE FROM api_tokens WHERE user_id = ?', [$r['user_id']]);
     flash('تم تغيير كلمة المرور. سجّل الدخول.');

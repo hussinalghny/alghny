@@ -29,6 +29,11 @@
     <?php if (!empty($notice)): ?><p class="ok"><?= e($notice) ?></p><?php endif; ?>
     <form method="post" class="form"><?= csrf_field() ?><label>البريد الإلكتروني<input type="email" name="email" dir="ltr" required></label><button class="btn wide">إرسال الرابط</button></form>
     <p class="alt"><a href="<?= e(base_url('login')) ?>">العودة لتسجيل الدخول</a></p>
+  <?php elseif (!empty($expired)): ?>
+    <h1>انتهت صلاحية الرابط</h1>
+    <p class="err">هذا الرابط استُخدم مسبقاً أو انتهت مدته (ساعة واحدة). اطلب رابطاً جديداً إذا احتجت.</p>
+    <p class="alt"><a class="btn wide" href="<?= e(base_url('forgot')) ?>">طلب رابط جديد</a></p>
+    <p class="alt"><a href="<?= e(base_url('login')) ?>">تسجيل الدخول</a></p>
   <?php else: ?>
     <h1>كلمة مرور جديدة</h1>
     <?php if (!empty($error)): ?><p class="err"><?= e($error) ?></p><?php endif; ?>
