@@ -1,0 +1,60 @@
+name: App Store screenshots
+
+# Renders the real app (Flutter web build) against a demo backend and saves raw screens
+# to the "store-screens" branch. Runs on pushes whose commit message contains [shots].
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  shots:
+    if: contains(github.event.head_commit.message, '[shots]')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable, cache: true }
+      - name: Demo backend
+        run: |
+          mkdir -p ci-logs
+          sudo systemctl start mysql.service
+          php -m | grep -i -E "pdo_mysql|gd" | tee ci-logs/php.txt
+          php store/shots/seed.php "$GITHUB_WORKSPACE/web" http://127.0.0.1:8080 2>&1 | tee ci-logs/seed.txt
+      - name: Build Flutter web
+        working-directory: app
+        run: |
+          set -o pipefail
+          flutter config --enable-web >/dev/null
+          flutter create --platforms=web . >/dev/null
+          flutter build web --release --base-href /appweb/ --dart-define=API_URL=http://127.0.0.1:8080/api 2>&1 | tee ../ci-logs/web-build.txt
+          rm -rf ../web/appweb && cp -r build/web ../web/appweb
+      - name: Serve and capture
+        run: |
+          cat > /tmp/router.php <<'PHP'
+          <?php
+          $root = getenv('WEBROOT');
+          $p = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+          if ($p === '/appweb' || $p === '/appweb/') { header('Content-Type: text/html'); readfile($root . '/appweb/index.html'); return true; }
+          if ($p !== '/' && is_file($root . $p)) {
+            if (str_ends_with($p, '.webm')) { header('Content-Type: video/webm'); header('Accept-Ranges: bytes'); readfile($root . $p); return true; }
+            return false;
+          }
+          $_SERVER['SCRIPT_NAME'] = '/index.php';
+          require $root . '/index.php';
+          PHP
+          cd web && WEBROOT="$PWD" php -S 127.0.0.1:8080 /tmp/router.php > ../ci-logs/php-server.txt 2>&1 &
+          sleep 2
+          curl -s http://127.0.0.1:8080/api/home | head -c 300 > ci-logs/api-home.txt
+          pip install playwright >/dev/null
+          python -m playwright install --with-deps chromium >/dev/null 2>&1 || true
+          python store/shots/capture.py 2>&1 | tee ci-logs/capture.txt
+      - name: Save screens
+        if: always()
+        run: |
+          mkdir -p out && cp -r ci-logs out/ && cp store-out/*.png out/ 2>/dev/null || true
+          cd out && git init -q && git checkout -q -b store-screens && git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "screens ${{ github.run_number }}" --allow-empty
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" store-screens

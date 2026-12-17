@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../data/api.dart';
@@ -31,7 +32,7 @@ class Push {
   static final messengerKey = GlobalKey<ScaffoldMessengerState>();
 
   static String get _appId => Platform.isIOS ? _iosAppId : _androidAppId;
-  static bool get configured => _apiKey.isNotEmpty && _projectId.isNotEmpty && _senderId.isNotEmpty && _appId.isNotEmpty;
+  static bool get configured => !kIsWeb && _apiKey.isNotEmpty && _projectId.isNotEmpty && _senderId.isNotEmpty && _appId.isNotEmpty;
   static bool get available => _ready;
   static bool get enabled => _ready && (_prefs.getBool(_kEnabled) ?? false);
   static bool get askedBefore => _prefs.getBool(_kAsked) ?? false;

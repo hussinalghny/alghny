@@ -311,7 +311,7 @@ class _ReelPageState extends ConsumerState<ReelPage> with SingleTickerProviderSt
           FittedBox(fit: BoxFit.cover, clipBehavior: Clip.hardEdge, child: SizedBox(width: c.value.size.width, height: c.value.size.height, child: VideoPlayer(c)))
         else
           ThumbImage(url: v.thumbnail, aspect: 9 / 16, radius: 0),
-        if (!ready || c.value.isBuffering) const Center(child: CircularProgressIndicator(color: Colors.white70, strokeWidth: 2)),
+        if (c != null && (!ready || c.value.isBuffering)) const Center(child: CircularProgressIndicator(color: Colors.white70, strokeWidth: 2)),
         // shading for legibility
         const IgnorePointer(
           child: DecoratedBox(
