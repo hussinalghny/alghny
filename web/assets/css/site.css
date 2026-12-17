@@ -65,8 +65,14 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .vc{display:grid;gap:4px}
 .vc .th{aspect-ratio:16/9}
 .vc b{font-size:16px;line-height:1.35;margin-top:6px}
-.vc:hover .th img{transform:scale(1.03)}
-.th img{transition:transform .35s}
+.vc:hover .th img,.pc:hover .th img,.ac:hover .th img{transform:scale(1.02)}
+.th img{transition:transform .4s ease}
+.main{animation:pgin .35s ease both}
+@keyframes pgin{from{opacity:0;transform:translateY(6px)}}
+.abtn,.btn,.chip,.nav a{transition:background-color .2s,color .2s,transform .15s}
+.abtn:active,.btn:active{transform:scale(.96)}
+.abtn.on svg{animation:pop .3s ease}
+@keyframes pop{50%{transform:scale(1.25)}}
 .rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}
 .rail::-webkit-scrollbar{display:none}
 .sc{flex:none;width:180px;scroll-snap-align:start}

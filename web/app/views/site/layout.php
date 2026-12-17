@@ -58,7 +58,7 @@ $f = flash();
       <a href="<?= e(base_url('page/privacy')) ?>">سياسة الخصوصية</a>
       <a href="<?= e(base_url('page/support')) ?>">الدعم والتواصل</a>
     </nav>
-    <p class="cp">© <?= date('Y') ?> <?= e($siteName) ?> · <?= e(setting('contact_email', '')) ?></p>
+    <p class="cp">© <?= date('Y') ?> <?= e($siteName) ?> · <?= e(setting('contact_email', '')) ?> · تصميم وتطوير <a href="https://ghanicode.com" target="_blank" rel="noopener"><b>Ghani Code</b></a></p>
   </div>
 </footer>
 <div id="modal" class="modal" hidden></div>

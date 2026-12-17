@@ -108,6 +108,7 @@ CREATE TABLE IF NOT EXISTS articles (
   excerpt VARCHAR(400) NULL,
   body MEDIUMTEXT NOT NULL,
   cover VARCHAR(255) NULL,
+  author_name VARCHAR(100) NULL,
   category_id INT UNSIGNED NULL,
   status ENUM('draft','scheduled','published','archived','rejected') NOT NULL DEFAULT 'draft',
   featured TINYINT(1) NOT NULL DEFAULT 0,

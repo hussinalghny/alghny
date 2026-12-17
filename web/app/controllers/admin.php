@@ -10,6 +10,7 @@ const ADMIN_ONLY = ['admin'];
 
 function staff(array $roles = ['admin', 'editor', 'moderator']): array
 {
+    maybe_migrate();
     $u = current_user();
     if (!$u || $u['via'] !== 'session') redirect('login?next=admin');
     if (!in_array($u['role'], $roles, true)) {
@@ -294,7 +295,7 @@ $router->post('/admin/articles/save', function () {
         flash('حدّد موعد النشر للمحتوى المجدول.', 'err');
         redirect($id ? "admin/articles/$id" : 'admin/articles/new');
     }
-    $data = ['title' => $title, 'excerpt' => post_str('excerpt', 400) ?: null, 'body' => $body, 'category_id' => (int)($_POST['category_id'] ?? 0) ?: null, 'status' => $status,
+    $data = ['title' => $title, 'excerpt' => post_str('excerpt', 400) ?: null, 'author_name' => post_str('author_name', 100) ?: null, 'body' => $body, 'category_id' => (int)($_POST['category_id'] ?? 0) ?: null, 'status' => $status,
         'featured' => isset($_POST['featured']) ? 1 : 0, 'comments_enabled' => isset($_POST['comments_enabled']) ? 1 : 0, 'published_at' => $pubAt];
     try {
         if (!empty($_FILES['cover']['name'])) {

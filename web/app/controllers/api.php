@@ -32,6 +32,8 @@ if (str_starts_with(parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH) ?: ''
     }
 }
 
+maybe_migrate();
+
 function paged(array $items, int $page, int $per): array
 {
     return ['ok' => true, 'items' => $items, 'page' => $page, 'has_more' => count($items) === $per];

@@ -80,12 +80,12 @@ function videos_out(array $rows): array
     return array_map(fn($r) => video_out($r, $flags), $rows);
 }
 
-const ARTICLE_COLS = 'a.id, a.title, a.slug, a.excerpt, a.body, a.cover, a.category_id, a.featured, a.comments_enabled, a.views, a.likes_count, a.comments_count, a.published_at, c.name AS category_name, u.name AS author_name';
+const ARTICLE_COLS = 'a.id, a.title, a.slug, a.excerpt, a.body, a.cover, a.author_name, a.category_id, a.featured, a.comments_enabled, a.views, a.likes_count, a.comments_count, a.published_at, c.name AS category_name';
 
 function article_query(string $where = '1', string $order = 'a.published_at DESC, a.id DESC', int $limit = 20, int $offset = 0, array $params = []): array
 {
     $pub = str_replace('status', 'a.status', str_replace('published_at', 'a.published_at', PUB));
-    return DB::all('SELECT ' . ARTICLE_COLS . " FROM articles a LEFT JOIN categories c ON c.id = a.category_id LEFT JOIN users u ON u.id = a.author_id WHERE $pub AND ($where) ORDER BY $order LIMIT $limit OFFSET $offset", $params);
+    return DB::all('SELECT ' . ARTICLE_COLS . " FROM articles a LEFT JOIN categories c ON c.id = a.category_id WHERE $pub AND ($where) ORDER BY $order LIMIT $limit OFFSET $offset", $params);
 }
 
 function reading_minutes(string $body): int
@@ -104,7 +104,7 @@ function article_out(array $a, array $flags = [], bool $full = false): array
         'excerpt' => $a['excerpt'] ?: mb_substr(trim(preg_replace('~\s+~u', ' ', preg_replace('~[#*\[\]()]~u', '', $a['body']))), 0, 160),
         'cover' => media_url($a['cover']),
         'category' => $a['category_name'],
-        'author' => $a['author_name'],
+        'author' => ($a['author_name'] ?? '') !== '' ? $a['author_name'] : null,
         'reading_minutes' => reading_minutes($a['body']),
         'views' => (int)$a['views'],
         'likes' => (int)$a['likes_count'],

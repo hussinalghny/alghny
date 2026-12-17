@@ -44,6 +44,7 @@ $roleL = ['admin' => 'مدير', 'editor' => 'محرر', 'moderator' => 'مشر�
   </nav>
   <div class="who"><b><?= e($me['name']) ?></b><span><?= e($roleL[$me['role']] ?? '') ?></span>
     <a href="<?= e(base_url('')) ?>" target="_blank">فتح الموقع ↗</a>
+    <span>الإصدار: <?= e(trim((string)@file_get_contents(ROOT . '/storage/version.txt')) ?: 'محلي') ?></span>
     <form method="post" action="<?= e(base_url('logout')) ?>"><?= csrf_field() ?><button>تسجيل الخروج</button></form></div>
 </aside>
 <main class="main">

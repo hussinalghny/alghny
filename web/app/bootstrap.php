@@ -41,6 +41,7 @@ require ROOT . '/app/core/core.php';
 require ROOT . '/app/core/content.php';
 require ROOT . '/app/core/accounts.php';
 require ROOT . '/app/core/push.php';
+require ROOT . '/app/core/migrate.php';
 
 set_exception_handler(function (Throwable $e) use ($debug) {
     error_log((string)$e);

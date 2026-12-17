@@ -5,6 +5,7 @@
   <div class="cols">
     <div class="col">
       <label>العنوان<input name="title" value="<?= e($a['title'] ?? '') ?>" maxlength="200" required></label>
+      <label>الكاتب (يظهر للقرّاء — اتركه فارغاً لإخفائه)<input name="author_name" value="<?= e($a['author_name'] ?? '') ?>" maxlength="100" placeholder="اسم كاتب المقال"></label>
       <label>مقتطف (يظهر في القوائم)<textarea name="excerpt" rows="2" maxlength="400"><?= e($a['excerpt'] ?? '') ?></textarea></label>
       <label>النص<textarea name="body" rows="20" class="mono" required><?= e($a['body'] ?? '') ?></textarea></label>
       <p class="sub">التنسيق: سطر فارغ بين الفقرات · <code>## عنوان فرعي</code> · <code>**عريض**</code> · <code>- عنصر قائمة</code> · <code>[نص](https://رابط)</code></p>
