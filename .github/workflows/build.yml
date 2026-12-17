@@ -86,7 +86,7 @@ jobs:
   #   ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8 (App Store Connect API key, Admin role), APPLE_TEAM_ID
   appstore:
     if: vars.APPSTORE_UPLOAD == 'true'
-    runs-on: macos-latest
+    runs-on: macos-26
     env:
       ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
       ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
