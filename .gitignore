@@ -1,0 +1,16 @@
+web/config/config.php
+web/storage/installed.lock
+web/storage/logs/*.log
+web/uploads/videos/*/
+web/uploads/images/*/
+web/uploads/avatars/*/
+.DS_Store
+app/.dart_tool/
+app/build/
+app/.flutter-plugins*
+app/ios/Pods/
+app/ios/.symlinks/
+app/android/.gradle/
+app/android/local.properties
+*.iml
+dist/
