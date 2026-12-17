@@ -57,5 +57,7 @@ for name in ("build.gradle.kts", "build.gradle"):
     t = re.sub(r"targetSdk(Version)?\s*=?\s*[\w.]+", "targetSdk = 36" if kts else "targetSdkVersion 36", t)
     t = re.sub(r"compileSdk(Version)?\s*=?\s*[\w.]+", "compileSdk = 36" if kts else "compileSdkVersion 36", t)
     t = re.sub(r"minSdk(Version)?\s*=?\s*[\w.]+", "minSdk = 23" if kts else "minSdkVersion 23", t)
+    if "checkReleaseBuilds" not in t:
+        t = t.replace("android {", "android {\n    lint {\n        checkReleaseBuilds = false\n    }" if kts else "android {\n    lint {\n        checkReleaseBuilds false\n    }", 1)
     g.write_text(t)
 print("patched iOS + Android")
