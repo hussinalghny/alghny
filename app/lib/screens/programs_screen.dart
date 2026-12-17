@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:share_plus/share_plus.dart';
 import '../core/i18n.dart';
 import '../data/models.dart';
 import '../state/providers.dart';
 import '../widgets/common.dart';
+import '../widgets/share.dart';
 
 class ProgramsScreen extends ConsumerWidget {
   const ProgramsScreen({super.key});
@@ -44,7 +44,7 @@ class ProgramScreen extends ConsumerWidget {
     final tt = Theme.of(context).textTheme;
     return Scaffold(
       appBar: AppBar(actions: [
-        if (data.hasValue) IconButton(icon: const Icon(Icons.ios_share_rounded), onPressed: () => Share.share(data.value!.$1.shareUrl)),
+        if (data.hasValue) Builder(builder: (bc) => IconButton(icon: const Icon(Icons.ios_share_rounded), onPressed: () => shareLink(bc, data.value!.$1.shareUrl, title: data.value!.$1.title))),
       ]),
       body: data.when(
         loading: () => const Skeleton(),

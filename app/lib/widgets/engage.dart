@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:share_plus/share_plus.dart';
 import '../core/i18n.dart';
 import '../core/theme.dart';
 import '../data/models.dart';
 import '../state/providers.dart';
 import 'common.dart';
+import 'share.dart';
 
 /// Like · comments · save · share · report — used under videos and articles.
 class EngageBar extends ConsumerStatefulWidget {
@@ -16,63 +16,68 @@ class EngageBar extends ConsumerStatefulWidget {
   ConsumerState<EngageBar> createState() => _EngageBarState();
 }
 
+/// Toggle like with optimistic update. Shared by the engage bar and the reels feed.
+Future<void> toggleLike(BuildContext context, WidgetRef ref, Engageable it, VoidCallback refresh, {bool onlyLike = false}) async {
+  if (!requireAuth(context, ref)) return;
+  if (onlyLike && it.liked) return;
+  haptic();
+  final prevLiked = it.liked, prevCount = it.likes;
+  it.liked = !it.liked;
+  it.likes += it.liked ? 1 : -1;
+  refresh();
+  try {
+    final (liked, n) = await ref.read(apiProvider).toggleLike(it.type, it.id);
+    it.liked = liked;
+    it.likes = n;
+  } catch (e) {
+    it.liked = prevLiked;
+    it.likes = prevCount;
+    if (context.mounted) snack(context, errText(context, e));
+  }
+  refresh();
+}
+
+Future<void> toggleSave(BuildContext context, WidgetRef ref, Engageable it, VoidCallback refresh) async {
+  if (!requireAuth(context, ref)) return;
+  haptic();
+  try {
+    it.saved = await ref.read(apiProvider).toggleSave(it.type, it.id);
+    refresh();
+    if (context.mounted) snack(context, context.t(it.saved ? 'saved_ok' : 'unsaved_ok'));
+  } catch (e) {
+    if (context.mounted) snack(context, errText(context, e));
+  }
+}
+
 class _EngageBarState extends ConsumerState<EngageBar> {
   Engageable get it => widget.item;
-
-  Future<void> _like() async {
-    if (!requireAuth(context, ref)) return;
-    haptic();
-    final prev = (it.liked, it.likes);
-    setState(() {
-      it.liked = !it.liked;
-      it.likes += it.liked ? 1 : -1;
-    });
-    try {
-      final (liked, n) = await ref.read(apiProvider).toggleLike(it.type, it.id);
-      setState(() {
-        it.liked = liked;
-        it.likes = n;
-      });
-    } catch (e) {
-      setState(() {
-        it.liked = prev.$1;
-        it.likes = prev.$2;
-      });
-      if (mounted) snack(context, errText(context, e));
-    }
-  }
-
-  Future<void> _save() async {
-    if (!requireAuth(context, ref)) return;
-    haptic();
-    try {
-      final s = await ref.read(apiProvider).toggleSave(it.type, it.id);
-      setState(() => it.saved = s);
-      if (mounted) snack(context, context.t(s ? 'saved_ok' : 'unsaved_ok'));
-    } catch (e) {
-      if (mounted) snack(context, errText(context, e));
-    }
+  void _refresh() {
+    if (mounted) setState(() {});
   }
 
   @override
   Widget build(BuildContext context) {
     final fg = widget.dark ? Colors.white : Theme.of(context).colorScheme.onSurface;
     final bg = widget.dark ? Colors.white.withValues(alpha: .14) : Theme.of(context).colorScheme.surfaceContainerHighest;
-    Widget btn(IconData icon, String label, VoidCallback onTap, {bool on = false}) => Padding(
+    final onFg = widget.dark ? Colors.black : Theme.of(context).colorScheme.surface;
+    Widget btn(IconData icon, String label, void Function(BuildContext) onTap, {bool on = false}) => Padding(
           padding: const EdgeInsetsDirectional.only(end: 8),
-          child: Material(
-            color: on ? fg : bg,
-            borderRadius: BorderRadius.circular(999),
-            child: InkWell(
+          child: Builder(
+            builder: (bc) => Material(
+              color: on ? fg : bg,
               borderRadius: BorderRadius.circular(999),
-              onTap: onTap,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                child: Row(mainAxisSize: MainAxisSize.min, children: [
-                  Icon(icon, size: 19, color: on ? (widget.dark ? Colors.black : Theme.of(context).colorScheme.surface) : fg),
-                  const SizedBox(width: 6),
-                  Text(label, style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13.5, color: on ? (widget.dark ? Colors.black : Theme.of(context).colorScheme.surface) : fg)),
-                ]),
+              child: InkWell(
+                borderRadius: BorderRadius.circular(999),
+                onTap: () => onTap(bc),
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 200),
+                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                  child: Row(mainAxisSize: MainAxisSize.min, children: [
+                    AnimatedScale(scale: on ? 1.12 : 1, duration: const Duration(milliseconds: 180), curve: Curves.easeOutBack, child: Icon(icon, size: 19, color: on ? onFg : fg)),
+                    const SizedBox(width: 6),
+                    Text(label, style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13.5, color: on ? onFg : fg)),
+                  ]),
+                ),
               ),
             ),
           ),
@@ -80,11 +85,11 @@ class _EngageBarState extends ConsumerState<EngageBar> {
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
       child: Row(children: [
-        btn(it.liked ? Icons.favorite_rounded : Icons.favorite_border_rounded, fmtNum(it.likes), _like, on: it.liked),
-        btn(Icons.chat_bubble_outline_rounded, fmtNum(it.comments), () => showComments(context, it, onChanged: () => setState(() {}))),
-        btn(it.saved ? Icons.bookmark_rounded : Icons.bookmark_border_rounded, context.t('save'), _save, on: it.saved),
-        btn(Icons.ios_share_rounded, context.t('share'), () => Share.share(it.shareUrl)),
-        btn(Icons.flag_outlined, context.t('report'), () => showReport(context, ref, it.type, it.id)),
+        btn(it.liked ? Icons.favorite_rounded : Icons.favorite_border_rounded, fmtNum(it.likes), (_) => toggleLike(context, ref, it, _refresh), on: it.liked),
+        btn(Icons.chat_bubble_outline_rounded, fmtNum(it.comments), (_) => showComments(context, it, onChanged: _refresh)),
+        btn(it.saved ? Icons.bookmark_rounded : Icons.bookmark_border_rounded, context.t('save'), (_) => toggleSave(context, ref, it, _refresh), on: it.saved),
+        btn(Icons.ios_share_rounded, context.t('share'), (bc) => shareLink(bc, it.shareUrl, title: it.displayTitle)),
+        btn(Icons.flag_outlined, context.t('report'), (_) => showReport(context, ref, it.type, it.id)),
       ]),
     );
   }
@@ -148,8 +153,8 @@ Future<bool> confirmBlock(BuildContext context, WidgetRef ref, AppUser u) async 
   }
 }
 
-void showComments(BuildContext context, Engageable item, {VoidCallback? onChanged}) {
-  showModalBottomSheet(
+Future<void> showComments(BuildContext context, Engageable item, {VoidCallback? onChanged}) {
+  return showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
     useSafeArea: true,

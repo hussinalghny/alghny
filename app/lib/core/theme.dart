@@ -36,6 +36,10 @@ ThemeData buildTheme(Brightness b) {
   final base = ThemeData(useMaterial3: true, brightness: b, colorScheme: scheme, fontFamily: _font);
   return base.copyWith(
     scaffoldBackgroundColor: bg,
+    pageTransitionsTheme: const PageTransitionsTheme(builders: {
+      TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
+      TargetPlatform.android: FadeForwardsPageTransitionsBuilder(),
+    }),
     splashFactory: NoSplash.splashFactory,
     highlightColor: Colors.transparent,
     textTheme: base.textTheme.apply(bodyColor: ink, displayColor: ink, fontFamily: _font).copyWith(

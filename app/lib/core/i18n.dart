@@ -110,6 +110,8 @@ class S {
     'notifications_ask_body': 'فعّل الإشعارات لتصلك الحلقات والفيديوهات والمقالات الجديدة. يمكنك إيقافها في أي وقت من حسابي.',
     'enable': 'تفعيل الإشعارات',
     'not_now': 'ليس الآن',
+    'made_by': 'تصميم وتطوير',
+    'rights': 'جميع الحقوق محفوظة',
   };
 
   static const _en = <String, String>{
@@ -220,6 +222,8 @@ class S {
     'notifications_ask_body': 'Turn on notifications for new episodes, videos and articles. You can turn them off anytime in Profile.',
     'enable': 'Turn on notifications',
     'not_now': 'Not now',
+    'made_by': 'Designed & developed by',
+    'rights': 'All rights reserved',
   };
 
   static String of(BuildContext context, String key) {

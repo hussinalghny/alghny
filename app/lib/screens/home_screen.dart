@@ -65,7 +65,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           if (hero == null && d.articles.isEmpty && d.programs.isEmpty) return EmptyView(text: context.t('empty'));
           return RefreshIndicator(
             onRefresh: () async => ref.invalidate(homeProvider),
-            child: ListView(padding: const EdgeInsets.only(bottom: 30), children: [
+            child: ListView(padding: const EdgeInsets.only(bottom: 30), children: staggered([
               if (hero != null)
                 Padding(
                   padding: const EdgeInsets.fromLTRB(18, 6, 18, 0),
@@ -95,7 +95,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   ),
                 ),
               if (d.shorts.isNotEmpty) ...[
-                SectionHeader(context.t('shorts'), onMore: () => context.go('/videos?tab=short')),
+                SectionHeader(context.t('shorts'), onMore: () => context.go('/videos')),
                 SizedBox(
                   height: 268,
                   child: ListView.separated(
@@ -108,7 +108,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 ),
               ],
               if (d.latest.isNotEmpty) ...[
-                SectionHeader(context.t('latest_videos'), onMore: () => context.go('/videos')),
+                SectionHeader(context.t('latest_videos'), onMore: () => context.push('/videos/long')),
                 SizedBox(
                   height: 230,
                   child: ListView.separated(
@@ -154,7 +154,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 ),
               ],
             ]),
-          );
+          ));
         },
       ),
     );

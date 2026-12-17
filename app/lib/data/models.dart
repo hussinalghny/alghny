@@ -38,6 +38,7 @@ abstract class Engageable {
   int get id;
   String get type;
   String get shareUrl;
+  String get displayTitle;
   int likes = 0;
   int comments = 0;
   bool liked = false;
@@ -80,6 +81,8 @@ class Video extends Engageable {
     required this.shareUrl,
   });
 
+  @override
+  String get displayTitle => title;
   bool get isShort => format == 'short';
   bool get isExternal => videoUrl != null && RegExp(r'(youtube\.com|youtu\.be|vimeo\.com)').hasMatch(videoUrl!);
 
@@ -125,6 +128,9 @@ class Article extends Engageable {
   final String shareUrl;
 
   Article({required this.id, required this.title, required this.excerpt, this.cover, this.category, this.author, this.readingMinutes = 1, this.body, this.publishedAt, required this.shareUrl});
+
+  @override
+  String get displayTitle => title;
 
   factory Article.fromJson(Map<String, dynamic> j) => Article(
         id: _i(j['id']),

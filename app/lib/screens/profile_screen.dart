@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../core/i18n.dart';
 import '../core/push.dart';
 import '../core/theme.dart';
@@ -93,6 +94,23 @@ class ProfileScreen extends ConsumerWidget {
             row(Icons.delete_outline_rounded, context.t('delete_account'), () => _deleteAccount(context, ref)),
           ]),
         Center(child: Text('Club Iraqi · ${context.t('version')} 1.0.0', style: tt.bodySmall)),
+        const SizedBox(height: 10),
+        Center(
+          child: InkWell(
+            borderRadius: BorderRadius.circular(10),
+            onTap: () => launchUrl(Uri.parse('https://ghanicode.com'), mode: LaunchMode.externalApplication),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+              child: Text.rich(
+                TextSpan(style: tt.bodySmall, children: [
+                  TextSpan(text: '${context.t('made_by')} '),
+                  const TextSpan(text: 'Ghani Code', style: TextStyle(fontWeight: FontWeight.w700)),
+                ]),
+              ),
+            ),
+          ),
+        ),
+        Center(child: Text('© ${DateTime.now().year} Ghani Code · ${context.t('rights')}', style: tt.bodySmall)),
       ]),
     );
   }

@@ -76,7 +76,7 @@ class _PagedListState<T> extends State<PagedList<T>> {
                 padding: widget.padding,
                 sliver: SliverGrid(
                   gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(maxCrossAxisExtent: 200, mainAxisSpacing: 12, crossAxisSpacing: 12, childAspectRatio: 9 / 16),
-                  delegate: SliverChildBuilderDelegate((c, i) => widget.itemBuilder(c, _items[i]), childCount: _items.length),
+                  delegate: SliverChildBuilderDelegate((c, i) => FadeIn(delay: Duration(milliseconds: 30 * (i % 6)), child: widget.itemBuilder(c, _items[i])), childCount: _items.length),
                 ),
               )
             else
@@ -84,7 +84,7 @@ class _PagedListState<T> extends State<PagedList<T>> {
                 padding: widget.padding,
                 sliver: SliverList.separated(
                   itemCount: _items.length,
-                  itemBuilder: (c, i) => widget.itemBuilder(c, _items[i]),
+                  itemBuilder: (c, i) => FadeIn(delay: Duration(milliseconds: 30 * (i % 6)), child: widget.itemBuilder(c, _items[i])),
                   separatorBuilder: (_, __) => widget.separator ? const Divider() : const SizedBox(height: 22),
                 ),
               ),

@@ -341,3 +341,29 @@ class MarkdownLite extends StatelessWidget {
     return Text.rich(TextSpan(style: style, children: spans));
   }
 }
+
+
+/// Simple entrance animation: fade + 10px rise.
+class FadeIn extends StatelessWidget {
+  const FadeIn({super.key, required this.child, this.delay = Duration.zero});
+  final Widget child;
+  final Duration delay;
+  @override
+  Widget build(BuildContext context) {
+    if (MediaQuery.of(context).disableAnimations) return child;
+    final total = const Duration(milliseconds: 380) + delay;
+    final start = delay.inMilliseconds / total.inMilliseconds;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: total,
+      curve: Interval(start, 1, curve: Curves.easeOutCubic),
+      builder: (_, t, c) => Opacity(opacity: t, child: Transform.translate(offset: Offset(0, (1 - t) * 10), child: c)),
+      child: child,
+    );
+  }
+}
+
+/// Wraps the first items of a list in a gently staggered FadeIn.
+List<Widget> staggered(List<Widget> children) => [
+      for (var i = 0; i < children.length; i++) i < 8 ? FadeIn(delay: Duration(milliseconds: 45 * i), child: children[i]) : children[i],
+    ];
