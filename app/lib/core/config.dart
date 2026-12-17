@@ -3,7 +3,7 @@
 class AppConfig {
   static const String apiUrl = String.fromEnvironment(
     'API_URL',
-    defaultValue: 'https://clubiraqi.iq/api',
+    defaultValue: 'https://clubiraqi.online/api',
   );
 
   static const String appName = 'Club Iraqi';

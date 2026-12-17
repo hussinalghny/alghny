@@ -10,7 +10,7 @@ permissions:
 
 env:
   # Set a repository variable API_URL (Settings → Secrets and variables → Actions → Variables)
-  API_URL: ${{ vars.API_URL || 'https://clubiraqi.iq/api' }}
+  API_URL: ${{ vars.API_URL || 'https://clubiraqi.online/api' }}
 
 jobs:
   web:
