@@ -4,7 +4,7 @@
 <div class="tw"><table><thead><tr><th>المستخدم</th><th>البريد</th><th>الدور</th><th>الحالة</th><th>تعليقات</th><th>الانضمام</th><th></th></tr></thead><tbody>
 <?php foreach ($rows as $u): $self = (int)$u['id'] === (int)$me['id']; ?><tr>
 <td><b><?= e($u['name']) ?></b><?= $u['verified'] ? ' ✓' : '' ?><div class="sub">@<?= e($u['username']) ?></div></td><td dir="ltr" class="n"><?= e($u['email']) ?></td>
-<td><?php if ($me['role'] === 'admin' && !$self): ?><form method="post" class="inl"><?= csrf_field() ?><input type="hidden" name="act" value="role"><input type="hidden" name="id" value="<?= $u['id'] ?>"><select name="role" onchange="this.form.submit()"><?php foreach ($roleL as $k => $l): ?><option value="<?= $k ?>" <?= $u['role'] === $k ? 'selected' : '' ?>><?= $l ?></option><?php endforeach; ?></select></form><?php else: echo e($roleL[$u['role']]); endif; ?></td>
+<td><?php if ($me['role'] === 'admin' && !$self): ?><form method="post" class="inl"><?= csrf_field() ?><input type="hidden" name="act" value="role"><input type="hidden" name="id" value="<?= $u['id'] ?>"><select name="role" data-autosubmit><?php foreach ($roleL as $k => $l): ?><option value="<?= $k ?>" <?= $u['role'] === $k ? 'selected' : '' ?>><?= $l ?></option><?php endforeach; ?></select></form><?php else: echo e($roleL[$u['role']]); endif; ?></td>
 <td><?= st_badge($u['status']) ?></td><td class="n"><?= (int)$u['ncomments'] ?></td><td class="n"><?= e(date('Y/m/d', strtotime($u['created_at']))) ?></td>
 <td class="nw"><?php if (!$self): ?>
 <?= $u['status'] === 'active' ? act_btn('admin/users', ['id' => $u['id'], 'act' => 'ban'], 'إيقاف', false, 'إيقاف الحساب؟') : act_btn('admin/users', ['id' => $u['id'], 'act' => 'unban'], 'تفعيل') ?>

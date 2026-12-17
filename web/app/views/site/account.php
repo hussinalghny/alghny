@@ -22,7 +22,7 @@ $tabs = ['profile' => 'الملف الشخصي', 'saved' => 'المحفوظات'
     <button class="btn">تغيير كلمة المرور</button></form>
 <?php elseif ($tab === 'delete'): ?>
   <div class="danger"><h2>حذف الحساب نهائياً</h2><p>سيُحذف حسابك وتعليقاتك وإعجاباتك ومحفوظاتك فوراً، ولا يمكن التراجع.</p>
-  <form method="post" class="form narrowf" onsubmit="return confirm('هل أنت متأكد؟ لا يمكن التراجع.')"><?= csrf_field() ?><input type="hidden" name="act" value="delete">
+  <form method="post" class="form narrowf" data-confirm="هل أنت متأكد؟ لا يمكن التراجع."><?= csrf_field() ?><input type="hidden" name="act" value="delete">
     <label>أدخل كلمة المرور للتأكيد<input type="password" name="password" dir="ltr" autocomplete="current-password" required></label>
     <button class="btn">حذف حسابي نهائياً</button></form></div>
 <?php else: ?>

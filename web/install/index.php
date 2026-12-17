@@ -16,6 +16,12 @@ $cfgFile = $ROOT . '/config/config.php';
 function h($s): string { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
 
 $installed = is_file($lock) && is_file($cfgFile);
+if ($installed && empty($_SESSION['inst_result'])) {
+    // The installer is closed once the platform is installed (and should be deleted).
+    http_response_code(404);
+    header('Content-Type: text/plain; charset=utf-8');
+    exit('Not Found');
+}
 
 // ---- requirements ----
 $req = [

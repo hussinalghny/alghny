@@ -128,6 +128,7 @@ $router->post('/login', function () {
         return;
     }
     login_session($u);
+    if (in_array($u['role'], staff_roles(), true)) audit_as((int)$u['id'], 'تسجيل دخول إلى لوحة التحكم');
     $next = (string)($_GET['next'] ?? '');
     redirect(preg_match('~^[a-z0-9/_\-]*$~i', $next) && $next !== '' ? $next : (in_array($u['role'], staff_roles(), true) ? 'admin' : ''));
 });
@@ -195,14 +196,15 @@ $router->post('/reset', function () {
         view('site/auth', ['title' => 'كلمة مرور جديدة', 'mode' => 'reset', 'token' => $tok, 'expired' => true, 'noindex' => true]);
         return;
     }
-    if (strlen($pass) < 8) {
-        view('site/auth', ['title' => 'كلمة مرور جديدة', 'mode' => 'reset', 'token' => $tok, 'error' => 'كلمة المرور 8 أحرف على الأقل.', 'noindex' => true]);
+    $ru = DB::one('SELECT username, email FROM users WHERE id = ?', [$r['user_id']]);
+    if ($pp = password_problem($pass, $ru['username'] ?? '', $ru['email'] ?? '')) {
+        view('site/auth', ['title' => 'كلمة مرور جديدة', 'mode' => 'reset', 'token' => $tok, 'error' => $pp, 'noindex' => true]);
         return;
     }
     DB::q('UPDATE users SET password_hash = ? WHERE id = ?', [hash_password($pass), $r['user_id']]);
     // Invalidate this link and every other pending link for the account.
     DB::q('UPDATE password_resets SET used = 1 WHERE user_id = ?', [$r['user_id']]);
-    DB::q('DELETE FROM api_tokens WHERE user_id = ?', [$r['user_id']]);
+    revoke_all_sessions((int)$r['user_id']);
     flash('تم تغيير كلمة المرور. سجّل الدخول.');
     redirect('login');
 });
@@ -253,11 +255,13 @@ $router->post('/account', function () {
         redirect('account');
     }
     if ($act === 'password') {
-        if (!password_verify((string)($_POST['current'] ?? ''), $u['password_hash'])) flash('كلمة المرور الحالية غير صحيحة.', 'err');
-        elseif (strlen((string)($_POST['new'] ?? '')) < 8) flash('كلمة المرور الجديدة 8 أحرف على الأقل.', 'err');
+        $pp = password_problem((string)($_POST['new'] ?? ''), $u['username'], $u['email']);
+        if (!rate_limit('pwchk:' . $u['id'], 8, 900)) flash('محاولات كثيرة. حاول بعد 15 دقيقة.', 'err');
+        elseif (!password_verify((string)($_POST['current'] ?? ''), $u['password_hash'])) flash('كلمة المرور الحالية غير صحيحة.', 'err');
+        elseif ($pp) flash($pp, 'err');
         else {
             DB::q('UPDATE users SET password_hash = ? WHERE id = ?', [hash_password((string)$_POST['new']), $u['id']]);
-            DB::q('DELETE FROM api_tokens WHERE user_id = ?', [$u['id']]);
+            revoke_all_sessions((int)$u['id']);
             flash('تم تغيير كلمة المرور.');
         }
         redirect('account?tab=security');
@@ -268,7 +272,7 @@ $router->post('/account', function () {
         redirect('account?tab=blocked');
     }
     if ($act === 'delete') {
-        if (!password_verify((string)($_POST['password'] ?? ''), $u['password_hash'])) {
+        if (!rate_limit('pwchk:' . $u['id'], 8, 900) || !password_verify((string)($_POST['password'] ?? ''), $u['password_hash'])) {
             flash('كلمة المرور غير صحيحة.', 'err');
             redirect('account?tab=delete');
         }

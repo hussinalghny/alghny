@@ -7,3 +7,15 @@ Options -Indexes -ExecCGI
 <FilesMatch "(?i)\.(php\d?|phtml|phar|pl|py|cgi|sh|htaccess)$">
   Require all denied
 </FilesMatch>
+
+# Only media files are served from uploads; everything else is refused.
+<FilesMatch ".*">
+  Require all denied
+</FilesMatch>
+<FilesMatch "(?i)\.(jpe?g|png|webp|gif|mp4|m4v|mov|webm)$">
+  Require all granted
+</FilesMatch>
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Content-Security-Policy "default-src 'none'; sandbox"
+</IfModule>

@@ -14,7 +14,7 @@
     <optgroup label="مقالات"><?php foreach ($articles as $a): ?><option value="/article/<?= (int)$a['id'] ?>"><?= e($a['title']) ?></option><?php endforeach; ?></optgroup>
     <optgroup label="برامج"><?php foreach ($programs as $p): ?><option value="/program/<?= (int)$p['id'] ?>"><?= e($p['title']) ?></option><?php endforeach; ?></optgroup>
   </select></label>
-  <div class="bar"><button class="ab k big" <?= $configured ? '' : 'disabled' ?> onclick="return confirm('إرسال الإشعار لكل المستخدمين؟')">إرسال للجميع</button></div>
+  <div class="bar"><button class="ab k big" <?= $configured ? '' : 'disabled' ?> data-confirm="إرسال الإشعار لكل المستخدمين؟">إرسال للجميع</button></div>
 </form></div>
 <div class="card c6"><h3>آخر الإشعارات</h3>
 <?php if (!$history): ?><p class="sub">لم تُرسل إشعارات بعد.</p><?php endif; ?>

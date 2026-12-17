@@ -100,3 +100,14 @@
   const f = document.querySelector('.flash:not(.err)');
   if (f && matchMedia('(max-width:980px)').matches) setTimeout(() => { f.style.transition = 'opacity .4s'; f.style.opacity = '0'; setTimeout(() => f.remove(), 400); }, 3500);
 })();
+
+/* Confirmations and auto-submit without inline handlers (keeps the Content-Security-Policy strict). */
+document.addEventListener('submit', e => {
+  const f = e.target.closest('[data-confirm]');
+  if (f && !confirm(f.dataset.confirm)) { e.preventDefault(); e.stopImmediatePropagation(); }
+}, true);
+document.addEventListener('click', e => {
+  const b = e.target.closest('button[data-confirm]');
+  if (b && !b.closest('form[data-confirm]') && !confirm(b.dataset.confirm)) { e.preventDefault(); e.stopImmediatePropagation(); }
+}, true);
+document.addEventListener('change', e => { if (e.target.matches('[data-autosubmit]')) e.target.form?.submit(); });

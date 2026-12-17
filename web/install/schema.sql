@@ -10,6 +10,7 @@ CREATE TABLE IF NOT EXISTS users (
   password_hash VARCHAR(255) NOT NULL,
   role ENUM('admin','editor','moderator','user') NOT NULL DEFAULT 'user',
   status ENUM('active','banned') NOT NULL DEFAULT 'active',
+  auth_ver INT UNSIGNED NOT NULL DEFAULT 0,
   bio VARCHAR(300) NULL,
   governorate VARCHAR(40) NULL,
   avatar VARCHAR(255) NULL,

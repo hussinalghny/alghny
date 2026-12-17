@@ -20,4 +20,4 @@
     <div class="vlist"><?php foreach ($related as $r) echo vcard($r); ?></div>
   </aside>
 </div>
-<script>window.__comments = true;</script>
+<span id="comments-on" hidden></span>

@@ -154,9 +154,11 @@ $router->post('/api/me/password', function () {
     $u = api_user();
     $cur = (string)(input()['current_password'] ?? '');
     $new = (string)(input()['new_password'] ?? '');
+    if (!rate_limit('pwchk:' . $u['id'], 8, 900)) json_error('محاولات كثيرة. حاول بعد 15 دقيقة.', 429);
     if (!password_verify($cur, $u['password_hash'])) json_error('كلمة المرور الحالية غير صحيحة.', 422);
-    if (strlen($new) < 8) json_error('كلمة المرور الجديدة 8 أحرف على الأقل.', 422);
+    if ($pp = password_problem($new, $u['username'], $u['email'])) json_error($pp, 422);
     DB::q('UPDATE users SET password_hash = ? WHERE id = ?', [hash_password($new), $u['id']]);
+    revoke_all_sessions((int)$u['id'], isset($u['token_id']) ? (int)$u['token_id'] : null);
     json_out(['ok' => true]);
 });
 
@@ -164,6 +166,7 @@ $router->post('/api/me/password', function () {
 $deleteAccount = function () {
     $u = api_user();
     $pass = (string)(input()['password'] ?? '');
+    if (!rate_limit('pwchk:' . $u['id'], 8, 900)) json_error('محاولات كثيرة. حاول بعد 15 دقيقة.', 429);
     if (!password_verify($pass, $u['password_hash'])) json_error('كلمة المرور غير صحيحة.', 422);
     if ($u['role'] === 'admin' && (int)DB::val("SELECT COUNT(*) FROM users WHERE role = 'admin'") <= 1) {
         json_error('لا يمكن حذف آخر حساب مدير.', 422);

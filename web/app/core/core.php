@@ -183,6 +183,14 @@ function slugify(string $text, string $table, ?int $exceptId = null): string
     }
 }
 
+function audit_as(?int $uid, string $action): void
+{
+    try {
+        DB::insert('audit_logs', ['user_id' => $uid, 'action' => mb_substr($action, 0, 160), 'ip' => client_ip()]);
+    } catch (Throwable $e) {
+    }
+}
+
 function audit(string $action): void
 {
     try {
@@ -369,11 +377,12 @@ function current_user(): ?array
     }
     if (!empty($_SESSION['uid'])) {
         $row = DB::one('SELECT * FROM users WHERE id = ?', [(int)$_SESSION['uid']]);
-        if ($row && $row['status'] === 'active') {
+        if ($row && $row['status'] === 'active' && (int)($row['auth_ver'] ?? 0) === (int)($_SESSION['ver'] ?? 0)) {
             $u = $row;
             $u['via'] = 'session';
         } else {
-            unset($_SESSION['uid']);
+            $_SESSION = [];
+            session_regenerate_id(true);
         }
     }
     return $u;
@@ -381,8 +390,7 @@ function current_user(): ?array
 
 function login_session(array $user): void
 {
-    session_regenerate_id(true);
-    $_SESSION['uid'] = (int)$user['id'];
+    bind_session($user);
     DB::q('UPDATE users SET last_login_at = NOW() WHERE id = ?', [$user['id']]);
 }
 
@@ -549,7 +557,7 @@ function flash(?string $msg = null, string $type = 'ok'): ?array
 
 function page_num(): int
 {
-    return max(1, (int)($_GET['page'] ?? 1));
+    return min(500, max(1, (int)($_GET['page'] ?? 1)));
 }
 
 function governorates(): array

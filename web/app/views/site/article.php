@@ -8,4 +8,4 @@
   <?php $type = 'article'; $item = $a; require __DIR__ . '/_engage.php'; ?>
 </article>
 <?php if ($more): ?><section class="sec narrow"><div class="sh"><h2>اقرأ أيضاً</h2></div><div class="alist"><?php foreach ($more as $m) echo acard($m); ?></div></section><?php endif; ?>
-<script>window.__comments = true;</script>
+<span id="comments-on" hidden></span>
