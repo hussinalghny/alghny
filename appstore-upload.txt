@@ -1,0 +1,54 @@
+/opt/homebrew/lib/python3.15/site-packages/codemagic/models/private_key.py:9: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  from cryptography.hazmat.primitives.asymmetric.dsa import DSAPrivateKey
+/opt/homebrew/lib/python3.15/site-packages/codemagic/models/private_key.py:10: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  from cryptography.hazmat.primitives.asymmetric.dsa import DSAPublicKey
+
+[34mPublish "build/ios/ipa/Club Iraqi.ipa" to App Store Connect[0m
+App name: Club Iraqi
+Bundle identifier: iq.clubiraqi.app
+Certificate expires: 2027-12-14T13:26:57.000+0000
+Distribution type: App Store
+Min OS version: 15.0
+Provisioned devices: N/A
+Provisions all devices: No
+Supported platforms: iPhoneOS
+Version code: 2612181429
+Version: 1.0.0
+
+[34mUpload "build/ios/ipa/Club Iraqi.ipa" to App Store Connect[0m
+Running altool at path '/Applications/Xcode_26.6.app/Contents/SharedFrameworks/ContentDelivery.framework/Resources/altool'...
+
+26.40.1 (174001)
+Running altool at path '/Applications/Xcode_26.6.app/Contents/SharedFrameworks/ContentDelivery.framework/Resources/altool'...
+
+2026-12-18 14:34:03.999  INFO: [ContentDelivery.Uploader.707044A40] 
+==========================================
+UPLOAD SUCCEEDED with no errors, 1 warning
+Delivery UUID: e978a210-6ddd-4331-937d-fb8bb60e0e37
+Transferred 23550709 bytes in 0.976 seconds (24.1MB/s, 193.053Mbps)
+==========================================
+{
+  "details" : {
+    "delivery-uuid" : "e978a210-6ddd-4331-937d-fb8bb60e0e37",
+    "transferred" : "23550709 bytes in 0.976 seconds (24.1MB/s, 193.053Mbps)"
+  },
+  "os-version" : "Version 26.7.3 (Build 25G342)",
+  "success-message" : "No errors, 1 warnings, uploading archive at 'build/ios/ipa/Club Iraqi.ipa'.",
+  "tool-path" : "/Applications/Xcode_26.6.app/Contents/SharedFrameworks/ContentDelivery.framework/Resources",
+  "tool-version" : "26.40.1 (174001)",
+  "warnings" : [
+    {
+      "code" : 90725,
+      "message" : "SDK version issue. This app was built with the iOS 26.5 SDK. Starting April 2027, iOS and iPadOS apps must be built with the iOS 27 SDK or later, included in Xcode 27 or later, in order to be uploaded to App Store Connect or submitted for distribution.",
+      "underlying-errors" : [
+
+      ],
+      "user-info" : {
+        "NSLocalizedDescription" : "SDK version issue. This app was built with the iOS 26.5 SDK. Starting April 2027, iOS and iPadOS apps must be built with the iOS 27 SDK or later, included in Xcode 27 or later, in order to be uploaded to App Store Connect or submitted for distribution.",
+        "server_warning" : "{\n    code = 90725;\n    description = \"SDK version issue. This app was built with the iOS 26.5 SDK. Starting April 2027, iOS and iPadOS apps must be built with the iOS 27 SDK or later, included in Xcode 27 or later, in order to be uploaded to App Store Connect or submitted for distribution.\";\n}"
+      }
+    }
+  ]
+}
+
+[32mNo errors uploading "build/ios/ipa/Club Iraqi.ipa".[0m

@@ -1,0 +1,42 @@
+/opt/homebrew/lib/python3.15/site-packages/codemagic/models/private_key.py:9: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  from cryptography.hazmat.primitives.asymmetric.dsa import DSAPrivateKey
+/opt/homebrew/lib/python3.15/site-packages/codemagic/models/private_key.py:10: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  from cryptography.hazmat.primitives.asymmetric.dsa import DSAPublicKey
+[32mFound 1 Bundle ID matching specified filters: identifier=iq.clubiraqi.app, platform=IOS.[0m
+- Club Iraqi iq.clubiraqi.app (28GL3S5M32)
+
+[32mFound 2 Signing Certificates matching specified filters: certificateType=DISTRIBUTION,IOS_DISTRIBUTION.[0m
+[32mFiltered out 1 Signing Certificate for given private key[0m
+- Apple Distribution: hussein abdulghani (465TPC79W6)
+
+Get Profiles for Bundle ID 28GL3S5M32
+[32mFound 1 Profile for Bundle ID 28GL3S5M32 matching specified filters: profileState=ACTIVE, profileType=IOS_APP_STORE.[0m
+
+[32mFiltered out 1 Profile that contain Signing Certificate Apple Distribution: hussein abdulghani (465TPC79W6)[0m
+- IOS_APP_STORE Club Iraqi ios_app_store 1797542340 (37L97WHV9C)
+
+[32mSaved Signing Certificate Apple Distribution: hussein abdulghani (465TPC79W6) to /Users/runner/Library/Developer/Xcode/UserData/Certificates/DISTRIBUTION_465TPC79W6_sjzd29l8.p12[0m
+[32mSaved Profile IOS_APP_STORE Club Iraqi ios_app_store 1797542340 (37L97WHV9C) to '/Users/runner/Library/Developer/Xcode/UserData/Provisioning Profiles/IOS_APP_STORE_37L97WHV9C__h4qstx7.mobileprovision'[0m
+/opt/homebrew/lib/python3.15/site-packages/codemagic/models/private_key.py:9: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  from cryptography.hazmat.primitives.asymmetric.dsa import DSAPrivateKey
+/opt/homebrew/lib/python3.15/site-packages/codemagic/models/private_key.py:10: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  from cryptography.hazmat.primitives.asymmetric.dsa import DSAPublicKey
+[34mConfigure code signing settings[0m
+Searching for files matching /Users/runner/Library/Developer/Xcode/UserData/Provisioning Profiles/*.mobileprovision
+Searching for files matching /Users/runner/Library/Developer/Xcode/UserData/Provisioning Profiles/*.provisionprofile
+Searching for files matching /Users/runner/Library/MobileDevice/Provisioning Profiles/*.mobileprovision
+Searching for files matching /Users/runner/Library/MobileDevice/Provisioning Profiles/*.provisionprofile
+List available code signing certificates in keychain /Users/runner/Library/codemagic-cli-tools/keychains/18-12-26_jqz4h2up.keychain-db
+Searching for files matching /Users/runner/work/alghny/alghny/app/**/*.xcodeproj
+[32mCompleted configuring code signing settings[0m
+ [34m- Using profile "Club Iraqi ios_app_store 1797542340" [b266d318-84ac-4958-9ca8-7dbef4405392] for target "Runner" [Debug] from project "Runner"[0m
+ [34m- Using profile "Club Iraqi ios_app_store 1797542340" [b266d318-84ac-4958-9ca8-7dbef4405392] for target "Runner" [Profile] from project "Runner"[0m
+ [34m- Using profile "Club Iraqi ios_app_store 1797542340" [b266d318-84ac-4958-9ca8-7dbef4405392] for target "Runner" [Release] from project "Runner"[0m
+[32mGenerated options for exporting the project[0m
+ [34m- Method: app-store[0m
+ [34m- Provisioning Profiles:[0m
+     [34m- iq.clubiraqi.app: Club Iraqi ios_app_store 1797542340[0m
+ [34m- Signing Certificate: Apple Distribution[0m
+ [34m- Signing Style: manual[0m
+ [34m- Team Id: 4T77KAH87N[0m
+[32mSaved export options to /Users/runner/export_options.plist[0m
