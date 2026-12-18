@@ -11,6 +11,7 @@ import '../widgets/common.dart';
 import '../widgets/engage.dart';
 import '../widgets/paged.dart';
 import '../widgets/share.dart';
+import '../widgets/playback.dart';
 
 /// Instagram-Reels-style vertical feed of short videos.
 /// [embedded] = shown as the Videos tab (with the Shorts / Long switch), otherwise a pushed page.
@@ -143,6 +144,8 @@ class _ReelsScreenState extends ConsumerState<ReelsScreen> with WidgetsBindingOb
 
   @override
   Widget build(BuildContext context) {
+    // Pause when another page (a program, a long video…) is pushed on top of the feed.
+    final routeOnTop = ModalRoute.of(context)?.isCurrent ?? true;
     Widget body;
     if (_error != null) {
       body = Theme(data: ThemeData.dark(), child: ErrorView(error: _error!, onRetry: _load));
@@ -162,7 +165,7 @@ class _ReelsScreenState extends ConsumerState<ReelsScreen> with WidgetsBindingOb
             setState(() => _index = i);
             if (i >= _items.length - 3) _loadMore();
           },
-          itemBuilder: (_, i) => ReelPage(key: ValueKey(_items[i].id), video: _items[i], active: i == _index && _visible, preload: (i - _index).abs() <= 1),
+          itemBuilder: (_, i) => ReelPage(key: ValueKey(_items[i].id), video: _items[i], active: i == _index && _visible && routeOnTop, preload: (i - _index).abs() <= 1),
         ),
       );
     }
@@ -204,13 +207,14 @@ class _ReelPageState extends ConsumerState<ReelPage> with SingleTickerProviderSt
 
   void _init() {
     if (_c != null || v.videoUrl == null || v.isExternal) return;
-    _c = VideoPlayerController.networkUrl(Uri.parse(v.videoUrl!))
+    _c = VideoPlayerController.networkUrl(Uri.parse(v.videoUrl!), videoPlayerOptions: VideoPlayerOptions(mixWithOthers: false))
       ..setLooping(true)
       ..initialize().then((_) {
         if (!mounted) return;
         setState(() {});
         _sync();
       });
+    Playback.register(_c!);
     _c!.addListener(_tick);
   }
 
@@ -241,6 +245,7 @@ class _ReelPageState extends ConsumerState<ReelPage> with SingleTickerProviderSt
     _flashTimer?.cancel();
     _heart.dispose();
     _c?.removeListener(_tick);
+    if (_c != null) Playback.unregister(_c!);
     _c?.dispose();
     super.dispose();
   }

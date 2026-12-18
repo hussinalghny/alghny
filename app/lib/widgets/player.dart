@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:video_player/video_player.dart';
+import 'playback.dart';
 import '../core/i18n.dart';
 
 /// Inline video player with minimal Apple-style controls and a fullscreen mode.
@@ -26,6 +27,7 @@ class _AppVideoPlayerState extends State<AppVideoPlayer> {
   void initState() {
     super.initState();
     _c = VideoPlayerController.networkUrl(Uri.parse(widget.url), videoPlayerOptions: VideoPlayerOptions(mixWithOthers: false));
+    Playback.register(_c);
     _c.initialize().then((_) {
       if (!mounted) return;
       setState(() => _ready = true);
@@ -54,6 +56,7 @@ class _AppVideoPlayerState extends State<AppVideoPlayer> {
   void dispose() {
     _hide?.cancel();
     _c.removeListener(_tick);
+    Playback.unregister(_c);
     _c.dispose();
     super.dispose();
   }
