@@ -24,6 +24,8 @@ function imp_can_exec(): bool
 function imp_tools(): array
 {
     $b = imp_bin();
+    foreach (['yt-dlp', 'ffmpeg', 'deno'] as $f) if (is_file("$b/$f") && !is_executable("$b/$f")) @chmod("$b/$f", 0755);
+    clearstatcache();
     return [
         'exec' => imp_can_exec(),
         'ytdlp' => is_file("$b/yt-dlp") && is_executable("$b/yt-dlp"),

@@ -45,6 +45,12 @@ else
 fi
 echo "→ النسخة: $VERSION"
 
+# Keep ~/update.sh itself up to date, then continue with the newest version of this script.
+if [ -z "${CLUBIRAQI_SELF:-}" ] && [ -f "$SRC/deploy/update.sh" ] && ! cmp -s "$SRC/deploy/update.sh" "$0" 2>/dev/null; then
+  [ -f "$HOME/update.sh" ] && cp -f "$SRC/deploy/update.sh" "$HOME/update.sh" 2>/dev/null || true
+  CLUBIRAQI_SELF=1 exec bash "$SRC/deploy/update.sh" "$TARGET"
+fi
+
 # Back up the code (not uploads) so a bad update can be rolled back.
 BACKUP="$HOME/.clubiraqi-backup.tar.gz"
 tar czf "$BACKUP" -C "$TARGET" --exclude=./uploads --exclude=./downloads --exclude=./storage/logs --exclude=./storage/bin --exclude=./storage/imports . 2>/dev/null || true
