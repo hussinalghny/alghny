@@ -1,0 +1,34 @@
+name: Site check
+# Read-only diagnostics of the live site (public GET requests only). Runs on commits containing [check].
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  check:
+    if: contains(github.event.head_commit.message, '[check]')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check video delivery
+        run: |
+          mkdir -p out && cd out
+          V=https://clubiraqi.online/uploads/videos/202612/2bf36766582db483d498e863.mp4
+          {
+          echo "== HEAD"; curl -sS -I "$V"
+          echo "== Range 0-1"; curl -sS -D - -o /dev/null -H 'Range: bytes=0-1' "$V"
+          echo "== Range iOS style (AppleCoreMedia UA)"; curl -sS -D - -o /dev/null -A 'AppleCoreMedia/1.0.0.22A3354 (iPhone; U; CPU OS 18_0 like Mac OS X; en_us)' -H 'Range: bytes=0-1' "$V"
+          echo "== first bytes / moov position"; curl -sS -r 0-65535 "$V" -o head.bin; python3 - <<'PY'
+          import struct
+          d=open('head.bin','rb').read(); i=0; boxes=[]
+          while i+8<=len(d):
+              n,t=struct.unpack('>I4s',d[i:i+8]); boxes.append((t.decode('latin1'),n))
+              if n<8: break
+              i+=n
+          print('top-level boxes in first 64KB:',boxes[:8])
+          PY
+          echo "== page"; curl -sS -o /dev/null -w '%{http_code}\n' https://clubiraqi.online/
+          curl -sS -I https://clubiraqi.online/ | grep -i -E "content-security|server|x-frame"
+          } 2>&1 | tee report.txt
+          git init -q && git checkout -q -b site-check && git add report.txt && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "check ${{ github.run_number }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" site-check
