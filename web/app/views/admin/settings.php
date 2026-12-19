@@ -9,7 +9,8 @@
 <label>أقصى حجم للفيديو (MB)<input type="number" name="max_video_mb" min="10" value="<?= e($s['max_video_mb']) ?>"><span class="sub">حدود PHP الحالية: upload <?= e($limits['upload_max_filesize']) ?> · post <?= e($limits['post_max_size']) ?></span></label>
 <label class="ck"><input type="checkbox" name="registration_open" <?= $s['registration_open'] === '1' ? 'checked' : '' ?>> التسجيل مفتوح للجميع</label>
 <label>رابط التطبيق على App Store<input type="url" name="app_store_url" value="<?= e($s['app_store_url']) ?>" dir="ltr" placeholder="https://apps.apple.com/app/id6848821407"></label>
-<label>رابط التطبيق على Google Play<input type="url" name="play_store_url" value="<?= e($s['play_store_url']) ?>" dir="ltr"></label>
+<label>رابط التطبيق على Google Play<input type="url" name="play_store_url" value="<?= e($s['play_store_url']) ?>" dir="ltr" placeholder="https://play.google.com/store/apps/details?id=iq.clubiraqi.app"></label>
+<label>رابط تحميل APK المباشر<input type="url" name="apk_url" value="<?= e($s['apk_url'] ?? '') ?>" dir="ltr" placeholder="آخر نسخة من GitHub تلقائياً"><span class="sub">اتركه فارغاً ليُستخدم آخر إصدار تلقائياً.</span></label>
 <div class="bar"><button class="ab k big">حفظ</button></div></form>
 <div class="card" id="push" style="margin-top:26px"><h3>الإشعارات (Firebase Cloud Messaging)</h3>
 <?php if ($fcm): ?><p>✓ مربوط بمشروع <code dir="ltr"><?= e($fcm['project_id']) ?></code></p><p class="sub" dir="ltr"><?= e($fcm['email']) ?></p><?php else: ?><p class="sub">غير مربوط. من Firebase Console ← Project settings ← Service accounts ← Generate new private key، ثم الصق محتوى ملف JSON هنا. يبقى المفتاح في قاعدة بياناتك ولا يظهر مرة أخرى.</p><?php endif; ?>

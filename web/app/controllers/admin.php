@@ -546,7 +546,7 @@ $router->post('/admin/pages', function () {
     redirect('admin/pages?p=' . urlencode($slug));
 });
 
-const SETTING_KEYS = ['site_name', 'site_tagline', 'contact_email', 'comments_moderation', 'report_autohide_threshold', 'max_video_mb', 'registration_open', 'app_store_url', 'play_store_url'];
+const SETTING_KEYS = ['site_name', 'site_tagline', 'contact_email', 'comments_moderation', 'report_autohide_threshold', 'max_video_mb', 'registration_open', 'app_store_url', 'play_store_url', 'apk_url'];
 
 $router->get('/admin/settings', function () {
     staff(ADMIN_ONLY);
@@ -563,7 +563,7 @@ $router->post('/admin/settings', function () {
     foreach (SETTING_KEYS as $k) {
         $v = trim((string)($_POST[$k] ?? ''));
         if ($k === 'registration_open') $v = isset($_POST[$k]) ? '1' : '0';
-        if (in_array($k, ['app_store_url', 'play_store_url'], true)) $v = safe_https_url($v);
+        if (in_array($k, ['app_store_url', 'play_store_url', 'apk_url'], true)) $v = safe_https_url($v);
         if ($k === 'contact_email' && !filter_var($v, FILTER_VALIDATE_EMAIL)) continue;
         set_setting($k, mb_substr($v, 0, 500));
     }
