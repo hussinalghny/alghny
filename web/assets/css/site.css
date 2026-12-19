@@ -212,13 +212,14 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .store:hover{transform:scale(1.03)}.store:active{transform:scale(.97)}
 .store svg{width:26px;height:26px;flex:none}
 .store span{display:flex;flex-direction:column;line-height:1.1;font-weight:700;font-size:18px;direction:ltr;text-align:left}
+.store i{font-style:normal}
 .store small{font-size:11px;font-weight:500;opacity:.85;direction:rtl;text-align:left}
 .apps{flex-wrap:wrap}
 .apps p{margin:6px 0 0;opacity:.75}
 .apps .store{background:#fff;color:#000;border-color:#fff}
 .ft-stores{margin:18px 0 6px}
 @media (prefers-color-scheme:dark){.ft-stores .store{background:#fff;color:#000}}
-@media (max-width:640px){.apps{padding:24px;text-align:center;justify-content:center}.apps .stores,.ft-stores{justify-content:center;width:100%}.stores .store{min-width:200px}}
+@media (max-width:640px){.apps{padding:24px;text-align:center;justify-content:center}.apps .stores,.ft-stores{justify-content:center;width:100%}}
 
 /* Powered by Ghani Code */
 .pby{display:inline-flex;align-items:center;gap:8px;margin-top:14px;direction:ltr;text-decoration:none;color:var(--mut,#8e8e93);font-size:12.5px;opacity:.85;transition:opacity .2s}
@@ -229,3 +230,17 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 @media (prefers-color-scheme:dark){.pby-l{display:none}.pby-d{display:inline}}
 html[data-theme=dark] .pby-l{display:none}html[data-theme=dark] .pby-d{display:inline}
 html[data-theme=light] .pby-l{display:inline}html[data-theme=light] .pby-d{display:none}
+
+/* Store buttons always in one horizontal row */
+.stores{flex-wrap:nowrap;gap:8px}
+.store{flex:0 1 auto;min-width:0}
+@media (max-width:640px){
+  .stores{gap:6px}
+  .store{padding:7px 8px;gap:5px;min-height:46px;border-radius:12px;flex:1 1 0;justify-content:center}
+  .store svg{width:19px;height:19px}
+  .store span{font-size:12.5px;white-space:nowrap}
+  .store .lg{display:none}
+  .store small{font-size:9px}
+  .apps{padding:22px 14px}
+}
+@media (max-width:370px){.store span{font-size:11.5px}.store svg{width:17px;height:17px}.store{padding:7px 7px}}

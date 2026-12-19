@@ -41,7 +41,7 @@ function empty_state(string $msg): string
 
 const APP_STORE_DEFAULT = 'https://apps.apple.com/app/id6848821407';
 const PLAY_STORE_DEFAULT = 'https://play.google.com/store/apps/details?id=iq.clubiraqi.app';
-const APK_DEFAULT = 'https://github.com/hussinalghny/alghny/releases/latest/download/ClubIraqi.apk';
+const APK_FALLBACK = 'https://github.com/hussinalghny/alghny/releases/latest/download/ClubIraqi.apk';
 
 function app_store_url(): string
 {
@@ -57,14 +57,14 @@ function store_buttons(string $cls = ''): string
 {
     $ios = app_store_url();
     $and = setting('play_store_url', '') ?: PLAY_STORE_DEFAULT;
-    $apk = setting('apk_url', '') ?: APK_DEFAULT;
+    $apk = setting('apk_url', '') ?: (is_file(ROOT . '/downloads/ClubIraqi.apk') ? base_url('downloads/ClubIraqi.apk') : APK_FALLBACK);
     $apple = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.8 1.2 1.8 2.6 3.1 2.6 1.3-.1 1.7-.8 3.3-.8 1.5 0 1.9.8 3.3.8 1.4 0 2.2-1.2 3-2.5.9-1.4 1.3-2.8 1.3-2.8s-2.5-1-2.3-4.2zM13.9 4.9c.7-.9 1.2-2 1-3.2-1 .1-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>';
     $play = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.5v19l10.2-9.5zM15.6 13.3l2.6 2.4-11.8 6.5zM15.6 10.7 6.4 1.8l11.8 6.5zM19.6 9.1l2.6 1.4c.8.5.8 1.6 0 2.1l-2.6 1.4-2.9-2.5z"/></svg>';
     $h = '<div class="stores ' . e($cls) . '">';
     $h .= '<a class="store" href="' . e($ios) . '" target="_blank" rel="noopener">' . $apple . '<span><small>حمّله من</small>App Store</span></a>';
     $h .= '<a class="store" href="' . e($and) . '" target="_blank" rel="noopener">' . $play . '<span><small>متوفر على</small>Google Play</span></a>';
     $droid = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.86 3.22a11.4 11.4 0 0 0-9.84 0L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>';
-    $h .= '<a class="store apk" href="' . e($apk) . '" rel="noopener" download>' . $droid . '<span><small>تحميل مباشر</small>Android APK</span></a>';
+    $h .= '<a class="store apk" href="' . e($apk) . '" rel="noopener" download>' . $droid . '<span><small>تحميل مباشر</small><i class="lg">Android </i>APK</span></a>';
     return $h . '</div>';
 }
 

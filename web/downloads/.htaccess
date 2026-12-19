@@ -1,0 +1,21 @@
+# Only the Android app is served from here.
+Options -Indexes
+<FilesMatch ".*">
+  Require all denied
+</FilesMatch>
+<FilesMatch "(?i)\.apk$">
+  Require all granted
+</FilesMatch>
+<IfModule mod_mime.c>
+  AddType application/vnd.android.package-archive .apk
+</IfModule>
+<IfModule mod_headers.c>
+  <FilesMatch "(?i)\.apk$">
+    Header set Content-Disposition "attachment; filename=ClubIraqi.apk"
+    Header set X-Content-Type-Options "nosniff"
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+<IfModule mod_php.c>
+  php_flag engine off
+</IfModule>

@@ -47,7 +47,7 @@ echo "→ النسخة: $VERSION"
 
 # Back up the code (not uploads) so a bad update can be rolled back.
 BACKUP="$HOME/.clubiraqi-backup.tar.gz"
-tar czf "$BACKUP" -C "$TARGET" --exclude=./uploads --exclude=./storage/logs . 2>/dev/null || true
+tar czf "$BACKUP" -C "$TARGET" --exclude=./uploads --exclude=./downloads --exclude=./storage/logs . 2>/dev/null || true
 
 EXCLUDES=(--exclude=./config/config.php --exclude=./storage/installed.lock --exclude='./storage/logs/*.log')
 [ -f "$TARGET/config/config.php" ] && EXCLUDES+=(--exclude=./install)
@@ -61,6 +61,18 @@ find "$TARGET" -path "$TARGET/uploads" -prune -o -type f -exec chmod 644 {} + 2>
 chmod 600 "$TARGET/config/config.php" 2>/dev/null || true
 mkdir -p "$TARGET/uploads/videos" "$TARGET/uploads/images" "$TARGET/uploads/avatars" "$TARGET/storage/logs"
 echo "$VERSION" > "$TARGET/storage/version.txt"
+
+# Latest Android app, hosted on the site itself: /downloads/ClubIraqi.apk
+mkdir -p "$TARGET/downloads"
+APK_URL="${CLUBIRAQI_APK_URL:-$REPO/releases/latest/download/ClubIraqi.apk}"
+if curl -fsSL --retry 2 -o "$TARGET/downloads/ClubIraqi.apk.part" "$APK_URL" && [ "$(head -c 2 "$TARGET/downloads/ClubIraqi.apk.part")" = "PK" ]; then
+  mv -f "$TARGET/downloads/ClubIraqi.apk.part" "$TARGET/downloads/ClubIraqi.apk"
+  chmod 644 "$TARGET/downloads/ClubIraqi.apk"
+  echo "→ نُزّل آخر APK إلى /downloads/ClubIraqi.apk ($(du -h "$TARGET/downloads/ClubIraqi.apk" | cut -f1))"
+else
+  rm -f "$TARGET/downloads/ClubIraqi.apk.part"
+  echo "! تعذّر تنزيل APK — بقيت النسخة السابقة (إن وُجدت)."
+fi
 
 if [ -f "$TARGET/config/config.php" ]; then
   PHP_BIN="$(command -v php || true)"
