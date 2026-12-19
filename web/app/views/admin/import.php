@@ -1,0 +1,26 @@
+<?php require_once __DIR__ . '/_ui.php'; $ready = $tools['ytdlp']; ?>
+<div class="ahd"><div><h1>استيراد فيديو من رابط</h1><p class="sub">الصق رابط يوتيوب أو إنستغرام: العنوان والوصف والصورة والفيديو ينسحبون تلقائياً، وأنت تختار البرنامج وتحفظ.</p></div><a class="ab big" href="<?= e(base_url('admin/videos')) ?>">رجوع</a></div>
+
+<div class="card" id="imp" data-start="<?= e(base_url('admin/import/start')) ?>" data-status="<?= e(base_url('admin/import/status')) ?>" data-setup="<?= e(base_url('admin/import/setup')) ?>" data-tools="<?= e(base_url('admin/import/tools')) ?>" data-next="<?= e(base_url('admin/videos/new')) ?>" data-csrf="<?= e(csrf_token()) ?>">
+  <?php if (!$tools['exec']): ?>
+    <p>⚠ الاستضافة ما تسمح بتشغيل أدوات التحميل (الدالة exec معطّلة)، فالأداة ما تشتغل على هذا السيرفر.</p>
+  <?php else: ?>
+  <div id="imp-setup" <?= $ready ? 'hidden' : '' ?>>
+    <p>الأداة تحتاج تجهيز لمرة وحدة (تنزيل برامج التحميل على الاستضافة، حوالي 150MB). تاخذ دقيقتين تقريباً.</p>
+    <div class="bar"><button class="ab k big" type="button" id="imp-setup-btn" <?= $tools['setup_running'] ? 'disabled' : '' ?>><?= $tools['setup_running'] ? 'جاري التجهيز…' : 'تجهيز الأداة' ?></button></div>
+    <pre class="sub" id="imp-setup-log" dir="ltr" style="white-space:pre-wrap;max-height:180px;overflow:auto" <?= $tools['setup_log'] === '' ? 'hidden' : '' ?>><?= e($tools['setup_log']) ?></pre>
+  </div>
+  <form id="imp-form" class="form" <?= $ready ? '' : 'hidden' ?>>
+    <label>رابط الفيديو<input name="url" id="imp-url" dir="ltr" inputmode="url" autocapitalize="off" autocomplete="off" placeholder="https://www.youtube.com/watch?v=…  أو  https://www.instagram.com/reel/…" required></label>
+    <div class="bar"><button class="ab k big" id="imp-go">استيراد</button></div>
+    <?php if ($ready && (!$tools['ffmpeg'] || !$tools['deno'])): ?><p class="sub">ملاحظة: <?= !$tools['ffmpeg'] ? 'ffmpeg غير موجود، فيوتيوب ينحمل بجودة أقل. ' : '' ?><?= !$tools['deno'] ? 'deno غير موجود، وبعض فيديوهات يوتيوب ممكن ما تنحمل. ' : '' ?><a href="#" id="imp-resetup">إعادة التجهيز</a></p><?php endif; ?>
+  </form>
+  <div id="imp-run" hidden>
+    <p id="imp-step">قراءة الرابط…</p>
+    <p class="sub" id="imp-title"></p>
+    <div class="progress"><i></i><span></span></div>
+  </div>
+  <p class="sub" id="imp-err" hidden style="color:#c0392b"></p>
+  <?php endif; ?>
+</div>
+<p class="sub" style="margin-top:14px">استورد بس المحتوى الي تملكه أو عندك إذن بنشره. إذا المنصة منعت التحميل، الأداة تعبّي البيانات المتوفرة وتطلب منك ترفع ملف الفيديو بنفسك.</p>

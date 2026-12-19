@@ -102,8 +102,11 @@ $videoForm = function ($id = null) {
     staff(CONTENT_ROLES);
     $v = $id ? DB::one('SELECT * FROM videos WHERE id = ?', [(int)$id]) : null;
     if ($id && !$v) redirect('admin/videos');
+    $imp = (!$id && isset($_GET['import'])) ? imp_result((string)$_GET['import']) : null;
+    if ($imp && empty($imp['saved'])) $v = ['format' => $imp['format'], 'source' => 'upload', 'status' => 'published', 'comments_enabled' => 1, 'title' => $imp['title'], 'description' => $imp['description'],
+        'duration' => $imp['duration'], 'thumbnail' => $imp['thumb'], 'file' => $imp['file'], 'import_id' => (string)$_GET['import'], 'import_notes' => $imp['notes'] ?? [], 'import_url' => $imp['url'] ?? ''];
     admin_view('admin/video_form', [
-        'title' => $v ? 'تعديل فيديو' : 'فيديو جديد',
+        'title' => $id ? 'تعديل فيديو' : 'فيديو جديد',
         'v' => $v ?? ['format' => $_GET['format'] ?? 'long', 'source' => 'upload', 'status' => 'published', 'comments_enabled' => 1, 'program_id' => $_GET['program'] ?? null],
         'programs' => DB::all('SELECT id, title FROM programs ORDER BY title'),
         'cats' => DB::all('SELECT id, name FROM categories ORDER BY sort, id'),
@@ -147,16 +150,25 @@ $router->post('/admin/videos/save', function () {
         flash('أدخل رابط فيديو صالحاً يبدأ بـ https://', 'err');
         redirect($id ? "admin/videos/$id" : 'admin/videos/new');
     }
+    $impId = !$old ? (string)($_POST['import_id'] ?? '') : '';
+    $imp = $impId !== '' ? imp_result($impId) : null;
+    if ($imp && !empty($imp['saved'])) $imp = null;
     try {
         if ($data['source'] === 'upload' && !empty($_FILES['file']['name'])) {
             $data['file'] = store_video($_FILES['file']);
             if ($old) delete_media($old['file']);
+            if ($imp && !empty($imp['file'])) delete_media($imp['file']);
+        } elseif ($data['source'] === 'upload' && $imp && !empty($imp['file']) && is_file(ROOT . '/' . $imp['file'])) {
+            $data['file'] = offload_video($imp['file'], $GLOBALS['offload_error']);
         } elseif ($data['source'] === 'upload' && !$old && empty($_FILES['file']['name'])) {
             throw new RuntimeException('اختر ملف الفيديو.');
         }
         if (!empty($_FILES['thumbnail']['name'])) {
             $data['thumbnail'] = store_image($_FILES['thumbnail'], 'images', 1600);
             if ($old) delete_media($old['thumbnail']);
+            if ($imp && !empty($imp['thumb'])) delete_media($imp['thumb']);
+        } elseif ($imp && !empty($imp['thumb'])) {
+            $data['thumbnail'] = $imp['thumb'];
         }
     } catch (RuntimeException $e) {
         flash($e->getMessage(), 'err');
@@ -170,7 +182,8 @@ $router->post('/admin/videos/save', function () {
         $data['slug'] = slugify($title, 'videos');
         $data['author_id'] = $u['id'];
         $id = DB::insert('videos', $data);
-        audit("إضافة فيديو #$id: $title");
+        if ($imp) imp_mark_saved($impId);
+        audit("إضافة فيديو #$id: $title" . ($imp ? ' (استيراد: ' . $imp['url'] . ')' : ''));
     }
     $msg = 'تم الحفظ.';
     if (!empty($GLOBALS['offload_error'])) $msg .= ' (الفيديو انحفظ على الاستضافة لأن رفعه إلى R2 فشل: ' . $GLOBALS['offload_error'] . ')';
@@ -180,6 +193,39 @@ $router->post('/admin/videos/save', function () {
     }
     flash($msg, isset($ok) && !$ok ? 'err' : 'ok');
     redirect('admin/videos');
+});
+
+/* ---------- import from a link (YouTube / Instagram) ---------- */
+
+$router->get('/admin/import', function () {
+    staff(CONTENT_ROLES);
+    admin_view('admin/import', ['title' => 'استيراد فيديو من رابط', 'tools' => imp_tools()]);
+});
+
+$router->post('/admin/import/setup', function () {
+    staff(CONTENT_ROLES);
+    if (!imp_can_exec()) json_out(['ok' => false, 'error' => 'الاستضافة ما تسمح بتشغيل أدوات (exec معطّل).'], 422);
+    if (!imp_tools()['setup_running']) imp_setup_start();
+    json_out(['ok' => true]);
+});
+
+$router->get('/admin/import/tools', function () {
+    staff(CONTENT_ROLES);
+    json_out(['ok' => true] + imp_tools());
+});
+
+$router->post('/admin/import/start', function () {
+    $u = staff(CONTENT_ROLES);
+    $url = imp_valid_url((string)($_POST['url'] ?? ''));
+    if (!$url) json_out(['ok' => false, 'error' => 'الصق رابط يوتيوب أو إنستغرام يبدأ بـ https://'], 422);
+    if (!imp_tools()['ytdlp']) json_out(['ok' => false, 'error' => 'الأداة غير مجهّزة. اضغط «تجهيز الأداة» أولاً.'], 422);
+    if (!rate_limit('import:' . $u['id'], 30, 3600)) json_out(['ok' => false, 'error' => 'استوردت روابط كثيرة خلال ساعة. انتظر قليلاً.'], 429);
+    json_out(['ok' => true, 'id' => imp_start($url, (int)$u['id'])]);
+});
+
+$router->get('/admin/import/status', function () {
+    staff(CONTENT_ROLES);
+    json_out(['ok' => true] + imp_status((string)($_GET['id'] ?? '')));
 });
 
 $router->post('/admin/videos/{id}/delete', function ($id) {

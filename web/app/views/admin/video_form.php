@@ -2,6 +2,10 @@
 <div class="ahd"><div><h1><?= e($title) ?></h1><p class="sub">ارفع MP4 (H.264/AAC) لأفضل توافق مع iPhone، أو استخدم رابطاً مباشراً (MP4 أو HLS ‎.m3u8) أو يوتيوب للموقع فقط.</p></div></div>
 <form method="post" action="<?= e(base_url('admin/videos/save')) ?>" enctype="multipart/form-data" class="form" id="vform">
   <?= csrf_field() ?><input type="hidden" name="id" value="<?= $id ?>">
+  <?php if (!empty($v['import_id'])): ?><input type="hidden" name="import_id" value="<?= e($v['import_id']) ?>">
+  <div class="card" style="margin-bottom:18px"><b>مستورد من:</b> <a href="<?= e($v['import_url']) ?>" target="_blank" rel="noopener noreferrer" dir="ltr"><?= e(mb_strimwidth($v['import_url'], 0, 70, '…')) ?></a>
+  <?php if (!empty($v['file'])): ?><p class="sub">✓ الفيديو انحمل. اختار البرنامج وراجع البيانات، وبعدها احفظ.</p><?php endif; ?>
+  <?php foreach ($v['import_notes'] as $n): ?><p class="sub">⚠ <?= e($n) ?></p><?php endforeach; ?></div><?php endif; ?>
   <div class="cols">
     <div class="col">
       <label>العنوان<input name="title" value="<?= e($v['title'] ?? '') ?>" maxlength="200" required></label>
@@ -12,6 +16,7 @@
         <p class="sub">الحد المسموح في الاستضافة: <?= e(ini_get('upload_max_filesize')) ?> للملف و <?= e(ini_get('post_max_size')) ?> للطلب. تُستخرج المدة وصورة مصغّرة تلقائياً.</p>
         <div class="progress" hidden><i></i><span></span></div></div>
       <div data-src="url"><label>رابط الفيديو<input name="url" value="<?= e($v['url'] ?? '') ?>" dir="ltr" placeholder="https://cdn.example.com/video.mp4"></label></div>
+      <?php if (!empty($v['import_id']) && !empty($v['file'])): ?><p class="sub">ملف الفيديو جاهز من الرابط (تكدر تختار ملف ثاني بداله).</p><?php endif; ?>
       <?php if (!empty($v['file']) || !empty($v['url'])): ?><video class="pv" src="<?= e(($v['source'] ?? '') === 'url' ? $v['url'] : media_url($v['file'])) ?>" controls preload="metadata"></video><?php endif; ?>
     </div>
     <div class="col">

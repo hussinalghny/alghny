@@ -1,5 +1,5 @@
 <?php require_once __DIR__ . '/_ui.php'; ?>
-<div class="ahd"><div><h1>الفيديوهات</h1><p class="sub">الطويلة والقصيرة وحلقات البرامج</p></div><a class="ab k big" href="<?= e(base_url('admin/videos/new')) ?>">+ فيديو جديد</a></div>
+<div class="ahd"><div><h1>الفيديوهات</h1><p class="sub">الطويلة والقصيرة وحلقات البرامج</p></div><div class="bar" style="margin:0"><a class="ab big" href="<?= e(base_url('admin/import')) ?>">استيراد من رابط</a><a class="ab k big" href="<?= e(base_url('admin/videos/new')) ?>">+ فيديو جديد</a></div></div>
 <form class="tools" method="get">
   <input name="q" value="<?= e($q) ?>" placeholder="بحث بالعنوان">
   <select name="format"><option value="">كل الأنواع</option><option value="long" <?= $fm === 'long' ? 'selected' : '' ?>>طويل</option><option value="short" <?= $fm === 'short' ? 'selected' : '' ?>>قصير</option></select>

@@ -47,7 +47,7 @@ echo "→ النسخة: $VERSION"
 
 # Back up the code (not uploads) so a bad update can be rolled back.
 BACKUP="$HOME/.clubiraqi-backup.tar.gz"
-tar czf "$BACKUP" -C "$TARGET" --exclude=./uploads --exclude=./downloads --exclude=./storage/logs . 2>/dev/null || true
+tar czf "$BACKUP" -C "$TARGET" --exclude=./uploads --exclude=./downloads --exclude=./storage/logs --exclude=./storage/bin --exclude=./storage/imports . 2>/dev/null || true
 
 EXCLUDES=(--exclude=./config/config.php --exclude=./storage/installed.lock --exclude='./storage/logs/*.log')
 [ -f "$TARGET/config/config.php" ] && EXCLUDES+=(--exclude=./install)
@@ -56,8 +56,8 @@ EXCLUDES=(--exclude=./config/config.php --exclude=./storage/installed.lock --exc
 # Security: once installed, the installer folder is removed; files and folders get safe permissions.
 if [ -f "$TARGET/config/config.php" ] && [ -d "$TARGET/install" ]; then rm -rf "$TARGET/install"; echo "→ حُذف مجلد install (لم يعد مطلوباً)"; fi
 chmod 600 "$TARGET/config/config.php" 2>/dev/null || true
-find "$TARGET" -path "$TARGET/uploads" -prune -o -type d -exec chmod 755 {} + 2>/dev/null || true
-find "$TARGET" -path "$TARGET/uploads" -prune -o -type f -exec chmod 644 {} + 2>/dev/null || true
+find "$TARGET" \( -path "$TARGET/uploads" -o -path "$TARGET/storage/bin" -o -path "$TARGET/storage/imports" \) -prune -o -type d -exec chmod 755 {} + 2>/dev/null || true
+find "$TARGET" \( -path "$TARGET/uploads" -o -path "$TARGET/storage/bin" -o -path "$TARGET/storage/imports" \) -prune -o -type f -exec chmod 644 {} + 2>/dev/null || true
 chmod 600 "$TARGET/config/config.php" 2>/dev/null || true
 mkdir -p "$TARGET/uploads/videos" "$TARGET/uploads/images" "$TARGET/uploads/avatars" "$TARGET/storage/logs"
 echo "$VERSION" > "$TARGET/storage/version.txt"

@@ -111,3 +111,53 @@ document.addEventListener('click', e => {
   if (b && !b.closest('form[data-confirm]') && !confirm(b.dataset.confirm)) { e.preventDefault(); e.stopImmediatePropagation(); }
 }, true);
 document.addEventListener('change', e => { if (e.target.matches('[data-autosubmit]')) e.target.form?.submit(); });
+
+/* Import a video from a YouTube / Instagram link. */
+(() => {
+  const box = document.getElementById('imp');
+  if (!box) return;
+  const $ = id => document.getElementById(id);
+  const err = m => { $('imp-err').textContent = m; $('imp-err').hidden = !m; };
+  const post = (url, data) => fetch(url, { method: 'POST', headers: { 'X-CSRF-Token': box.dataset.csrf }, body: data, credentials: 'same-origin' }).then(r => r.json());
+  const get = url => fetch(url, { credentials: 'same-origin', cache: 'no-store' }).then(r => r.json());
+
+  const watchSetup = () => {
+    const btn = $('imp-setup-btn'), log = $('imp-setup-log');
+    btn.disabled = true; btn.textContent = 'جاري التجهيز…';
+    const t = setInterval(() => get(box.dataset.tools).then(j => {
+      if (j.setup_log) { log.hidden = false; log.textContent = j.setup_log; log.scrollTop = log.scrollHeight; }
+      if (!j.setup_running) {
+        clearInterval(t);
+        if (j.ytdlp) location.reload();
+        else { btn.disabled = false; btn.textContent = 'إعادة المحاولة'; err('فشل التجهيز. شوف السجل أعلاه.'); }
+      }
+    }).catch(() => {}), 3000);
+  };
+  const setup = e => { e?.preventDefault(); err(''); $('imp-setup').hidden = false; post(box.dataset.setup, new FormData()).then(j => j.ok ? watchSetup() : err(j.error)).catch(() => err('تعذّر الاتصال.')); };
+  $('imp-setup-btn')?.addEventListener('click', setup);
+  $('imp-resetup')?.addEventListener('click', setup);
+  if ($('imp-setup-btn')?.disabled) watchSetup();
+
+  $('imp-form')?.addEventListener('submit', e => {
+    e.preventDefault();
+    err('');
+    const fd = new FormData(); fd.append('url', $('imp-url').value.trim());
+    $('imp-go').disabled = true;
+    post(box.dataset.start, fd).then(j => {
+      if (!j.ok) { $('imp-go').disabled = false; return err(j.error || 'خطأ'); }
+      $('imp-form').hidden = true; $('imp-run').hidden = false;
+      const bar = box.querySelector('#imp-run .progress i'), txt = box.querySelector('#imp-run .progress span');
+      const t0 = Date.now();
+      const poll = () => get(box.dataset.status + '?id=' + j.id).then(s => {
+        if (s.state === 'done') { location.href = box.dataset.next + '?import=' + j.id; return; }
+        if (s.state === 'missing') { err('انتهت صلاحية العملية. جرّب مرة ثانية.'); return; }
+        $('imp-step').textContent = s.step || '…';
+        if (s.title) $('imp-title').textContent = s.title;
+        bar.style.width = (s.pct || 0) + '%'; txt.textContent = s.pct ? s.pct + '%' : '';
+        if (Date.now() - t0 > 45 * 60 * 1000) { err('التحميل طوّل كلش. جرّب مرة ثانية أو ارفع الملف بنفسك.'); return; }
+        setTimeout(poll, 2000);
+      }).catch(() => setTimeout(poll, 4000));
+      poll();
+    }).catch(() => { $('imp-go').disabled = false; err('تعذّر الاتصال.'); });
+  });
+})();

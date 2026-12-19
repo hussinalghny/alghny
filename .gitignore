@@ -1,6 +1,8 @@
 web/config/config.php
 web/storage/installed.lock
 web/storage/logs/*.log
+web/storage/bin/
+web/storage/imports/
 web/uploads/videos/*/
 web/uploads/images/*/
 web/uploads/avatars/*/
