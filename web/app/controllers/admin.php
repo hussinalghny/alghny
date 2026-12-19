@@ -204,7 +204,7 @@ $router->get('/admin/import', function () {
 
 $router->post('/admin/import/setup', function () {
     staff(CONTENT_ROLES);
-    if (!imp_can_exec()) json_out(['ok' => false, 'error' => 'الاستضافة ما تسمح بتشغيل أدوات (exec معطّل).'], 422);
+    if (!imp_tools()['can_run']) json_out(['ok' => false, 'error' => 'أضف مهمة الكرون أولاً (التعليمات بالصفحة).'], 422);
     if (!imp_tools()['setup_running']) imp_setup_start();
     json_out(['ok' => true]);
 });
@@ -218,7 +218,9 @@ $router->post('/admin/import/start', function () {
     $u = staff(CONTENT_ROLES);
     $url = imp_valid_url((string)($_POST['url'] ?? ''));
     if (!$url) json_out(['ok' => false, 'error' => 'الصق رابط يوتيوب أو إنستغرام يبدأ بـ https://'], 422);
-    if (!imp_tools()['ytdlp']) json_out(['ok' => false, 'error' => 'الأداة غير مجهّزة. اضغط «تجهيز الأداة» أولاً.'], 422);
+    $tl = imp_tools();
+    if (!$tl['can_run']) json_out(['ok' => false, 'error' => 'مهمة الكرون ما دتشتغل. تأكد منها بـ hPanel وحدّث الصفحة.'], 422);
+    if (!$tl['ytdlp']) json_out(['ok' => false, 'error' => 'الأداة غير مجهّزة. اضغط «تجهيز الأداة» أولاً.'], 422);
     if (!rate_limit('import:' . $u['id'], 30, 3600)) json_out(['ok' => false, 'error' => 'استوردت روابط كثيرة خلال ساعة. انتظر قليلاً.'], 429);
     json_out(['ok' => true, 'id' => imp_start($url, (int)$u['id'])]);
 });

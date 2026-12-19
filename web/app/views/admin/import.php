@@ -2,8 +2,18 @@
 <div class="ahd"><div><h1>استيراد فيديو من رابط</h1><p class="sub">الصق رابط يوتيوب أو إنستغرام: العنوان والوصف والصورة والفيديو ينسحبون تلقائياً، وأنت تختار البرنامج وتحفظ.</p></div><a class="ab big" href="<?= e(base_url('admin/videos')) ?>">رجوع</a></div>
 
 <div class="card" id="imp" data-start="<?= e(base_url('admin/import/start')) ?>" data-status="<?= e(base_url('admin/import/status')) ?>" data-setup="<?= e(base_url('admin/import/setup')) ?>" data-tools="<?= e(base_url('admin/import/tools')) ?>" data-next="<?= e(base_url('admin/videos/new')) ?>" data-csrf="<?= e(csrf_token()) ?>">
-  <?php if (!$tools['exec']): ?>
-    <p>⚠ الاستضافة ما تسمح بتشغيل أدوات التحميل (الدالة exec معطّلة)، فالأداة ما تشتغل على هذا السيرفر.</p>
+  <?php if (!$tools['can_run']): ?>
+    <h3>خطوة وحدة قبل الاستخدام: مهمة كرون</h3>
+    <p class="sub">الاستضافة ما تسمح للموقع يشغّل برامج التحميل مباشرة، فنشغّلها بمهمة كرون كل دقيقة.</p>
+    <ol class="sub" style="padding-inline-start:20px;line-height:2">
+      <li>hPanel ← <b>متقدم ← مهام الكرون (Cron Jobs)</b>.</li>
+      <li>اختار «مخصص» (Custom) والصق هذا الأمر:</li>
+    </ol>
+    <code dir="ltr" style="display:block;padding:12px;user-select:all;word-break:break-all"><?= e($tools['cron']) ?></code>
+    <ol class="sub" start="3" style="padding-inline-start:20px;line-height:2">
+      <li>خلّي التوقيت <b>كل دقيقة</b> (* * * * *) واحفظ.</li>
+      <li>انتظر دقيقة وحدّث هذه الصفحة.</li>
+    </ol>
   <?php else: ?>
   <div id="imp-setup" <?= $ready ? 'hidden' : '' ?>>
     <p>الأداة تحتاج تجهيز لمرة وحدة (تنزيل برامج التحميل على الاستضافة، حوالي 150MB). تاخذ دقيقتين تقريباً.</p>

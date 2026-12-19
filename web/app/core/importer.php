@@ -28,6 +28,9 @@ function imp_tools(): array
     clearstatcache();
     return [
         'exec' => imp_can_exec(),
+        'runner' => imp_runner_alive(),
+        'can_run' => imp_can_exec() || imp_runner_alive(),
+        'cron' => imp_cron_command(),
         'ytdlp' => is_file("$b/yt-dlp") && is_executable("$b/yt-dlp"),
         'ffmpeg' => is_file("$b/ffmpeg") && is_executable("$b/ffmpeg"),
         'deno' => is_file("$b/deno") && is_executable("$b/deno"),
@@ -49,10 +52,26 @@ function imp_platform(string $u): string
     return str_contains(strtolower((string)parse_url($u, PHP_URL_HOST)), 'instagram') ? 'instagram' : 'youtube';
 }
 
-/** Runs a shell script detached from the request. */
+/** Cron runner (app/cli/import-runner.sh) ran during the last 3 minutes. */
+function imp_runner_alive(): bool
+{
+    $f = imp_root() . '/runner.beat';
+    return is_file($f) && (int)file_get_contents($f) > time() - 180;
+}
+
+/** Starts a shell script detached from the request: directly when PHP may run programs, else via the cron runner. */
 function imp_spawn(string $scriptFile): void
 {
-    exec('nohup sh ' . escapeshellarg($scriptFile) . ' > /dev/null 2>&1 &');
+    if (imp_can_exec()) {
+        exec('nohup sh ' . escapeshellarg($scriptFile) . ' > /dev/null 2>&1 &');
+        return;
+    }
+    touch($scriptFile . '.queued');
+}
+
+function imp_cron_command(): string
+{
+    return 'sh ' . ROOT . '/app/cli/import-runner.sh';
 }
 
 function imp_mkdir(string $d): void
