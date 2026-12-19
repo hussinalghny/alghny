@@ -14,6 +14,7 @@ if (!is_file(ROOT . '/config/config.php')) {
 define('CONFIG', require ROOT . '/config/config.php');
 $_SERVER['REQUEST_METHOD'] = 'CLI';
 require ROOT . '/app/core/core.php';
+require ROOT . '/app/core/storage.php';
 require ROOT . '/app/core/content.php';
 require ROOT . '/app/core/push.php';
 require ROOT . '/app/core/migrate.php';

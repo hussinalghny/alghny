@@ -31,6 +31,7 @@ send_security_headers($isApiRequest);
 start_secure_session();
 
 require ROOT . '/app/core/core.php';
+require ROOT . '/app/core/storage.php';
 require ROOT . '/app/core/content.php';
 require ROOT . '/app/core/mailer.php';
 require ROOT . '/app/core/accounts.php';

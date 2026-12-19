@@ -38,4 +38,24 @@
 <label>اسم المُرسل<input name="mail_from_name" value="<?= e($s['mail_from_name']) ?>" placeholder="<?= e($s['site_name']) ?>"></label>
 <?php if ($smtpOn): ?><label class="ck"><input type="checkbox" name="smtp_clear" value="1"> إلغاء SMTP والرجوع إلى mail()</label><?php endif; ?>
 <div class="bar"><button class="ab k big" name="test" value="1">حفظ وإرسال رسالة تجريبية</button><button class="ab big">حفظ</button></div></form></div>
+<div class="card" id="storage" style="margin-top:26px"><h3>تخزين الفيديو (Cloudflare R2)</h3>
+<?php $r2On = $s['r2_enabled'] === '1'; ?>
+<p class="sub"><?= $r2On ? '✓ مفعّل: الفيديوهات الجديدة ترتفع على R2 وتنعرض منه.' : 'غير مفعّل: الفيديوهات تنحفظ على الاستضافة.' ?> · على R2: <b><?= (int)$s['vid_r2'] ?></b> · على الاستضافة: <b><?= (int)$s['vid_local'] ?></b></p>
+<?php if ($s['vid_local'] > 0 && $r2On): ?><p class="sub">لنقل الفيديوهات القديمة إلى R2 شغّل بالـ SSH داخل مجلد الموقع: <code dir="ltr">php app/cli/videos.php migrate</code></p><?php endif; ?>
+<details <?= $r2On ? '' : 'open' ?>><summary class="sub" style="cursor:pointer;margin-bottom:12px">طريقة الإعداد</summary>
+<ol class="sub" style="margin:0 0 14px;padding-inline-start:20px;line-height:1.9">
+<li>بكلاودفلير ← R2 ← Create bucket، وسمّه مثلاً <code dir="ltr">clubiraqi</code>.</li>
+<li>من صفحة R2 انسخ الـ <b>Account ID</b>.</li>
+<li>R2 ← Manage API tokens ← Create API token، الصلاحية <b>Object Read &amp; Write</b> ومحددة على هذا الـ Bucket. انسخ Access Key ID و Secret Access Key (الـ Secret يطلع مرة وحدة).</li>
+<li>اختياري ومستحسن: من إعدادات الـ Bucket ← Custom Domains اربط دومين مثل <code dir="ltr">media.<?= e(parse_url(CONFIG['app_url'], PHP_URL_HOST)) ?></code> وحطه بحقل الرابط العام، حتى تنعرض الفيديوهات من كاش كلاودفلير.</li>
+<li>فعّل واحفظ. اللوحة تسوي فحص رفع وقراءة قبل ما تفعّل.</li></ol></details>
+<form method="post" action="<?= e(base_url('admin/settings/storage')) ?>" class="form" autocomplete="off"><?= csrf_field() ?>
+<label>Account ID<input name="r2_account_id" value="<?= e($s['r2_account_id']) ?>" dir="ltr" autocapitalize="off" spellcheck="false"></label>
+<label>Access Key ID<input name="r2_access_key" value="<?= e($s['r2_access_key']) ?>" dir="ltr" autocapitalize="off" spellcheck="false" autocomplete="off"></label>
+<label>Secret Access Key<input name="r2_secret" type="password" dir="ltr" autocomplete="new-password" placeholder="<?= $s['r2_secret_set'] ? '•••••••• (محفوظ — اتركه فارغاً للإبقاء عليه)' : '' ?>"></label>
+<label>اسم الـ Bucket<input name="r2_bucket" value="<?= e($s['r2_bucket']) ?>" dir="ltr" autocapitalize="off" placeholder="clubiraqi"></label>
+<label>الرابط العام (اختياري)<input name="r2_public_url" value="<?= e($s['r2_public_url']) ?>" dir="ltr" inputmode="url" autocapitalize="off" placeholder="https://media.<?= e(parse_url(CONFIG['app_url'], PHP_URL_HOST)) ?>"><span class="sub">إذا تركته فارغاً تنعرض الفيديوهات بروابط موقّعة مؤقتة، والـ Bucket يبقى خاص.</span></label>
+<label class="ck"><input type="checkbox" name="r2_enabled" value="1" <?= $r2On ? 'checked' : '' ?>> تفعيل رفع الفيديوهات إلى R2</label>
+<?php if ($s['r2_account_id'] !== ''): ?><label class="ck"><input type="checkbox" name="r2_clear" value="1"> فصل R2 ومسح بياناته</label><?php endif; ?>
+<div class="bar"><button class="ab k big">فحص وحفظ</button></div></form></div>
 <div class="card" style="margin-top:26px"><h3>ربط التطبيق</h3><p class="sub">رابط الـ API الذي يُوضع في تطبيق iOS و Android:</p><code dir="ltr"><?= e(base_url('api')) ?></code></div>

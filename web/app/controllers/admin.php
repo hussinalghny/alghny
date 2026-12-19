@@ -173,6 +173,7 @@ $router->post('/admin/videos/save', function () {
         audit("إضافة فيديو #$id: $title");
     }
     $msg = 'تم الحفظ.';
+    if (!empty($GLOBALS['offload_error'])) $msg .= ' (الفيديو انحفظ على الاستضافة لأن رفعه إلى R2 فشل: ' . $GLOBALS['offload_error'] . ')';
     if (!empty($_POST['notify']) && $status === 'published') {
         [$ok, $out] = push_send((string)($_POST['notify_title'] ?: ($data['format'] === 'short' ? 'فيديو قصير جديد' : 'فيديو جديد')), $title, ($data['format'] === 'short' ? '/shorts?start=' : '/video/') . $id);
         $msg .= ' ' . $out;
@@ -555,6 +556,11 @@ $router->get('/admin/settings', function () {
     $sa = fcm_account();
     foreach (MAIL_KEYS as $k) $vals[$k] = setting($k, '');
     $vals['smtp_pass_set'] = setting('smtp_pass', '') !== '';
+    foreach (R2_KEYS as $k) $vals[$k] = setting($k, '');
+    $vals['r2_enabled'] = setting('r2_enabled', '0');
+    $vals['r2_secret_set'] = setting('r2_secret', '') !== '';
+    $vals['vid_local'] = (int)DB::val("SELECT COUNT(*) FROM videos WHERE source = 'upload' AND file LIKE 'uploads/%'");
+    $vals['vid_r2'] = (int)DB::val("SELECT COUNT(*) FROM videos WHERE source = 'upload' AND file LIKE 'r2:%'");
     admin_view('admin/settings', ['title' => 'الإعدادات', 's' => $vals, 'fcm' => $sa ? ['project_id' => $sa['project_id'], 'email' => $sa['client_email']] : null, 'limits' => ['upload_max_filesize' => ini_get('upload_max_filesize'), 'post_max_size' => ini_get('post_max_size')]]);
 });
 
@@ -603,6 +609,46 @@ $router->post('/admin/settings/mail', function () {
         flash('تم حفظ إعدادات البريد.');
     }
     redirect('admin/settings#mail');
+});
+
+const R2_KEYS = ['r2_account_id', 'r2_access_key', 'r2_bucket', 'r2_public_url'];
+
+$router->post('/admin/settings/storage', function () {
+    staff(ADMIN_ONLY);
+    $acc = strtolower(trim((string)($_POST['r2_account_id'] ?? '')));
+    $bucket = trim((string)($_POST['r2_bucket'] ?? ''));
+    $pub = trim((string)($_POST['r2_public_url'] ?? ''));
+    if (!empty($_POST['r2_clear'])) {
+        foreach (R2_KEYS as $k) set_setting($k, '');
+        set_setting('r2_secret', '');
+        set_setting('r2_enabled', '0');
+        audit('فصل تخزين R2');
+        flash('تم فصل R2. الفيديوهات الجديدة تنحفظ على الاستضافة.');
+        redirect('admin/settings#storage');
+    }
+    if ($acc !== '' && !preg_match('~^[a-f0-9]{32}$~', $acc)) { flash('Account ID يتكون من 32 حرفاً ورقماً (تلقاه بصفحة R2 بكلاودفلير).', 'err'); redirect('admin/settings#storage'); }
+    if ($bucket !== '' && !preg_match('~^[a-z0-9][a-z0-9-]{1,61}[a-z0-9]$~', $bucket)) { flash('اسم الـ Bucket حروف إنكليزية صغيرة وأرقام وشرطة فقط.', 'err'); redirect('admin/settings#storage'); }
+    if ($pub !== '') {
+        $pub = rtrim(safe_https_url($pub), '/');
+        if ($pub === '' || parse_url($pub, PHP_URL_PATH) && parse_url($pub, PHP_URL_PATH) !== '/') { flash('الرابط العام لازم يكون مثل https://media.clubiraqi.online بدون مسار.', 'err'); redirect('admin/settings#storage'); }
+    }
+    set_setting('r2_account_id', $acc);
+    set_setting('r2_access_key', mb_substr(trim((string)($_POST['r2_access_key'] ?? '')), 0, 128));
+    set_setting('r2_bucket', $bucket);
+    set_setting('r2_public_url', $pub);
+    $sec = trim((string)($_POST['r2_secret'] ?? ''));
+    if ($sec !== '') set_setting('r2_secret', mb_substr($sec, 0, 200));
+    $conf = r2_conf(false);
+    $want = isset($_POST['r2_enabled']);
+    if ($want && !$conf) { set_setting('r2_enabled', '0'); flash('أكمل كل الحقول (Account ID و Access Key و Secret و Bucket) قبل التفعيل.', 'err'); redirect('admin/settings#storage'); }
+    if ($conf) {
+        $err = r2_selftest($conf);
+        if ($err !== '') { set_setting('r2_enabled', '0'); audit('فشل فحص R2'); flash('حُفظت البيانات لكن الفحص فشل، فبقي R2 متوقفاً: ' . $err, 'err'); redirect('admin/settings#storage'); }
+    }
+    set_setting('r2_enabled', $want ? '1' : '0');
+    audit('تعديل إعدادات تخزين R2');
+    flash($want ? '✓ R2 يشتغل. الفيديوهات الجديدة ترتفع عليه تلقائياً.' : 'حُفظت الإعدادات (R2 غير مفعّل).');
+    redirect('admin/settings#storage');
 });
 
 $router->get('/admin/logs', function () {

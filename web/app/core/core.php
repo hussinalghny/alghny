@@ -94,6 +94,7 @@ function media_url(?string $path): ?string
 {
     if ($path === null || $path === '') return null;
     if (preg_match('~^https?://~i', $path)) return $path;
+    if (str_starts_with($path, 'r2:')) return function_exists('r2_url') ? r2_url($path) : null;
     return base_url($path);
 }
 
@@ -145,7 +146,7 @@ function client_ip(): string
 
 function setting(string $k, $default = null)
 {
-    static $cache = null;
+    $cache = &$GLOBALS['__settings_cache'];
     if ($cache === null) {
         $cache = [];
         try {
@@ -159,6 +160,7 @@ function setting(string $k, $default = null)
 function set_setting(string $k, ?string $v): void
 {
     DB::q('INSERT INTO settings (k, v) VALUES (?, ?) ON DUPLICATE KEY UPDATE v = VALUES(v)', [$k, $v]);
+    if (isset($GLOBALS['__settings_cache'])) $GLOBALS['__settings_cache'][$k] = $v;
 }
 
 function site_name(): string
@@ -477,11 +479,14 @@ function store_video(array $f): string
     $abs = ROOT . '/uploads/videos/' . $name;
     if (!is_dir(dirname($abs))) mkdir(dirname($abs), 0755, true);
     if (!move_uploaded_file($f['tmp_name'], $abs)) throw new RuntimeException('تعذّر حفظ الفيديو.');
-    return 'uploads/videos/' . $name;
+    if (function_exists('mp4_faststart') && $mime !== 'video/webm') mp4_faststart($abs);
+    $rel = 'uploads/videos/' . $name;
+    return function_exists('offload_video') ? offload_video($rel, $GLOBALS['offload_error']) : $rel;
 }
 
 function delete_media(?string $rel): void
 {
+    if ($rel && str_starts_with($rel, 'r2:') && function_exists('r2_delete')) { r2_delete(substr($rel, 3)); return; }
     if (!$rel || preg_match('~^https?://~', $rel) || !str_starts_with($rel, 'uploads/')) return;
     $abs = realpath(ROOT . '/' . $rel);
     if ($abs && str_starts_with($abs, realpath(ROOT . '/uploads')) && is_file($abs)) @unlink($abs);
