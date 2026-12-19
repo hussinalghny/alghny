@@ -8,7 +8,7 @@
 <label>إخفاء التعليق تلقائياً بعد عدد بلاغات<input type="number" name="report_autohide_threshold" min="1" value="<?= e($s['report_autohide_threshold']) ?>"></label>
 <label>أقصى حجم للفيديو (MB)<input type="number" name="max_video_mb" min="10" value="<?= e($s['max_video_mb']) ?>"><span class="sub">حدود PHP الحالية: upload <?= e($limits['upload_max_filesize']) ?> · post <?= e($limits['post_max_size']) ?></span></label>
 <label class="ck"><input type="checkbox" name="registration_open" <?= $s['registration_open'] === '1' ? 'checked' : '' ?>> التسجيل مفتوح للجميع</label>
-<label>رابط التطبيق على App Store<input type="url" name="app_store_url" value="<?= e($s['app_store_url']) ?>" dir="ltr"></label>
+<label>رابط التطبيق على App Store<input type="url" name="app_store_url" value="<?= e($s['app_store_url']) ?>" dir="ltr" placeholder="https://apps.apple.com/app/id6848821407"></label>
 <label>رابط التطبيق على Google Play<input type="url" name="play_store_url" value="<?= e($s['play_store_url']) ?>" dir="ltr"></label>
 <div class="bar"><button class="ab k big">حفظ</button></div></form>
 <div class="card" id="push" style="margin-top:26px"><h3>الإشعارات (Firebase Cloud Messaging)</h3>

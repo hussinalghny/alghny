@@ -24,6 +24,7 @@ $f = flash();
 <meta property="og:image" content="<?= e($og_image ?? base_url('assets/img/icon-512.png')) ?>">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#000000">
+<?php if (function_exists('app_store_id') && ($asid = app_store_id())): ?><meta name="apple-itunes-app" content="app-id=<?= e($asid) ?>"><?php endif; ?>
 <meta name="csrf" content="<?= e(csrf_token()) ?>">
 <meta name="base" content="<?= e(rtrim(CONFIG['app_url'], '/')) ?>">
 <link rel="icon" href="<?= asset('img/favicon.png') ?>">
@@ -51,6 +52,7 @@ $f = flash();
 <footer class="ft">
   <div class="ft-in">
     <div><a class="brand" href="<?= e(base_url('')) ?>"><img src="<?= asset('img/logo.png') ?>" alt=""><span><?= e($siteName) ?></span></a><p><?= e(setting('site_tagline', '')) ?></p></div>
+    <?= function_exists('store_buttons') ? store_buttons('ft-stores') : '' ?>
     <nav>
       <a href="<?= e(base_url('page/about')) ?>">عن المنصة</a>
       <a href="<?= e(base_url('page/guidelines')) ?>">إرشادات المجتمع</a>

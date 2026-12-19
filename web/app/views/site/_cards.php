@@ -39,12 +39,33 @@ function empty_state(string $msg): string
     return '<div class="empty">' . e($msg) . '</div>';
 }
 
+const APP_STORE_DEFAULT = 'https://apps.apple.com/app/id6848821407';
+
+function app_store_url(): string
+{
+    return setting('app_store_url', '') ?: APP_STORE_DEFAULT;
+}
+
+function app_store_id(): ?string
+{
+    return preg_match('~/id(\d+)~', app_store_url(), $m) ? $m[1] : null;
+}
+
+function store_buttons(string $cls = ''): string
+{
+    $ios = app_store_url();
+    $and = setting('play_store_url', '');
+    $apple = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.8 1.2 1.8 2.6 3.1 2.6 1.3-.1 1.7-.8 3.3-.8 1.5 0 1.9.8 3.3.8 1.4 0 2.2-1.2 3-2.5.9-1.4 1.3-2.8 1.3-2.8s-2.5-1-2.3-4.2zM13.9 4.9c.7-.9 1.2-2 1-3.2-1 .1-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>';
+    $play = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.5v19l10.2-9.5zM15.6 13.3l2.6 2.4-11.8 6.5zM15.6 10.7 6.4 1.8l11.8 6.5zM19.6 9.1l2.6 1.4c.8.5.8 1.6 0 2.1l-2.6 1.4-2.9-2.5z"/></svg>';
+    $h = '<div class="stores ' . e($cls) . '">';
+    $h .= '<a class="store" href="' . e($ios) . '" target="_blank" rel="noopener">' . $apple . '<span><small>حمّله من</small>App Store</span></a>';
+    if ($and) $h .= '<a class="store" href="' . e($and) . '" target="_blank" rel="noopener">' . $play . '<span><small>متوفر على</small>Google Play</span></a>';
+    return $h . '</div>';
+}
+
 function app_badges(): string
 {
-    $ios = setting('app_store_url', '');
-    $and = setting('play_store_url', '');
-    if (!$ios && !$and) return '';
-    return '<section class="apps"><h2>حمّل التطبيق</h2><div>' . ($ios ? '<a class="btn" href="' . e($ios) . '"> App Store</a>' : '') . ($and ? '<a class="btn" href="' . e($and) . '">▶ Google Play</a>' : '') . '</div></section>';
+    return '<section class="apps"><div><h2>حمّل تطبيق Club Iraqi</h2><p>فيديوهات وبرامج ومقالات عراقية، وإشعارات بكل جديد.</p></div>' . store_buttons() . '</section>';
 }
 
 function pager(int $page, bool $more, string $path): string
