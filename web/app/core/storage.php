@@ -103,7 +103,8 @@ function r2_error(int $code, string $body): string
             'InvalidAccessKeyId' => 'الـ Access Key غير صحيح.',
             'NoSuchBucket' => 'اسم الـ Bucket غير موجود.',
             'AccessDenied' => 'المفتاح ما عنده صلاحية على هذا الـ Bucket (لازم Object Read & Write).',
-            default => $m[1],
+            'InvalidArgument' => 'بيانات المفتاح غير صحيحة (غالباً انلصق Token value بدل Access Key ID أو Secret Access Key)' . (preg_match('~<Message>([^<]+)</Message>~', $body, $mm) ? ': ' . $mm[1] : '.'),
+            default => $m[1] . (preg_match('~<Message>([^<]+)</Message>~', $body, $mm) ? ': ' . $mm[1] : ''),
         };
     }
     return "HTTP $code";

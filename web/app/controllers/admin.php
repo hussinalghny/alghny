@@ -632,6 +632,10 @@ $router->post('/admin/settings/storage', function () {
         $pub = rtrim(safe_https_url($pub), '/');
         if ($pub === '' || parse_url($pub, PHP_URL_PATH) && parse_url($pub, PHP_URL_PATH) !== '/') { flash('الرابط العام لازم يكون مثل https://media.clubiraqi.online بدون مسار.', 'err'); redirect('admin/settings#storage'); }
     }
+    $akIn = trim((string)($_POST['r2_access_key'] ?? ''));
+    $secIn = trim((string)($_POST['r2_secret'] ?? ''));
+    if ($akIn !== '' && !preg_match('~^[a-f0-9]{32}$~i', $akIn)) { flash('الـ Access Key ID لازم يكون 32 حرف ورقم. انسخه من خانة «Access Key ID» بصفحة التوكن، مو من «Token value».', 'err'); redirect('admin/settings#storage'); }
+    if ($secIn !== '' && !preg_match('~^[a-f0-9]{64}$~i', $secIn)) { flash('الـ Secret Access Key لازم يكون 64 حرف ورقم. انسخه من خانة «Secret Access Key» بصفحة التوكن.', 'err'); redirect('admin/settings#storage'); }
     set_setting('r2_account_id', $acc);
     set_setting('r2_access_key', mb_substr(trim((string)($_POST['r2_access_key'] ?? '')), 0, 128));
     set_setting('r2_bucket', $bucket);
