@@ -18,5 +18,5 @@
 </form></div>
 <div class="card c6"><h3>آخر الإشعارات</h3>
 <?php if (!$history): ?><p class="sub">لم تُرسل إشعارات بعد.</p><?php endif; ?>
-<?php foreach ($history as $h): ?><div class="li" style="display:block"><b><?= e($h['title']) ?></b> <?= $h['status'] === 'sent' ? '<span class="st st-published">أُرسل</span>' : '<span class="st st-rejected">فشل</span>' ?><div class="sub"><?= e($h['body']) ?></div><div class="sub"><?= e($h['created_at']) ?> · <?= e($h['name'] ?? '') ?><?= $h['status'] !== 'sent' ? ' · ' . e($h['response']) : '' ?></div></div><?php endforeach; ?>
+<?php foreach ($history as $h): ?><div class="li nh"><div class="nt"><b><?= e($h['title']) ?></b> <?= $h['status'] === 'sent' ? '<span class="st st-published">أُرسل</span>' : '<span class="st st-rejected">فشل</span>' ?></div><div class="sub"><?= e($h['body']) ?></div><div class="sub"><?= e($h['created_at']) ?> · <?= e($h['name'] ?? '') ?><?= $h['status'] !== 'sent' ? ' · ' . e($h['response']) : '' ?></div></div><?php endforeach; ?>
 </div></div>
