@@ -5,7 +5,8 @@
   <?php if (!empty($v['import_id'])): ?><input type="hidden" name="import_id" value="<?= e($v['import_id']) ?>">
   <div class="card" style="margin-bottom:18px"><b>مستورد من:</b> <a href="<?= e($v['import_url']) ?>" target="_blank" rel="noopener noreferrer" dir="ltr"><?= e(mb_strimwidth($v['import_url'], 0, 70, '…')) ?></a>
   <?php if (!empty($v['file'])): ?><p class="sub">✓ الفيديو انحمل. اختار البرنامج وراجع البيانات، وبعدها احفظ.</p><?php endif; ?>
-  <?php foreach ($v['import_notes'] as $n): ?><p class="sub">⚠ <?= e($n) ?></p><?php endforeach; ?></div><?php endif; ?>
+  <?php foreach ($v['import_notes'] as $n): ?><p class="sub">⚠ <?= e($n) ?></p><?php endforeach; ?>
+  <?php if (!empty($v['import_error'])): ?><p class="sub" dir="ltr" style="font-family:monospace;font-size:12px"><?= e($v['import_error']) ?></p><?php endif; ?></div><?php endif; ?>
   <div class="cols">
     <div class="col">
       <label>العنوان<input name="title" value="<?= e($v['title'] ?? '') ?>" maxlength="200" required></label>

@@ -15,6 +15,28 @@ const IMPORT_HOSTS = ['youtube.com', 'www.youtube.com', 'm.youtube.com', 'youtu.
 function imp_root(): string { return ROOT . '/storage/imports'; }
 function imp_bin(): string { return ROOT . '/storage/bin'; }
 
+function imp_cookies_file(): string { return imp_root() . '/cookies.txt'; }
+
+/** Saves a Netscape cookies.txt (exported from a browser) used for YouTube / Instagram. */
+function imp_save_cookies(string $txt): bool
+{
+    $txt = str_replace("\r", '', trim($txt));
+    if ($txt === '' || strlen($txt) > 500000 || !preg_match('~(youtube\.com|instagram\.com|google\.com)\t~', $txt)) return false;
+    imp_mkdir(imp_root());
+    file_put_contents(imp_cookies_file(), $txt . "\n");
+    @chmod(imp_cookies_file(), 0600);
+    return true;
+}
+
+/** Last ERROR line yt-dlp printed, shortened for the admin. */
+function imp_last_error(string $text): string
+{
+    if (!preg_match_all('~ERROR:\s*(.+)~', $text, $m)) return '';
+    $e = trim(end($m[1]));
+    $e = preg_replace('~^\[[^\]]+\]\s*[\w-]+:\s*~', '', $e);
+    return mb_substr($e, 0, 220);
+}
+
 function imp_can_exec(): bool
 {
     $off = array_map('trim', explode(',', (string)ini_get('disable_functions')));
@@ -34,6 +56,7 @@ function imp_tools(): array
         'ytdlp' => is_file("$b/yt-dlp") && is_executable("$b/yt-dlp"),
         'ffmpeg' => is_file("$b/ffmpeg") && is_executable("$b/ffmpeg"),
         'deno' => is_file("$b/deno") && is_executable("$b/deno"),
+        'cookies' => is_file(imp_cookies_file()),
         'setup_running' => is_file(imp_root() . '/setup.running') && filemtime(imp_root() . '/setup.running') > time() - 900,
         'setup_log' => is_file(imp_root() . '/setup.log') ? mb_substr((string)file_get_contents(imp_root() . '/setup.log'), -600) : '',
     ];
@@ -139,6 +162,8 @@ function imp_start(string $url, int $uid): string
         ? 'bv*[vcodec^=avc1][height<=1080]+ba[ext=m4a]/b[ext=mp4][vcodec^=avc1]/bv*[height<=1080]+ba/b[ext=mp4]/b'
         : 'b[ext=mp4][vcodec^=avc1]/b[ext=mp4]/b';
     $common = '--no-playlist --no-warnings --no-cache-dir --socket-timeout 30';
+    if (is_file(imp_cookies_file())) $common .= ' --cookies ' . $q("$d/cookies.txt");
+    if (is_file(imp_cookies_file())) copy(imp_cookies_file(), "$d/cookies.txt");
     $sh = "export PATH=" . $q($b) . ":\$PATH HOME=" . $q($d) . "\ncd " . $q($d) . "\n"
         . $q("$b/yt-dlp") . " $common -J " . $q($url) . " > meta.json 2> meta.err; echo \$? > meta.code\n"
         . $q("$b/yt-dlp") . " $common -f " . $q($fmt) . ($t['ffmpeg'] ? ' --ffmpeg-location ' . $q("$b/ffmpeg") . ' --merge-output-format mp4' : '')
@@ -207,7 +232,8 @@ function imp_finalize(string $d): array
         if ($tu !== '') $res['thumb'] = imp_fetch_image($tu);
     } else {
         $err = trim((string)@file_get_contents("$d/meta.err"));
-        $res['notes'][] = 'ما انسحبت البيانات من الرابط' . (str_contains($err, 'Sign in') || str_contains($err, 'bot') ? ' (المنصة طلبت تسجيل دخول أو حظرت سيرفر الاستضافة)' : (str_contains($err, 'login') ? ' (المنشور يحتاج تسجيل دخول)' : '')) . '.';
+        $res['notes'][] = 'ما انسحبت البيانات من الرابط' . (preg_match('~Sign in|bot|login|cookies~i', $err) ? ': المنصة تطلب تسجيل دخول (أضف ملف الكوكيز بصفحة الاستيراد).' : '.');
+        if (($e = imp_last_error($err)) !== '') $res['error'] = $e;
         if (($job['platform'] ?? '') === 'youtube') {
             $o = imp_oembed($url);
             if (!empty($o['title'])) {
@@ -233,7 +259,8 @@ function imp_finalize(string $d): array
         $log = (string)@file_get_contents("$d/dl.log");
         $res['notes'][] = str_contains($log, 'File is larger than max-filesize')
             ? 'الفيديو أكبر من الحد المسموح بالإعدادات، ارفع الملف بنفسك.'
-            : 'ما انحمل ملف الفيديو، ارفعه بنفسك من الحقل «ملف الفيديو».';
+            : (preg_match('~Sign in|bot|login|cookies~i', $log) ? 'ما انحمل الفيديو لأن المنصة تطلب تسجيل دخول. أضف ملف الكوكيز بصفحة الاستيراد وجرّب مرة ثانية.' : 'ما انحمل ملف الفيديو، ارفعه بنفسك من الحقل «ملف الفيديو».');
+        if (empty($res['error']) && ($e = imp_last_error($log)) !== '') $res['error'] = $e;
         if ($vid) @unlink($vid);
     }
     foreach (glob("$d/video.*") ?: [] as $f) @unlink($f);

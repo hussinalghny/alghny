@@ -104,7 +104,7 @@ $videoForm = function ($id = null) {
     if ($id && !$v) redirect('admin/videos');
     $imp = (!$id && isset($_GET['import'])) ? imp_result((string)$_GET['import']) : null;
     if ($imp && empty($imp['saved'])) $v = ['format' => $imp['format'], 'source' => 'upload', 'status' => 'published', 'comments_enabled' => 1, 'title' => $imp['title'], 'description' => $imp['description'],
-        'duration' => $imp['duration'], 'thumbnail' => $imp['thumb'], 'file' => $imp['file'], 'import_id' => (string)$_GET['import'], 'import_notes' => $imp['notes'] ?? [], 'import_url' => $imp['url'] ?? ''];
+        'duration' => $imp['duration'], 'thumbnail' => $imp['thumb'], 'file' => $imp['file'], 'import_id' => (string)$_GET['import'], 'import_notes' => $imp['notes'] ?? [], 'import_url' => $imp['url'] ?? '', 'import_error' => $imp['error'] ?? ''];
     admin_view('admin/video_form', [
         'title' => $id ? 'تعديل فيديو' : 'فيديو جديد',
         'v' => $v ?? ['format' => $_GET['format'] ?? 'long', 'source' => 'upload', 'status' => 'published', 'comments_enabled' => 1, 'program_id' => $_GET['program'] ?? null],
@@ -207,6 +207,17 @@ $router->post('/admin/import/setup', function () {
     if (!imp_tools()['can_run']) json_out(['ok' => false, 'error' => 'أضف مهمة الكرون أولاً (التعليمات بالصفحة).'], 422);
     if (!imp_tools()['setup_running']) imp_setup_start();
     json_out(['ok' => true]);
+});
+
+$router->post('/admin/import/cookies', function () {
+    staff(ADMIN_ONLY);
+    if (!empty($_POST['remove'])) { @unlink(imp_cookies_file()); audit('حذف كوكيز الاستيراد'); flash('انحذف ملف الكوكيز.'); redirect('admin/import'); }
+    $txt = (string)($_POST['cookies'] ?? '');
+    if (!empty($_FILES['cookies_file']['tmp_name']) && is_uploaded_file($_FILES['cookies_file']['tmp_name'])) $txt = (string)file_get_contents($_FILES['cookies_file']['tmp_name']);
+    if (!imp_save_cookies($txt)) { flash('الملف مو بصيغة cookies.txt (Netscape) أو ما بي كوكيز يوتيوب/إنستغرام.', 'err'); redirect('admin/import'); }
+    audit('تحديث كوكيز الاستيراد');
+    flash('✓ انحفظ ملف الكوكيز. جرّب الاستيراد هسه.');
+    redirect('admin/import');
 });
 
 $router->get('/admin/import/tools', function () {

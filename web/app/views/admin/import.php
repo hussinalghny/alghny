@@ -33,4 +33,23 @@
   <p class="sub" id="imp-err" hidden style="color:#c0392b"></p>
   <?php endif; ?>
 </div>
+<?php if ($tools['can_run'] && $ready && has_role(current_user(), ['admin'])): ?>
+<div class="card" style="margin-top:22px"><h3>تسجيل الدخول للمنصات (الكوكيز)</h3>
+  <p class="sub"><?= $tools['cookies'] ? '✓ ملف الكوكيز موجود ويُستخدم بكل استيراد.' : 'يوتيوب وإنستغرام يحظرون سيرفرات الاستضافة إذا ما كان اكو تسجيل دخول. ضيف ملف كوكيز حتى يشتغل التحميل.' ?></p>
+  <details <?= $tools['cookies'] ? '' : 'open' ?>><summary class="sub" style="cursor:pointer;margin-bottom:10px">شلون أطلّع ملف الكوكيز</summary>
+  <ol class="sub" style="padding-inline-start:20px;line-height:1.9">
+    <li>استخدم حساب يوتيوب/إنستغرام <b>ثانوي</b> مخصص للأداة، مو حسابك الشخصي.</li>
+    <li>بمتصفح كروم على الكمبيوتر نصّب إضافة <b dir="ltr">Get cookies.txt LOCALLY</b>.</li>
+    <li>سجّل دخول بيوتيوب (وإنستغرام إذا تحتاجه) بالحساب الثانوي.</li>
+    <li>افتح youtube.com واضغط الإضافة ← Export، وكرر لـ instagram.com. اختار صيغة Netscape.</li>
+    <li>ارفع الملف هنا، أو الصق محتواه. ملاحظة: الكوكيز تعطي صلاحية الحساب، فلا تدزها لأحد.</li>
+  </ol></details>
+  <form method="post" action="<?= e(base_url('admin/import/cookies')) ?>" enctype="multipart/form-data" class="form" autocomplete="off"><?= csrf_field() ?>
+    <label>ملف cookies.txt<input type="file" name="cookies_file" accept=".txt,text/plain"></label>
+    <label>أو الصق المحتوى<textarea name="cookies" rows="3" dir="ltr" placeholder="# Netscape HTTP Cookie File"></textarea></label>
+    <?php if ($tools['cookies']): ?><label class="ck"><input type="checkbox" name="remove" value="1"> حذف ملف الكوكيز</label><?php endif; ?>
+    <div class="bar"><button class="ab k big">حفظ</button></div>
+  </form>
+</div>
+<?php endif; ?>
 <p class="sub" style="margin-top:14px">استورد بس المحتوى الي تملكه أو عندك إذن بنشره. إذا المنصة منعت التحميل، الأداة تعبّي البيانات المتوفرة وتطلب منك ترفع ملف الفيديو بنفسك.</p>
