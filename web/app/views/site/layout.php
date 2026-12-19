@@ -60,7 +60,13 @@ $f = flash();
       <a href="<?= e(base_url('page/privacy')) ?>">سياسة الخصوصية</a>
       <a href="<?= e(base_url('page/support')) ?>">الدعم والتواصل</a>
     </nav>
-    <p class="cp">© <?= date('Y') ?> <?= e($siteName) ?> · <?= e(setting('contact_email', '')) ?> · تصميم وتطوير <a href="https://ghanicode.com" target="_blank" rel="noopener"><b>Ghani Code</b></a></p>
+    <p class="cp">© <?= date('Y') ?> <?= e($siteName) ?> · <?= e(setting('contact_email', '')) ?></p>
+    <a class="pby" href="https://ghanicode.com" target="_blank" rel="noopener" aria-label="Powered by Ghani Code">
+      <span>Powered by</span>
+      <img class="pby-l" src="<?= asset('img/ghanicode-black.png') ?>" alt="" width="66" height="30">
+      <img class="pby-d" src="<?= asset('img/ghanicode-white.png') ?>" alt="" width="66" height="30">
+      <b>Ghani Code</b>
+    </a>
   </div>
 </footer>
 <div id="modal" class="modal" hidden></div>
